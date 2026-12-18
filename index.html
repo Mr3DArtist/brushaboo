@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brushaboo: Animated previews of every sculpt brush</title>
-<meta name="description" content="Brushaboo 0.22.5 by Mr3D: press Alt+B in Sculpt Mode and see every sculpt brush with an animated preview of its own stroke. Search, libraries, recents, bookmarks. Blender 5.2 and newer.">
+<title>Brushaboo: Animated previews of every sculpt and texture paint brush</title>
+<meta name="description" content="Brushaboo 0.25.1 by Mr3D: press Alt+B in Sculpt Mode or Texture Paint and see every brush with an animated preview of its own stroke. Search, libraries, recents, bookmarks. Blender 5.2 and newer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   Brushaboo 0.22.5 product page (base: TabFlow 1.1.1), made to live in Superhive's iframe (~832 px).
+   Brushaboo 0.25.1 product page (base: TabFlow 1.1.1), made to live in Superhive's iframe (~832 px).
    Rules: no 100vh, no fixed full-page layers, nothing driven by page scroll,
    pause only when off-screen or the tab is hidden (never on blur).
    The playground is built from REAL Blender 5.2 screenshots; only the tab row,
@@ -594,7 +594,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   .top .wrap::before,.top .wrap:hover::before{animation:none;opacity:0}
 }
 /* =====================================================================
-   Brushaboo 0.22.5 additions. The base above is the TabFlow 1.1.1 page's CSS.
+   Brushaboo 0.25.1 additions. The base above is the TabFlow 1.1.1 page's CSS.
    Background colours come from ONE place: var PALETTE in the script
    (it sets --bg, --card and --deep below).
    ===================================================================== */
@@ -682,6 +682,24 @@ body{background:var(--bg)}
 .toast{position:absolute;left:50%;top:540px;transform:translateX(-50%);padding:7px 14px;border-radius:6px;background:rgba(24,24,24,.96);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.5);color:#e6e6e6;font:500 14px Inter,sans-serif;white-space:nowrap;z-index:50;pointer-events:none}
 .toast[hidden]{display:none}
 
+/* ---------- 0.25.1 fixes ---------- */
+/* quick links: solid backing, page text no longer shows through while scrolling */
+.top nav.qnav{background:rgba(13,15,20,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* clips keep the soft edge of the TabFlow page, but much thinner: the old 5% and 7%
+   fade hid Blender's menus and the status bar (where the bake progress shows), and the
+   progress line ran across the brush shelf. It now sits on the bottom edge. */
+.clip .vbox video{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent),linear-gradient(transparent,#000 2%,#000 98%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent),linear-gradient(transparent,#000 2%,#000 98%,transparent)}
+.clip .vbox>.bar{-webkit-mask-image:none;mask-image:none;bottom:0;height:3px}
+/* narrow screens: the version pill moves into the row instead of sitting under the button */
+@media (max-width:560px){.top .ver{position:static;transform:none;margin-left:auto}.top.small .ver{transform:none}
+  .top .btn.sm{margin-left:8px;padding:0 13px}.top .wrap{gap:8px}}
+@media (max-width:400px){.top .verbtn .vl{display:none}.top .verbtn{padding:2px 10px}}
+/* the new Texture Paint card spans the row on wide screens when it is alone */
+.feat .ft.new h3::after{content:"New";margin-left:10px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:#07131f;background:var(--cyan)}
+
 </style>
 </head>
 <body>
@@ -709,8 +727,8 @@ body{background:var(--bg)}
       <span class="bn">Brushaboo</span>
     </a>
     <div class="ver">
-      <a class="verbtn" id="verBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=versions" target="_top" rel="noopener" aria-label="Latest version 0.22.5, see every version on Superhive">
-        <span class="vl"><i aria-hidden="true"></i>Latest</span><span class="vn">v0.22.5</span>
+      <a class="verbtn" id="verBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=versions" target="_top" rel="noopener" aria-label="Latest version 0.25.1, see every version on Superhive">
+        <span class="vl"><i aria-hidden="true"></i>Latest</span><span class="vn">v0.25.1</span>
       </a>
     </div>
     <a class="btn sm" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=top_button" target="_top">Get Brushaboo</a>
@@ -737,13 +755,13 @@ body{background:var(--bg)}
   });</script>
   <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe></div>
   <div class="wrap center">
-    <h1 id="h1"><span class="ln"><span>See every sculpt brush</span></span><span class="ln"><span class="grad">before you pick it.</span></span></h1>
-    <p class="sub">Press <span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> in Sculpt Mode and a popup shows every brush with an animated preview of its own stroke. Search, browse your libraries, click one and sculpt.</p>
+    <h1 id="h1"><span class="ln"><span>See every brush</span></span><span class="ln"><span class="grad">before you pick it.</span></span></h1>
+    <p class="sub">Press <span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> in Sculpt Mode or Texture Paint and a popup shows every brush with an animated preview of its own stroke. Search, browse your libraries, click one and get to work.</p>
     <div class="ctas">
       <a class="btn" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=hero_button" target="_top">Get Brushaboo
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div class="meta"><span>Blender 5.2 and newer</span><span>Sculpt Mode</span><span>Your own brush libraries</span></div>
+    <div class="meta"><span>Blender 5.2 and newer</span><span>Sculpt and Texture Paint</span><span>Your own brush libraries</span></div>
   </div>
 </section>
 
@@ -817,7 +835,7 @@ body{background:var(--bg)}
   <div class="blob" aria-hidden="true" style="left:-220px;top:120px"></div>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Watch it work</div><h2 id="w-h">Recorded in Blender 5.2, <span class="grad">nothing staged.</span></h2>
-      <p class="lead">Every clip is Brushaboo 0.22.5 running in Blender, with the cursor and the keys shown.</p></div>
+      <p class="lead">Every clip is Brushaboo 0.25.1 running in Blender 5.2, with the cursor and the keys shown. Each brush is used where an artist would use it.</p></div>
     <div class="clips" id="clips"></div>
   </div>
 </section>
@@ -836,7 +854,7 @@ body{background:var(--bg)}
 <!-- ============================== FEATURES ============================== -->
 <section id="features" class="spot" aria-labelledby="f-h">
   <div class="wrap">
-    <div class="center rv"><div class="eyebrow">Everything in 0.22.5</div><h2 id="f-h">One shortcut. <span class="grad">Every brush.</span></h2></div>
+    <div class="center rv"><div class="eyebrow">Everything in 0.25.1</div><h2 id="f-h">One shortcut. <span class="grad">Every brush.</span></h2></div>
     <div class="feat">
       <div class="ft rv"><span class="ft-n">01</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span>Hold or tap Alt+B</h3><p>Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap in the preferences, or change the key.</p></div>
       <div class="ft rv"><span class="ft-n">02</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>Animated previews</h3><p>All previews play, only the hovered one, or none. Set the speed and the pause on the finished stroke.</p></div>
@@ -850,6 +868,8 @@ body{background:var(--bg)}
       <div class="ft rv"><span class="ft-n">10</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"/></svg></span>Move it anywhere</h3><p>Drag the popup over any editor. Scroll with the wheel or by dragging with the middle mouse button.</p></div>
       <div class="ft rv"><span class="ft-n">11</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-text"/></svg></span>Readable names</h3><p>One name size everywhere. Long names are cut in the middle, and the full name shows after half a second.</p></div>
       <div class="ft rv"><span class="ft-n">12</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg></span>One folder holds it all</h3><p>Previews, your settings and your library list live in the Preview Folder you pick.</p></div>
+      <div class="ft rv new"><span class="ft-n">13</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>Texture Paint too</h3><p>Alt+B in Texture Paint opens the same popup with your texture paint brushes, each preview painted on a surface. Image brushes from your Brush Libraries paint there too, as a copy that uses the image as its mask.</p></div>
+      <div class="ft rv"><span class="ft-n">14</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg></span>A sidebar button</h3><p>Open Brushaboo from the Tool tab of the 3D View sidebar, in Sculpt Mode and Texture Paint, with the bake buttons right under it.</p></div>
     </div>
   </div>
 </section>
@@ -859,7 +879,7 @@ body{background:var(--bg)}
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Cheat sheet</div><h2 id="k-h">Every shortcut.</h2></div>
     <table class="keys rv"><tbody>
-      <tr><td><span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> <span class="kn">in Sculpt Mode</span></td><td>Hold to show the popup, let go to close it. A quick tap keeps it open.</td></tr>
+      <tr><td><span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> <span class="kn">in Sculpt Mode or Texture Paint</span></td><td>Hold to show the popup, let go to close it. A quick tap keeps it open.</td></tr>
       <tr><td><span class="kbd">Click</span></td><td>Use that brush</td></tr>
       <tr><td><span class="kbd">Right click</span></td><td>The brush's own settings, without switching to it</td></tr>
       <tr><td><span class="kbd">Type</span></td><td>Search; the popup stays open</td></tr>
@@ -887,7 +907,33 @@ body{background:var(--bg)}
     <div class="center rv"><div class="eyebrow">Changelog</div><h2 id="cl-h">What's new, <span class="grad">version by version.</span></h2></div>
     <div class="log">
       <article class="rel now rv">
-        <h3>v0.22.5 <span class="tag new">Latest</span></h3>
+        <h3>v0.25.1 <span class="tag new">Latest</span></h3>
+        <ul>
+          <li><b>Alpha brushes in Texture Paint.</b> Image brushes from your Brush Libraries paint in Texture Paint too. Picking one makes a texture paint copy that uses the image as its mask, under the brush's own name.</li>
+          <li><b>The sidebar panel in Texture Paint.</b> Open Brushaboo and the bake buttons are in the Tool tab there too.</li>
+          <li><b>Fresh previews.</b> A preview you bake again shows its new version the next time the popup draws it.</li>
+        </ul>
+      </article>
+      <article class="rel rv">
+        <h3>v0.24.1</h3>
+        <ul>
+          <li><b>Texture Paint support.</b> Alt+B in Texture Paint opens the popup with your texture paint brushes. Their previews are painted on a surface and kept in their own folder.</li>
+        </ul>
+      </article>
+      <article class="rel rv">
+        <h3>v0.23.0</h3>
+        <ul>
+          <li><b>Mr3D Messages.</b> News and update notes from Mr3D, at the end of the preferences.</li>
+        </ul>
+      </article>
+      <article class="rel rv">
+        <h3>v0.22.6 to v0.22.9</h3>
+        <ul>
+          <li><b>Tidier preferences.</b> Settings rows line up and join, and Bake Missing, Rebake All and Rescan moved into the Brush Libraries panel.</li>
+        </ul>
+      </article>
+      <article class="rel rv">
+        <h3>v0.22.5</h3>
         <ul>
           <li><b>Names keep one size.</b> A name that doesn't fit is cut in the middle instead of shrinking, and resting the pointer on a preview for half a second shows the full name.</li>
           <li><b>Cleaner displacement map previews.</b> Brushes whose texture has a grey background no longer bake a tall cylinder. Their previews render again once, on their own.</li>
@@ -1011,7 +1057,7 @@ body{background:var(--bg)}
     }
   })();
   /* =====================================================================
-     LIVE DEMO: the Brushaboo 0.22.5 popup over a real Blender 5.2 sculpt view.
+     LIVE DEMO: the Brushaboo 0.25.1 popup over a real Blender 5.2 sculpt view.
      Every preview is the real baked preview (img/spr, from rec/_cache).
      The popup is drawn to the measured pixels of the captured one.
      ===================================================================== */
@@ -1320,21 +1366,22 @@ body{background:var(--bg)}
      CLIPS, one under another. A clip plays while it is on screen.
      ===================================================================== */
   var CH = [
-    { v: "open_pick", h: "Alt+B, look, pick", p: "Press Alt+B in Sculpt Mode. Every preview plays its own stroke, so you see what a brush does before you use it. Click one and sculpt.", l: ["Your current brush is outlined in blue", "It opens over the 3D View you are in", "Click a preview and the popup closes"] },
-    { v: "hold_pick", h: "Hold to peek, click to pick", p: "By default the popup shows while you hold Alt+B. Move over a preview, click it, let go.", l: ["A quick tap keeps it open instead", "Prefer tapping? Choose Tap in the preferences", "Let go without clicking and nothing changes"] },
-    { v: "search", h: "Just start typing", p: "With the popup open, type a few letters and the previews filter as you type.", l: ["No search field to click first", "Enter uses the brush under the pointer, or the first match", "Esc clears the search"] },
-    { v: "tabs", h: "Catalog tabs", p: "Your brush catalogs are tabs along the top. Click one, or step through them with Ctrl+Wheel.", l: ["All shows every brush", "The ☰ menu picks which catalogs get a tab", "Ctrl+Wheel stops at the first and last tab"] },
-    { v: "library", h: "Your own brush libraries", p: "Brush libraries get a column on the left, with their sub folders as a tree. The column has its own search.", l: ["Add a folder of brush .blend files in the preferences", "A folder of brush images works too: a .blend is made for them", "Drag the divider to make the column wider"] },
-    { v: "recent", h: "Recent brushes and categories", p: "Recent Brushes shows the brushes you used last, newest first. Recent Categories narrows the tabs and the column to the places you used.", l: ["One click on, one click off", "Kept between Blender sessions", "Your current brush counts as used"] },
-    { v: "bookmarks", h: "Bookmark the ones you love", p: "Rest the pointer on a preview and click its bookmark. The Bookmarks view keeps them together.", l: ["Bookmark whole categories too", "The Bookmarks button sits next to the column search", "Kept in your Preview Folder"] },
+    { v: "open_pick", h: "Alt+B, look, pick", p: "Press Alt+B in Sculpt Mode. Every preview plays its own stroke, so you see what a brush does before you use it. Here Clay Strips builds up the brow, then Shift smooths it.", l: ["Your current brush is outlined in blue", "It opens over the 3D View you are in", "Click a preview and the popup closes"] },
+    { v: "hold_pick", h: "Hold to peek, click to pick", p: "By default the popup shows while you hold Alt+B. Move over a preview, click it, let go. Crease Sharp then carves two lines across the forehead.", l: ["A quick tap keeps it open instead", "Prefer tapping? Choose Tap in the preferences", "Let go without clicking and nothing changes"] },
+    { v: "search", h: "Just start typing", p: "With the popup open, type a few letters and the previews filter as you type. Snake Hook, found in a second, pulls the ear into a point.", l: ["No search field to click first", "Enter uses the brush under the pointer, or the first match", "Esc clears the search"] },
+    { v: "tabs", h: "Catalog tabs", p: "Your brush catalogs are tabs along the top. Click one, or step through them with Ctrl+Wheel. Scroll to Inflate/Deflate and round out the cheek.", l: ["All shows every brush", "The ☰ menu picks which catalogs get a tab", "Ctrl+Wheel stops at the first and last tab"] },
+    { v: "library", h: "Your own brush libraries", p: "Brush libraries get a column on the left, with their sub folders as a tree and their own search. A Hex Bolt alpha from the Rivets folder is stamped on the forehead.", l: ["Add a folder of brush .blend files in the preferences", "A folder of brush images works too: a .blend is made for them", "Drag the divider to make the column wider"] },
+    { v: "recent", h: "Recent brushes and categories", p: "Recent Categories narrows the column to the places you used. Recent Brushes shows the brushes you used last, newest first. Clay Strips from there shapes the cheekbone.", l: ["One click on, one click off", "Kept between Blender sessions", "Your current brush counts as used"] },
+    { v: "bookmarks", h: "Bookmark the ones you love", p: "Rest the pointer on a preview and click its bookmark. The Bookmarks view keeps them together. Draw Sharp from there lines the upper lid.", l: ["Bookmark whole categories too", "The Bookmarks button sits next to the column search", "Kept in your Preview Folder"] },
+    { v: "texpaint", h: "Texture Paint too", p: "Alt+B in Texture Paint opens the same popup with your texture paint brushes. Paint Soft adds color to the cheek, then Fish Scales from a Brush Library paints its pattern on the forehead.", l: ["Previews painted on a surface", "Image brushes from your libraries paint here as masks", "Their previews are kept in their own folder"] },
     { v: "brush_menu", h: "Right click for settings", p: "Right click a preview for Blender's own brush settings, without switching brushes. Close the panel and you still have the brush you had.", l: ["Size, strength, falloff, texture and more", "The ↻ button rebakes that brush's preview", "Esc closes the panel"] },
-    { v: "move_scroll", h: "Move it anywhere", p: "Drag the top bar to move the popup, even over another editor. Drag with the middle mouse button to scroll.", l: ["The mouse wheel scrolls too", "Grab the empty part of the top bar"] },
+    { v: "move_scroll", h: "Move it anywhere", p: "Drag the top bar to move the popup off your model, even over another editor. Drag with the middle mouse button to scroll. Grab then tugs the ear lobe down.", l: ["The mouse wheel scrolls too", "Grab the empty part of the top bar"] },
     { v: "names", h: "Names you can read", p: "Names keep one size. A name that doesn't fit is cut in the middle, and resting on a preview for half a second shows the whole name.", l: ["Both ends of a long name stay visible", "The full name shows after 0.5 s", "Turn names off in the preferences"] },
     { v: "bake", h: "Previews render in the background", p: "A hidden Blender renders the previews while you keep working. Each tile shows its progress and the status bar counts them. This clip is sped up.", l: ["Only missing or outdated previews render", "Bake Missing and Rebake All in the preferences", "Rendered once, then kept in your Preview Folder"] }
   ];
   /* the preferences, recorded in Blender's own Preferences editor */
   var PR = [
-    { v: "pref_tour", h: "Every setting on one page", p: "The Preview Folder, preview size and frames, the dark surface look, your brush libraries, the popup's size and opacity, names, the recent bar, the brush ring, which previews play and how fast.", l: ["A Preview Folder is required", "Your settings are saved in that folder too", "Bake Missing, Rebake All and Rescan are here"] }
+    { v: "pref_tour", h: "Every setting on one page", p: "The Preview Folder, preview size and frames, the dark surface look, your brush libraries with the bake buttons, the popup's size and opacity, names, the recent bar, the brush ring, which previews play and how fast, and your shortcuts.", l: ["A Preview Folder is required", "Your settings are saved in that folder too", "Bake Missing, Rebake All and Rescan sit with your Brush Libraries"] }
   ];
 
   var vids = [];
