@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brushaboo: Animated previews of every sculpt and texture paint brush</title>
-<meta name="description" content="Brushaboo 0.25.1 by Mr3D: press Alt+B in Sculpt Mode or Texture Paint and see every brush with an animated preview of its own stroke. Search, libraries, recents, bookmarks. Blender 5.2 and newer.">
+<meta name="description" content="Brushaboo 1.0.0 by Mr3D: press Alt+B in Sculpt Mode or Texture Paint and see every brush with an animated preview of its own stroke. Search, libraries, recents, bookmarks. Blender 5.2 and newer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   Brushaboo 0.25.1 product page (base: TabFlow 1.1.1), made to live in Superhive's iframe (~832 px).
+   Brushaboo 1.0.0 product page (base: TabFlow 1.1.1), made to live in Superhive's iframe (~832 px).
    Rules: no 100vh, no fixed full-page layers, nothing driven by page scroll,
    pause only when off-screen or the tab is hidden (never on blur).
    The playground is built from REAL Blender 5.2 screenshots; only the tab row,
@@ -594,7 +594,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   .top .wrap::before,.top .wrap:hover::before{animation:none;opacity:0}
 }
 /* =====================================================================
-   Brushaboo 0.25.1 additions. The base above is the TabFlow 1.1.1 page's CSS.
+   Brushaboo 1.0.0 additions. The base above is the TabFlow 1.1.1 page's CSS.
    Background colours come from ONE place: var PALETTE in the script
    (it sets --bg, --card and --deep below).
    ===================================================================== */
@@ -682,7 +682,7 @@ body{background:var(--bg)}
 .toast{position:absolute;left:50%;top:540px;transform:translateX(-50%);padding:7px 14px;border-radius:6px;background:rgba(24,24,24,.96);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.5);color:#e6e6e6;font:500 14px Inter,sans-serif;white-space:nowrap;z-index:50;pointer-events:none}
 .toast[hidden]{display:none}
 
-/* ---------- 0.25.1 fixes ---------- */
+/* ---------- page fixes ---------- */
 /* quick links: solid backing, page text no longer shows through while scrolling */
 .top nav.qnav{background:rgba(13,15,20,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 /* clips keep the soft edge of the TabFlow page, but much thinner: the old 5% and 7%
@@ -699,6 +699,54 @@ body{background:var(--bg)}
 /* the new Texture Paint card spans the row on wide screens when it is alone */
 .feat .ft.new h3::after{content:"New";margin-left:10px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;
   text-transform:uppercase;color:#07131f;background:var(--cyan)}
+
+/* ---------- page upgrade (2026-12-19) ---------- */
+/* hero: the real previews, playing (canvas, 24 fps, only on screen) */
+.hero-tiles{max-width:1000px;margin:46px auto 0;padding:14px 14px 12px;border-radius:20px;background:rgba(38,39,42,.62);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 50px 90px -50px #000}
+.hero-tiles canvas,.cmp canvas,.cta-tiles canvas{display:block;width:100%}
+.hero-tiles figcaption,.cmp figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--faint);text-align:center}
+.tpk{display:inline-flex;align-items:center;gap:6px;margin-left:8px;white-space:nowrap}
+.tpk i{width:8px;height:8px;border-radius:50%;background:#f3a35a;box-shadow:0 0 0 3px rgba(20,20,20,.7)}
+@media (max-width:560px){.hero-tiles{padding:10px 10px 10px;margin-top:34px;border-radius:16px}.tpk{margin-left:0}}
+/* what it fixes: Blender's shelf against the same brushes in Brushaboo, then the cards two by two */
+.cmp{max-width:860px;margin:34px auto 0;padding:20px 20px 14px;border-radius:20px;background:#131418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.cmp figcaption{text-align:left;margin-top:14px}
+@media (max-width:560px){.cmp{padding:14px 12px 12px;border-radius:16px}}
+@media (min-width:700px){.fixes{grid-template-columns:1fr 1fr}.fx{align-content:start}}
+/* watch: a chapter index, and a header before each chapter */
+.chap-idx{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+@media (max-width:699px){.chap-idx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .chap-idx .ci{grid-template-columns:auto auto;padding:6px 12px 6px 6px;border-radius:999px;gap:0 8px}
+  .chap-idx .ci img,.chap-idx .ci-c{display:none}.chap-idx .ci-n{grid-row:auto;border-radius:50%}}
+.ci{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 9px;padding:8px 10px 10px 8px;border:0;border-radius:14px;text-align:left;cursor:pointer;color:inherit;font:inherit;
+  background:#131418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .25s,background .25s}
+.ci:hover{background:#16181d;box-shadow:inset 0 0 0 1px rgba(111,214,255,.4)}
+.ci:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.ci img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;margin-bottom:7px;background:#0b0c0e;display:block}
+.ci-n{grid-row:span 2;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#07131f;background:var(--cyan)}
+.ci-t{font-size:13.5px;font-weight:700;color:#fff;line-height:1.25}
+.ci-c{font-size:12px;color:var(--faint)}
+.chap{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 14px;margin-top:22px;padding:0 6px;scroll-margin-top:150px}
+.chap:first-child{margin-top:4px}
+.chap-k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);padding:4px 10px;border-radius:999px;background:rgba(111,214,255,.08);box-shadow:inset 0 0 0 1px rgba(111,214,255,.22)}
+.chap-t{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.chap-s{grid-column:2;color:var(--dim);font-size:15px}
+@media (max-width:520px){.chap{grid-template-columns:1fr}.chap-k{justify-self:start}.chap-s{grid-column:1}}
+/* features: two columns of cards (three on wide screens), icon and title on one line */
+.feat{grid-template-columns:1fr;max-width:none}
+@media (min-width:700px){.feat{grid-template-columns:1fr 1fr}}
+@media (min-width:1060px){.feat{grid-template-columns:repeat(3,1fr)}}
+.feat .ft{grid-template-columns:1fr;align-content:start;align-items:start;padding:20px 22px 20px}
+.feat .ft .ft-n{display:none}
+.feat .ft h3{align-self:start;font-size:16.5px}
+.feat .ft h3 .fi{width:34px;height:34px;border-radius:10px}
+.feat .ft h3 .fi svg{width:18px;height:18px}
+.feat .ft p{margin-top:10px}
+/* CTA: a strip of finished strokes, and a headline that breaks evenly */
+.cta h2{text-wrap:balance;margin-left:auto;margin-right:auto}
+.cta-tiles{max-width:960px;margin:0 auto 40px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 
 </style>
 </head>
@@ -727,8 +775,8 @@ body{background:var(--bg)}
       <span class="bn">Brushaboo</span>
     </a>
     <div class="ver">
-      <a class="verbtn" id="verBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=versions" target="_top" rel="noopener" aria-label="Latest version 0.25.1, see every version on Superhive">
-        <span class="vl"><i aria-hidden="true"></i>Latest</span><span class="vn">v0.25.1</span>
+      <a class="verbtn" id="verBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=versions" target="_top" rel="noopener" aria-label="Latest version 1.0.0, see it on Superhive">
+        <span class="vl"><i aria-hidden="true"></i>Latest</span><span class="vn">v1.0.0</span>
       </a>
     </div>
     <a class="btn sm" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=top_button" target="_top">Get Brushaboo</a>
@@ -747,7 +795,7 @@ body{background:var(--bg)}
 <main id="top">
 <!-- ============================== HERO ============================== -->
 <section class="hero" id="hero" aria-labelledby="h1">
-  <div class="aurora" id="aurora" aria-hidden="true"></div><div class="mosaic" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="aurora" id="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
   <script>/* registered before the strip loads, so its first height message is never missed */
   window.addEventListener("message", function (e) {
     var d = e.data, f = document.getElementById("mr3dp");
@@ -762,6 +810,8 @@ body{background:var(--bg)}
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="meta"><span>Blender 5.2 and newer</span><span>Sculpt and Texture Paint</span><span>Your own brush libraries</span></div>
+    <figure class="hero-tiles"><canvas id="heroTiles" role="img" aria-label="Real Brushaboo previews of sculpt and texture paint brushes, each playing its own stroke"></canvas>
+      <figcaption>Real previews baked by Brushaboo, played the way the popup plays them. <span class="tpk"><i></i>Texture Paint brush</span></figcaption></figure>
   </div>
 </section>
 
@@ -821,6 +871,8 @@ body{background:var(--bg)}
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">What it fixes</div><h2 id="fix-h">Stop guessing <span class="grad">what a brush does.</span></h2>
       <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it.</p></div>
+    <figure class="cmp rv"><canvas id="shelfTiles" role="img" aria-label="Above: Blender's brush shelf with one still icon per brush. Below: the same brushes in Brushaboo, each playing its stroke"></canvas>
+      <figcaption>Above, a real capture of Blender 5.2's shelf. Below, the same brushes as Brushaboo previews, in the same order.</figcaption></figure>
     <div class="fixes">
       <div class="fx rv"><span class="ft-n">01</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>See the stroke, not an icon</h3><p>Every preview plays the brush's own stroke, with the brush ring following it.</p><div class="was"><b>Before</b>Picking from still icons and trying strokes to find out.</div></div>
       <div class="fx rv"><span class="ft-n">02</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span>No test strokes to undo</h3><p>Compare brushes side by side in the popup instead of on your model.</p><div class="was"><b>Before</b>Stroke, Ctrl+Z, next brush, stroke, Ctrl+Z.</div></div>
@@ -835,7 +887,8 @@ body{background:var(--bg)}
   <div class="blob" aria-hidden="true" style="left:-220px;top:120px"></div>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Watch it work</div><h2 id="w-h">Recorded in Blender 5.2, <span class="grad">nothing staged.</span></h2>
-      <p class="lead">Every clip is Brushaboo 0.25.1 running in Blender 5.2, with the cursor and the keys shown. Each brush is used where an artist would use it.</p></div>
+      <p class="lead">Every clip is Brushaboo 1.0.0 running in Blender 5.2, with the cursor and the keys shown. Only Brushaboo is on screen.</p></div>
+    <nav class="chap-idx rv" id="chapIdx" aria-label="Chapters"></nav>
     <div class="clips" id="clips"></div>
   </div>
 </section>
@@ -845,7 +898,7 @@ body{background:var(--bg)}
   <div class="blob" aria-hidden="true" style="right:-240px;top:40px;--c1:#8a5cff;--c2:#3bc7ff"></div>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow" style="color:#c6a4ff;background:rgba(198,164,255,.08);box-shadow:inset 0 0 0 1px rgba(198,164,255,.25)">Preferences</div><h2 id="p-h">Set it up <span class="grad">your way.</span></h2>
-      <p class="lead">The whole settings page, recorded in Blender's own Preferences.</p>
+      <p class="lead">Recorded in Blender's own Preferences, with the popup below showing what each setting changes.</p>
       <div class="where">Find them in <b>Edit</b><i>›</i><b>Preferences</b><i>›</i><b>Addons</b><i>›</i><b>Brushaboo</b></div></div>
     <div class="clips" id="pclips"></div>
   </div>
@@ -854,7 +907,7 @@ body{background:var(--bg)}
 <!-- ============================== FEATURES ============================== -->
 <section id="features" class="spot" aria-labelledby="f-h">
   <div class="wrap">
-    <div class="center rv"><div class="eyebrow">Everything in 0.25.1</div><h2 id="f-h">One shortcut. <span class="grad">Every brush.</span></h2></div>
+    <div class="center rv"><div class="eyebrow">Everything in 1.0</div><h2 id="f-h">One shortcut. <span class="grad">Every brush.</span></h2></div>
     <div class="feat">
       <div class="ft rv"><span class="ft-n">01</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span>Hold or tap Alt+B</h3><p>Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap in the preferences, or change the key.</p></div>
       <div class="ft rv"><span class="ft-n">02</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>Animated previews</h3><p>All previews play, only the hovered one, or none. Set the speed and the pause on the finished stroke.</p></div>
@@ -868,8 +921,9 @@ body{background:var(--bg)}
       <div class="ft rv"><span class="ft-n">10</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"/></svg></span>Move it anywhere</h3><p>Drag the popup over any editor. Scroll with the wheel or by dragging with the middle mouse button.</p></div>
       <div class="ft rv"><span class="ft-n">11</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-text"/></svg></span>Readable names</h3><p>One name size everywhere. Long names are cut in the middle, and the full name shows after half a second.</p></div>
       <div class="ft rv"><span class="ft-n">12</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg></span>One folder holds it all</h3><p>Previews, your settings and your library list live in the Preview Folder you pick.</p></div>
-      <div class="ft rv new"><span class="ft-n">13</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>Texture Paint too</h3><p>Alt+B in Texture Paint opens the same popup with your texture paint brushes, each preview painted on a surface. Image brushes from your Brush Libraries paint there too, as a copy that uses the image as its mask.</p></div>
+      <div class="ft rv"><span class="ft-n">13</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>Texture Paint too</h3><p>Alt+B in Texture Paint opens the same popup with your texture paint brushes, each preview painted on a surface. Image brushes from your Brush Libraries paint there too, as a copy that uses the image as its mask.</p></div>
       <div class="ft rv"><span class="ft-n">14</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg></span>A sidebar button</h3><p>Open Brushaboo from the Tool tab of the 3D View sidebar, in Sculpt Mode and Texture Paint, with the bake buttons right under it.</p></div>
+      <div class="ft rv new"><span class="ft-n">15</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-render"/></svg></span>Animation, Static or Alpha Texture</h3><p>Pick what each preview shows: the stroke playing, a still of the finished stroke, or the brush's own black and white texture image.</p></div>
     </div>
   </div>
 </section>
@@ -895,6 +949,7 @@ body{background:var(--bg)}
 <section class="cta" aria-labelledby="cta-h">
   <div class="aurora" aria-hidden="true" style="--mx:50%;--my:40%"></div>
   <div class="wrap" style="position:relative">
+    <div class="cta-tiles rv"><canvas id="ctaTiles" aria-hidden="true"></canvas></div>
     <h2 id="cta-h" class="rv">Pick the right brush <span class="grad">the first time.</span></h2>
     <p class="rv">Alt+B, look, click, sculpt.</p>
     <a class="btn rv" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=cta_button" target="_top">Get Brushaboo</a>
@@ -904,61 +959,34 @@ body{background:var(--bg)}
 <!-- ============================== CHANGELOG ============================== -->
 <section id="changelog" aria-labelledby="cl-h">
   <div class="wrap">
-    <div class="center rv"><div class="eyebrow">Changelog</div><h2 id="cl-h">What's new, <span class="grad">version by version.</span></h2></div>
+    <div class="center rv"><div class="eyebrow">Changelog</div><h2 id="cl-h">Everything in <span class="grad">version 1.0.</span></h2></div>
     <div class="log">
       <article class="rel now rv">
-        <h3>v0.25.1 <span class="tag new">Latest</span></h3>
+        <h3>v1.0.0 <span class="tag new">Latest</span></h3>
         <ul>
-          <li><b>Alpha brushes in Texture Paint.</b> Image brushes from your Brush Libraries paint in Texture Paint too. Picking one makes a texture paint copy that uses the image as its mask, under the brush's own name.</li>
-          <li><b>The sidebar panel in Texture Paint.</b> Open Brushaboo and the bake buttons are in the Tool tab there too.</li>
-          <li><b>Fresh previews.</b> A preview you bake again shows its new version the next time the popup draws it.</li>
-        </ul>
-      </article>
-      <article class="rel rv">
-        <h3>v0.24.1</h3>
-        <ul>
-          <li><b>Texture Paint support.</b> Alt+B in Texture Paint opens the popup with your texture paint brushes. Their previews are painted on a surface and kept in their own folder.</li>
-        </ul>
-      </article>
-      <article class="rel rv">
-        <h3>v0.23.0</h3>
-        <ul>
+          <li><b>One shortcut, every brush.</b> Alt+B in Sculpt Mode or Texture Paint opens a popup with every brush. Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap, or change the key, in the preferences.</li>
+          <li><b>Animated previews.</b> Each preview plays the brush drawing its own stroke. All previews play, only the hovered one, or none, at the speed you set, with a pause on the finished stroke.</li>
+          <li><b>Preview Type.</b> Animation, Static (a still of the finished stroke, faster to bake) or Alpha Texture (the brush's own black and white texture image). Brushes without an image texture show their last frame.</li>
+          <li><b>Rendered in the background.</b> A hidden Blender renders the previews while you work. Each tile shows its progress and the status bar counts them. Bake Missing, Rebake All, Rescan Brushes and Open Preview Folder are in the preferences.</li>
+          <li><b>Settings without switching.</b> Right click a preview for Blender's own brush settings while your current brush stays. The ↻ button there renders that one preview again.</li>
+          <li><b>Your brush libraries.</b> Brushes from the asset libraries in File Paths, from the open file, and from any folder you add: brush .blend files, or a folder of brush images that gets a .blend made for it.</li>
+          <li><b>A library column.</b> Libraries and their sub folders as a tree on the left, with their own search. Drag the divider to make the column wider.</li>
+          <li><b>Texture Paint too.</b> The same popup with your texture paint brushes, each preview painted on a surface. Image brushes from your libraries paint there as a copy that uses the image as its mask.</li>
+          <li><b>Type to search.</b> No search field to click first; the popup stays open while you type. Enter uses the brush under the pointer or the first match, and Esc clears the search, then closes.</li>
+          <li><b>Catalog tabs.</b> Your catalogs as tabs along the top. The ☰ menu picks the library and which catalogs get a tab, and Ctrl+Wheel steps through them.</li>
+          <li><b>Recent brushes and categories.</b> Recent Brushes shows the brushes you used last, newest first. Recent Categories narrows the column to the places you used. Both are kept between sessions.</li>
+          <li><b>Bookmarks.</b> Bookmark brushes and whole categories, then open them all from the Bookmarks view.</li>
+          <li><b>Move it anywhere.</b> Drag the top bar to move the popup, even over another editor. Scroll with the wheel or by dragging with the middle mouse button.</li>
+          <li><b>Readable names.</b> One name size everywhere. A long name is cut in the middle, and resting on a preview shows the whole name. Names can be turned off.</li>
+          <li><b>Your popup, your size.</b> Preview size, columns, rows and background opacity, the recent bar and the brush ring are all in the preferences.</li>
+          <li><b>A clear look.</b> Dark Surface, Light Strokes draws the untouched surface dark and the sculpted parts light. Preview resolution and the number of frames are yours to set.</li>
+          <li><b>One folder holds it all.</b> Previews (a folder per library and category), your settings, bookmarks and library list live in the Preview Folder you pick.</li>
+          <li><b>A sidebar button.</b> Open Brushaboo from the Tool tab of the 3D View sidebar, in Sculpt Mode and Texture Paint, with the bake buttons right under it.</li>
           <li><b>Mr3D Messages.</b> News and update notes from Mr3D, at the end of the preferences.</li>
         </ul>
       </article>
-      <article class="rel rv">
-        <h3>v0.22.6 to v0.22.9</h3>
-        <ul>
-          <li><b>Tidier preferences.</b> Settings rows line up and join, and Bake Missing, Rebake All and Rescan moved into the Brush Libraries panel.</li>
-        </ul>
-      </article>
-      <article class="rel rv">
-        <h3>v0.22.5</h3>
-        <ul>
-          <li><b>Names keep one size.</b> A name that doesn't fit is cut in the middle instead of shrinking, and resting the pointer on a preview for half a second shows the full name.</li>
-          <li><b>Cleaner displacement map previews.</b> Brushes whose texture has a grey background no longer bake a tall cylinder. Their previews render again once, on their own.</li>
-        </ul>
-      </article>
-      <article class="rel rv">
-        <h3>v0.22.4</h3>
-        <ul>
-          <li><b>Gentler line previews.</b> Brushes that stamp along a line preview at a lower strength, and the first frame starts on a clean surface.</li>
-        </ul>
-      </article>
-      <article class="rel rv">
-        <h3>v0.22.3</h3>
-        <ul>
-          <li><b>Steady stamps.</b> Line previews of brushes with Rake or Random angle no longer turn after the first stamp.</li>
-        </ul>
-      </article>
-      <article class="rel rv">
-        <h3>v0.22.0</h3>
-        <ul>
-          <li><b>Recent Brushes and Recent Categories.</b> Two buttons under the top bar: your last used brushes, newest first, and the categories you used.</li>
-        </ul>
-      </article>
     </div>
-    <div class="logmore rv"><a class="btn ghost" id="logBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=changelog" target="_top" rel="noopener">See every version on Superhive</a></div>
+    <div class="logmore rv"><a class="btn ghost" id="logBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=changelog" target="_top" rel="noopener">Brushaboo on Superhive</a></div>
   </div>
 </section>
 </main>
@@ -969,6 +997,7 @@ body{background:var(--bg)}
 </dialog>
 
 <script src="img/demo.js"></script>
+<script src="img/tp.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1057,7 +1086,7 @@ body{background:var(--bg)}
     }
   })();
   /* =====================================================================
-     LIVE DEMO: the Brushaboo 0.25.1 popup over a real Blender 5.2 sculpt view.
+     LIVE DEMO: the Brushaboo popup over a real Blender 5.2 sculpt view.
      Every preview is the real baked preview (img/spr, from rec/_cache).
      The popup is drawn to the measured pixels of the captured one.
      ===================================================================== */
@@ -1366,22 +1395,31 @@ body{background:var(--bg)}
      CLIPS, one under another. A clip plays while it is on screen.
      ===================================================================== */
   var CH = [
-    { v: "open_pick", h: "Alt+B, look, pick", p: "Press Alt+B in Sculpt Mode. Every preview plays its own stroke, so you see what a brush does before you use it. Here Clay Strips builds up the brow, then Shift smooths it.", l: ["Your current brush is outlined in blue", "It opens over the 3D View you are in", "Click a preview and the popup closes"] },
-    { v: "hold_pick", h: "Hold to peek, click to pick", p: "By default the popup shows while you hold Alt+B. Move over a preview, click it, let go. Crease Sharp then carves two lines across the forehead.", l: ["A quick tap keeps it open instead", "Prefer tapping? Choose Tap in the preferences", "Let go without clicking and nothing changes"] },
-    { v: "search", h: "Just start typing", p: "With the popup open, type a few letters and the previews filter as you type. Snake Hook, found in a second, pulls the ear into a point.", l: ["No search field to click first", "Enter uses the brush under the pointer, or the first match", "Esc clears the search"] },
-    { v: "tabs", h: "Catalog tabs", p: "Your brush catalogs are tabs along the top. Click one, or step through them with Ctrl+Wheel. Scroll to Inflate/Deflate and round out the cheek.", l: ["All shows every brush", "The ☰ menu picks which catalogs get a tab", "Ctrl+Wheel stops at the first and last tab"] },
-    { v: "library", h: "Your own brush libraries", p: "Brush libraries get a column on the left, with their sub folders as a tree and their own search. A Hex Bolt alpha from the Rivets folder is stamped on the forehead.", l: ["Add a folder of brush .blend files in the preferences", "A folder of brush images works too: a .blend is made for them", "Drag the divider to make the column wider"] },
-    { v: "recent", h: "Recent brushes and categories", p: "Recent Categories narrows the column to the places you used. Recent Brushes shows the brushes you used last, newest first. Clay Strips from there shapes the cheekbone.", l: ["One click on, one click off", "Kept between Blender sessions", "Your current brush counts as used"] },
-    { v: "bookmarks", h: "Bookmark the ones you love", p: "Rest the pointer on a preview and click its bookmark. The Bookmarks view keeps them together. Draw Sharp from there lines the upper lid.", l: ["Bookmark whole categories too", "The Bookmarks button sits next to the column search", "Kept in your Preview Folder"] },
-    { v: "texpaint", h: "Texture Paint too", p: "Alt+B in Texture Paint opens the same popup with your texture paint brushes. Paint Soft adds color to the cheek, then Fish Scales from a Brush Library paints its pattern on the forehead.", l: ["Previews painted on a surface", "Image brushes from your libraries paint here as masks", "Their previews are kept in their own folder"] },
+    { v: "open_pick", h: "Alt+B, look, pick", p: "Press Alt+B in Sculpt Mode. Every preview plays its own stroke, so you see what a brush does before you use it. Pick Clay Strips, open it again, and it is the brush outlined in blue.", l: ["Your current brush is outlined in blue", "It opens over the 3D View you are in", "Click a preview and the popup closes"] },
+    { v: "hold_pick", h: "Hold to peek, click to pick", p: "By default the popup shows while you hold Alt+B. Move over a preview, click it, let go. Here Crease Sharp becomes the brush.", l: ["A quick tap keeps it open instead", "Prefer tapping? Choose Tap in the preferences", "Let go without clicking and nothing changes"] },
+    { v: "search", h: "Just start typing", p: "With the popup open, type a few letters and the previews filter as you type. Snake Hook is found in a second.", l: ["No search field to click first", "Enter uses the brush under the pointer, or the first match", "Esc clears the search"] },
+    { v: "search_keys", h: "Esc clears, Enter picks", p: "Typing filters the previews. Esc clears the search and the popup stays open; Enter uses the brush under the pointer, or the first match. Here that is Inflate Cloth.", l: ["The popup stays open while you type", "Esc clears the search", "Enter picks without a click"] },
+    { v: "tabs", h: "Catalog tabs", p: "Your brush catalogs are tabs along the top. Click one, or step through them with Ctrl+Wheel. Then scroll to Inflate/Deflate and pick it.", l: ["All shows every brush", "The ☰ menu picks which catalogs get a tab", "Ctrl+Wheel stops at the first and last tab"] },
+    { v: "library", h: "Your own brush libraries", p: "Brush libraries get a column on the left, with their sub folders as a tree and their own search. Here a Hex Bolt alpha is picked from the Rivets folder.", l: ["Add a folder of brush .blend files in the preferences", "A folder of brush images works too: a .blend is made for them", "Drag the divider to make the column wider"] },
+    { v: "divider", h: "Make the column wider", p: "Drag the divider between the library column and the previews. Long folder names get room, and the previews make space.", l: ["Drag it back to make it narrower", "The width is remembered"] },
+    { v: "recent", h: "Recent brushes and categories", p: "Recent Categories narrows the column to the places you used. Recent Brushes shows the brushes you used last, newest first. Clay Strips is picked again from there.", l: ["One click on, one click off", "Kept between Blender sessions", "Your current brush counts as used"] },
+    { v: "bookmarks", h: "Bookmark the ones you love", p: "Rest the pointer on a preview and click its bookmark. The Bookmarks view keeps them together. Draw Sharp is picked from there.", l: ["Bookmark whole categories too", "The Bookmarks button sits next to the column search", "Kept in your Preview Folder"] },
+    { v: "bookmark_cat", h: "Bookmark whole categories", p: "Rest on a category in the column and click its bookmark. The Bookmarks view lists them; click one to see its brushes.", l: ["Library sub folders work too", "Bookmarked brushes and categories sit together", "Kept in your Preview Folder"] },
+    { v: "texpaint", h: "Texture Paint too", p: "Alt+B in Texture Paint opens the same popup with your texture paint brushes. Here Paint Soft is picked, then Fish Scales from a Brush Library.", l: ["Previews painted on a surface", "Image brushes from your libraries paint here as masks", "Their previews are kept in their own folder"] },
+    { v: "sidebar", h: "Also in the sidebar", p: "Press N and open the Tool tab: the Brushaboo panel has an Open Brushaboo button, with the bake buttons under it.", l: ["In Sculpt Mode and Texture Paint Mode", "Bake Missing and Rebake All right there"] },
     { v: "brush_menu", h: "Right click for settings", p: "Right click a preview for Blender's own brush settings, without switching brushes. Close the panel and you still have the brush you had.", l: ["Size, strength, falloff, texture and more", "The ↻ button rebakes that brush's preview", "Esc closes the panel"] },
-    { v: "move_scroll", h: "Move it anywhere", p: "Drag the top bar to move the popup off your model, even over another editor. Drag with the middle mouse button to scroll. Grab then tugs the ear lobe down.", l: ["The mouse wheel scrolls too", "Grab the empty part of the top bar"] },
+    { v: "rebake", h: "Rebake one preview", p: "Changed a brush? Right click its preview and press ↻ in the settings panel. A hidden Blender renders it again while the popup stays open, and the new preview plays when it is done.", l: ["Only that brush renders", "The status bar counts the bake", "Esc closes the settings panel"] },
+    { v: "move_scroll", h: "Move it anywhere", p: "Drag the top bar to move the popup out of your way, even over another editor. Drag with the middle mouse button to scroll, then pick Grab.", l: ["The mouse wheel scrolls too", "Grab the empty part of the top bar"] },
     { v: "names", h: "Names you can read", p: "Names keep one size. A name that doesn't fit is cut in the middle, and resting on a preview for half a second shows the whole name.", l: ["Both ends of a long name stay visible", "The full name shows after 0.5 s", "Turn names off in the preferences"] },
     { v: "bake", h: "Previews render in the background", p: "A hidden Blender renders the previews while you keep working. Each tile shows its progress and the status bar counts them. This clip is sped up.", l: ["Only missing or outdated previews render", "Bake Missing and Rebake All in the preferences", "Rendered once, then kept in your Preview Folder"] }
   ];
   /* the preferences, recorded in Blender's own Preferences editor */
   var PR = [
-    { v: "pref_tour", h: "Every setting on one page", p: "The Preview Folder, preview size and frames, the dark surface look, your brush libraries with the bake buttons, the popup's size and opacity, names, the recent bar, the brush ring, which previews play and how fast, and your shortcuts.", l: ["A Preview Folder is required", "Your settings are saved in that folder too", "Bake Missing, Rebake All and Rescan sit with your Brush Libraries"] }
+    { v: "pref_tour", h: "Every setting on one page", p: "The Preview Folder, preview size, what each preview shows (Animation, Static or Alpha Texture) and its frames, the dark surface look, your brush libraries with the bake buttons, the popup's size and opacity, names, the recent bar, the brush ring, which previews play and how fast, and your shortcuts.", l: ["A Preview Folder is required", "Your settings are saved in that folder too", "Bake Missing, Rebake All and Rescan sit with your Brush Libraries"] },
+    { v: "pref_preview_type", h: "Animation, Static or Alpha Texture", p: "Preview Type sets what each preview shows: the stroke playing, a still of the finished stroke, or the brush's own black and white texture image.", l: ["In its own Preview Type box", "Static bakes faster: one frame per brush", "Brushes without an image texture show their last frame"] },
+    { v: "pref_animate", h: "Which previews play", p: "All Previews play at once. Hovered Only plays just the one under the pointer, and None shows every finished stroke.", l: ["Playback speed and the pause at the end are set right below"] },
+    { v: "pref_size", h: "Preview size", p: "Type a size and the popup's previews follow: bigger to see detail, smaller to see more brushes at once.", l: ["48 to 320 px", "Columns and rows set how many show"] },
+    { v: "pref_names", h: "Names on or off", p: "Turn Brush Names off for a cleaner grid of previews.", l: ["On by default", "When on, names keep one size"] }
   ];
 
   var vids = [];
@@ -1460,6 +1498,129 @@ body{background:var(--bg)}
   lb.addEventListener("close", function () { lbv.pause(); lbv.removeAttribute("src"); lbv.load(); syncAll(); });
   lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
   $("#lbx").addEventListener("click", function () { lb.close(); });
+  (function () {   /* own scope: demo.js has functions with the same names (fitName) */
+  /* =====================================================================
+     PREVIEW RIBBONS: the real baked Brushaboo previews (img/spr sculpt, img/tp texture paint)
+     drawn on one canvas each, as the popup plays them: 24 frames at 24 fps, then 0.6 s on the
+     finished stroke. 24 fps, only while on screen and the tab is visible, DPR at most 1.5,
+     the finished stroke as a still frame under reduced motion.
+     ===================================================================== */
+  var SPR = {};
+  (window.BP && BP.brushes || []).forEach(function (b) { SPR["s:" + b.n] = { n: b.n, src: "img/spr/" + b.s + ".webp", f: b.f }; });
+  (window.BPT || []).forEach(function (b) { SPR["t:" + b.n] = { n: b.n, src: "img/tp/" + b.s + ".webp", f: b.f, tp: true }; });
+  var IMGS = {};
+  function img(src) { if (!IMGS[src]) { var i = new Image(); i.decoding = "async"; i.src = src; IMGS[src] = i; } return IMGS[src]; }
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r[0], y); g.lineTo(x + w - r[1], y); g.quadraticCurveTo(x + w, y, x + w, y + r[1]);
+    g.lineTo(x + w, y + h - r[2]); g.quadraticCurveTo(x + w, y + h, x + w - r[2], y + h); g.lineTo(x + r[3], y + h); g.quadraticCurveTo(x, y + h, x, y + h - r[3]);
+    g.lineTo(x, y + r[0]); g.quadraticCurveTo(x, y, x + r[0], y); g.closePath(); }
+  function fitName(g, s, w) { if (g.measureText(s).width <= w) return s;
+    var a = Math.ceil(s.length / 2), b = a; while (a > 1) { a--; b++; var t = s.slice(0, a) + "\u2026" + s.slice(b); if (g.measureText(t).width <= w) return t; } return s.slice(0, 3); }
+  var CYCLE = 38;                                            // 24 frames + 0.6 s hold, in 24 fps frames
+  function ribbon(cv, o) {
+    var list = o.keys.map(function (k) { return SPR[k]; }).filter(Boolean), g = cv.getContext("2d"), dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    var L = { cols: 0, rows: 0, T: 0, NH: 0, W: 0, H: 0, x0: 0 }, hov = -1, vis = false, raf = 0, t0 = 0, lastF = -1;
+    list.forEach(function (b) { img(b.src); });
+    function layout() {
+      var w = cv.parentNode.clientWidth, gap = o.gap || 10, rows = o.rows || 1, still = o.shelf ? 1 : 0;
+      var cols = Math.max(o.minCols || 3, Math.min(Math.ceil(list.length / rows), Math.floor((w + gap) / ((o.tile || 112) + gap))));
+      var T = Math.min(o.maxTile || 128, Math.floor((w - gap * (cols - 1)) / cols));
+      L.cols = cols; L.rows = rows; L.T = T; L.gap = gap; L.NH = o.names === false ? 0 : (T >= 100 ? 21 : 18);
+      L.rowH = L.NH + (L.NH ? 3 : 0) + T; L.labH = o.shelf ? 24 : 0;
+      L.W = cols * T + gap * (cols - 1); L.x0 = Math.floor((w - L.W) / 2);
+      L.H = o.shelf ? (L.labH + T + 18 + L.labH + L.rowH) : rows * L.rowH + gap * (rows - 1);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(L.H * dpr); cv.style.height = L.H + "px";
+      lastF = -1; draw(true);
+    }
+    function frameOf(i, t) {                                  // a diagonal wave: neighbours start a little later
+      if (reduce) return 23;
+      var col = i % L.cols, row = Math.floor(i / L.cols), k = ((t - col * 3 - row * 6) % CYCLE + CYCLE) % CYCLE;
+      return Math.min(23, k);
+    }
+    function tile(i, b, x, y, f) {
+      var T = L.T, NH = L.NH, py = y + (NH ? NH + 3 : 0), on = i === hov, act = o.act === b.n;
+      if (NH) { g.fillStyle = on || act ? "#395a8d" : "#292929"; rr(g, x, y, T, NH, [4, 4, 0, 0]); g.fill();
+        g.font = "500 " + (T >= 100 ? 11.6 : 10.6) + "px Inter, sans-serif"; var nm = fitName(g, b.n, T - 18), tw = g.measureText(nm).width;
+        g.fillStyle = "#1c1c1c"; rr(g, x + (T - tw) / 2 - 6, y + (NH - 15) / 2, tw + 12, 15, [3, 3, 3, 3]); g.fill();
+        g.fillStyle = "#d6d6d6"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(nm, x + T / 2, y + NH / 2 + .5); }
+      var im = IMGS[b.src]; g.save(); rr(g, x, py, T, T, NH ? [0, 0, 4, 4] : [5, 5, 5, 5]); g.clip(); g.fillStyle = "#232323"; g.fillRect(x, py, T, T);
+      if (im.complete && im.naturalWidth) g.drawImage(im, f * 128, 0, 128, 128, x, py, T, T);
+      g.restore();
+      if (on || act) { g.strokeStyle = on ? "#4f7fc4" : "rgba(69,110,172,.85)"; g.lineWidth = 2; rr(g, x - 1, y - 1, T + 2, py - y + T + 2, [5, 5, 5, 5]); g.stroke(); }
+      if (b.tp && o.tpDot) { g.fillStyle = "rgba(20,20,20,.72)"; rr(g, x + 5, py + T - 19, 15, 14, [3, 3, 3, 3]); g.fill();
+        g.fillStyle = "#f3a35a"; g.beginPath(); g.arc(x + 12.5, py + T - 12, 3.6, 0, 6.3); g.fill(); }
+    }
+    function label(text, y, color) { g.font = "700 11px Inter, sans-serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = color; g.fillText(text.toUpperCase(), L.x0 + 1, y); }
+    function draw(force) {
+      var t = reduce ? 0 : Math.floor((performance.now() - t0) / (1000 / 24));
+      if (!force && t === lastF) return; lastF = t;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+      var n = Math.min(list.length, L.cols * L.rows), i, x, y;
+      if (o.shelf) {                                         // Blender's real shelf icons above, the same brushes in Brushaboo below
+        label(o.shelfLabel, 10, "#ff9c9c");
+        var sh = img(o.shelf); y = L.labH;
+        for (i = 0; i < Math.min(list.length, L.cols); i++) { x = L.x0 + i * (L.T + L.gap);
+          g.save(); rr(g, x, y, L.T, L.T, [6, 6, 6, 6]); g.clip(); g.fillStyle = "#2b2b2b"; g.fillRect(x, y, L.T, L.T);
+          if (sh.complete && sh.naturalWidth) g.drawImage(sh, 4 + 68 * i, 4, 65, 66, x, y, L.T, L.T * 66 / 65); g.restore(); }
+        y += L.T + 18; label(o.afterLabel, y + 10, "#8fe3b0"); y += L.labH;
+        for (i = 0; i < Math.min(list.length, L.cols); i++) tile(i, list[i], L.x0 + i * (L.T + L.gap), y, frameOf(i, t));
+        return;
+      }
+      for (i = 0; i < n; i++) { x = L.x0 + (i % L.cols) * (L.T + L.gap); y = Math.floor(i / L.cols) * (L.rowH + L.gap); tile(i, list[i], x, y, frameOf(i, t)); }
+    }
+    function loop() { raf = 0; if (!vis || document.hidden || reduce) return; draw(false); raf = requestAnimationFrame(loop); }
+    function go() { if (!raf && vis && !document.hidden && !reduce) raf = requestAnimationFrame(loop); }
+    cv.addEventListener("pointermove", function (e) {
+      var r = cv.getBoundingClientRect(), mx = e.clientX - r.left - L.x0, my = e.clientY - r.top, c = Math.floor(mx / (L.T + L.gap)), h = -1;
+      if (o.shelf) { var ty = L.labH + L.T + 18 + L.labH; if (my >= ty && c >= 0 && c < L.cols && mx - c * (L.T + L.gap) <= L.T) h = c; }
+      else { var rw = Math.floor(my / (L.rowH + L.gap)); if (mx >= 0 && c < L.cols && mx - c * (L.T + L.gap) <= L.T && my - rw * (L.rowH + L.gap) <= L.rowH) h = rw * L.cols + c; }
+      if (h >= Math.min(list.length, L.cols * L.rows)) h = -1;
+      if (h !== hov) { hov = h; cv.title = h >= 0 ? list[h].n + (list[h].tp ? " (Texture Paint)" : "") : ""; draw(true); }
+    });
+    cv.addEventListener("pointerleave", function () { if (hov !== -1) { hov = -1; draw(true); } });
+    Object.keys(IMGS).forEach(function (s) { if (!IMGS[s].complete) IMGS[s].addEventListener("load", function () { draw(true); }); });
+    var rt = 0; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 120); }, { passive: true });
+    if (hasIO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { draw(true); go(); } }, { rootMargin: "60px 0px" }).observe(cv);
+    else vis = true;
+    document.addEventListener("visibilitychange", go);
+    t0 = performance.now(); layout(); go();
+  }
+  var HERO = ["s:Clay Strips", "s:Snake Hook", "s:Hex Bolt", "t:Bricks", "s:Crease Sharp", "s:Dragon Scales", "t:Paint Soft", "s:Inflate/Deflate", "s:Rivet Ring",
+    "s:Draw Sharp", "t:Waves", "s:Relax Pinch", "s:Crack Burst", "s:Grab Cloth", "t:Hex Plates", "s:Layer", "s:Zigzag Stitch", "s:Pinch/Magnify", "t:Zigzag Stitch", "s:Fish Scales"];
+  var c1 = $("#heroTiles"); if (c1) ribbon(c1, { keys: HERO, rows: 2, tile: 112, maxTile: 124, gap: 10, minCols: 3, tpDot: true });
+  var c2 = $("#shelfTiles"); if (c2) ribbon(c2, { keys: ["s:Blob", "s:Clay", "s:Clay Strips", "s:Clay Thumb", "s:Crease Polish", "s:Crease Sharp", "s:Draw", "s:Draw Sharp"],
+    rows: 1, tile: 82, maxTile: 104, gap: 10, minCols: 4, act: "Draw", shelf: "img/shelf.webp", shelfLabel: "Blender's brush shelf", afterLabel: "The same brushes in Brushaboo" });
+  var c3 = $("#ctaTiles"); if (c3) ribbon(c3, { keys: ["s:Round Rivet", "t:Fish Scales", "s:Elastic Grab", "s:Cross Stitch", "t:Paint Hard", "s:Clay Thumb", "s:Knurl", "t:Rivet Ring", "s:Scrape/Fill", "s:Split Crack"],
+    rows: 1, tile: 84, maxTile: 92, gap: 9, minCols: 4, names: false, tpDot: true });
+
+  /* WATCH: chapter headers between the stacked clips, and a chapter index at the top */
+  var CHAP = [
+    { at: "open_pick", t: "Pick a brush", s: "Open, look, click." },
+    { at: "search", t: "Find it fast", s: "Search, tabs and your own libraries." },
+    { at: "recent", t: "Keep favourites close", s: "Recents and bookmarks." },
+    { at: "texpaint", t: "Texture Paint", s: "The same popup for painting." },
+    { at: "brush_menu", t: "Around the popup", s: "Settings, moving, names, baking.", th: "move_scroll" }
+  ];
+  var clipsEl = $("#clips"), idx = $("#chapIdx");
+  if (clipsEl && idx) {
+    var arts = [].slice.call(clipsEl.children), byName = {};
+    arts.forEach(function (a) { var v = $("video", a); if (v) byName[v._name] = a; });
+    CHAP.forEach(function (c, i) {
+      var a = byName[c.at]; if (!a) return;
+      var n = 0, k = arts.indexOf(a), stop = i + 1 < CHAP.length ? byName[CHAP[i + 1].at] : null;
+      for (var j = k; j < arts.length && arts[j] !== stop; j++) n++;
+      var h = document.createElement("div"); h.className = "chap rv"; h.id = "ch" + (i + 1);
+      h.innerHTML = '<span class="chap-k">Chapter ' + (i + 1) + '</span><h3 class="chap-t"></h3><span class="chap-s"></span>';
+      $(".chap-t", h).textContent = c.t; $(".chap-s", h).textContent = c.s;
+      clipsEl.insertBefore(h, a); if (hasIO && !reduce) rio.observe(h); else h.classList.add("in");
+      var b = document.createElement("button"); b.type = "button"; b.className = "ci";
+      b.innerHTML = '<img alt="" loading="lazy" width="144" height="81"><span class="ci-n">' + (i + 1) + '</span><span class="ci-t"></span><span class="ci-c">' + n + (n > 1 ? " clips" : " clip") + '</span>';
+      $("img", b).src = "img/ch/" + (c.th || c.at) + ".webp"; $(".ci-t", b).textContent = c.t;
+      b.addEventListener("click", function () { h.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
+      idx.appendChild(b);
+    });
+  }
+  })();
+
 })();
 </script>
 </body>
