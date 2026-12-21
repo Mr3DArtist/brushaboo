@@ -787,9 +787,9 @@ body{background:var(--bg)}
   <nav class="qnav" aria-label="Page">
     <span class="ind" aria-hidden="true"></span>
     <a class="l" data-sec="try" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_try" target="_top">Try it</a>
-    <a class="l" data-sec="fixes" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_fixes" target="_top">What it fixes</a>
     <a class="l" data-sec="watch" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_watch" target="_top">Watch</a>
     <a class="l" data-sec="prefs" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_prefs" target="_top">Settings</a>
+    <a class="l" data-sec="fixes" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_fixes" target="_top">What it fixes</a>
     <a class="l" data-sec="features" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_features" target="_top">Features</a>
     <a class="l" data-sec="changelog" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_changelog" target="_top">Changelog</a>
   </nav>
@@ -869,23 +869,6 @@ body{background:var(--bg)}
   </div>
 </section>
 
-<!-- ============================== WHAT IT FIXES ============================== -->
-<section id="fixes" aria-labelledby="fix-h">
-  <div class="wrap">
-    <div class="center rv"><div class="eyebrow">What it fixes</div><h2 id="fix-h">Stop guessing <span class="grad">what a brush does.</span></h2>
-      <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it. And your own brush packs go in with a few clicks.</p></div>
-    <figure class="cmp rv"><canvas id="shelfTiles" role="img" aria-label="Above: Blender's brush shelf with one still icon per brush. Below: the same brushes in Brushaboo, each playing its stroke"></canvas>
-      <figcaption>Above: Blender's brush shelf, one still icon per brush. Below: the same brushes in Brushaboo, each playing its own stroke.</figcaption></figure>
-    <div class="fixes">
-      <div class="fx rv"><span class="ft-n">01</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>See the stroke, not an icon</h3><p>Every preview plays the brush's own stroke, with the brush ring following it.</p><div class="was"><b>Before</b>Picking from still icons and trying strokes to find out.</div></div>
-      <div class="fx rv"><span class="ft-n">02</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span>No test strokes to undo</h3><p>Compare brushes side by side in the popup instead of on your model.</p><div class="was"><b>Before</b>Stroke, Ctrl+Z, next brush, stroke, Ctrl+Z.</div></div>
-      <div class="fx rv"><span class="ft-n">03</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span>Find it by typing</h3><p>Open the popup and type. The previews filter as you type.</p><div class="was"><b>Before</b>Scrolling a long shelf of look alike icons.</div></div>
-      <div class="fx rv"><span class="ft-n">04</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Big libraries, tidy</h3><p>Your brush packs get a column with their sub folders, plus recents and bookmarks.</p><div class="was"><b>Before</b>Hunting through hundreds of brushes from packs.</div></div>
-      <div class="fx wide rv"><span class="ft-n">05</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Add your brush packs in a few clicks</h3><p>Click + under Brush Libraries and pick a folder. Brush .blend files and plain images both work: images become brushes, sub folders become categories, and the previews render on their own.</p><div class="was"><b>Before</b>Setting up asset libraries, or making a brush for every image by hand.</div></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== WATCH ============================== -->
 <section id="watch" class="spot" aria-labelledby="w-h">
   <div class="blob" aria-hidden="true" style="left:-220px;top:120px"></div>
@@ -905,6 +888,23 @@ body{background:var(--bg)}
       <p class="lead">Preview size, layout, what each preview shows and how it plays: set it all in Brushaboo's preferences.</p>
       <div class="where">Find them in <b>Edit</b><i>›</i><b>Preferences</b><i>›</i><b>Addons</b><i>›</i><b>Brushaboo</b></div></div>
     <div class="clips" id="pclips"></div>
+  </div>
+</section>
+
+<!-- ============================== WHAT IT FIXES ============================== -->
+<section id="fixes" aria-labelledby="fix-h">
+  <div class="wrap">
+    <div class="center rv"><div class="eyebrow">What it fixes</div><h2 id="fix-h">Stop guessing <span class="grad">what a brush does.</span></h2>
+      <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it. And your own brush packs go in with a few clicks.</p></div>
+    <figure class="cmp rv"><canvas id="shelfTiles" role="img" aria-label="Above: Blender's brush shelf with one still icon per brush. Below: the same brushes in Brushaboo, each playing its stroke"></canvas>
+      <figcaption>Above: Blender's brush shelf, one still icon per brush. Below: the same brushes in Brushaboo, each playing its own stroke.</figcaption></figure>
+    <div class="fixes">
+      <div class="fx rv"><span class="ft-n">01</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>See the stroke, not an icon</h3><p>Every preview plays the brush's own stroke, with the brush ring following it.</p><div class="was"><b>Before</b>Picking from still icons and trying strokes to find out.</div></div>
+      <div class="fx rv"><span class="ft-n">02</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span>No test strokes to undo</h3><p>Compare brushes side by side in the popup instead of on your model.</p><div class="was"><b>Before</b>Stroke, Ctrl+Z, next brush, stroke, Ctrl+Z.</div></div>
+      <div class="fx rv"><span class="ft-n">03</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span>Find it by typing</h3><p>Open the popup and type. The previews filter as you type.</p><div class="was"><b>Before</b>Scrolling a long shelf of look alike icons.</div></div>
+      <div class="fx rv"><span class="ft-n">04</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Big libraries, tidy</h3><p>Your brush packs get a column with their sub folders, plus recents and bookmarks.</p><div class="was"><b>Before</b>Hunting through hundreds of brushes from packs.</div></div>
+      <div class="fx wide rv"><span class="ft-n">05</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Add your brush packs in a few clicks</h3><p>Click + under Brush Libraries and pick a folder. Brush .blend files and plain images both work: images become brushes, sub folders become categories, and the previews render on their own.</p><div class="was"><b>Before</b>Setting up asset libraries, or making a brush for every image by hand.</div></div>
+    </div>
   </div>
 </section>
 
@@ -1399,6 +1399,7 @@ body{background:var(--bg)}
      CLIPS, one under another. A clip plays while it is on screen.
      ===================================================================== */
   var CH = [
+    { v: "preview_types", h: "Three preview types", p: "Pick what every preview shows. Animation plays each brush's stroke, Static shows the finished stroke as a still, and Alpha Texture shows each brush's own black and white image, handy for alpha brush libraries.", l: ["Switch any time in the Preview Type box", "The same brushes in all three types", "Brushes without an image texture show their last frame"] },
     { v: "open_pick", h: "Alt+B, look, pick", p: "Press Alt+B in Sculpt Mode and every brush shows up as a preview playing its own stroke. You see what a brush does before you use it, and one click picks it.", l: ["Your current brush is outlined in blue", "Opens over the 3D View you are working in", "Click a preview and the popup closes"] },
     { v: "hold_pick", h: "Hold to peek, click to pick", p: "Hold Alt+B to show the popup, move over a preview and click it. Let go and you are sculpting with your new brush.", l: ["A quick tap keeps it open instead", "Prefer tapping? Choose Tap in the preferences", "Let go without clicking and nothing changes"] },
     { v: "search", h: "Just start typing", p: "With the popup open, type a few letters and the previews filter as you type. No search field to click, no long list to scroll.", l: ["Search starts with the first key", "Enter uses the brush under the pointer, or the first match", "Esc clears the search"] },
@@ -1420,7 +1421,6 @@ body{background:var(--bg)}
   var PR = [
     { v: "pref_tour", h: "Every setting on one page", p: "The Preview Folder, preview size, what each preview shows (Animation, Static or Alpha Texture) and its frames, the dark surface look, your brush libraries with the bake buttons, the popup's size and opacity, names, the recent bar, the brush ring, which previews play and how fast, and your shortcuts.", l: ["A Preview Folder is required", "Your settings are saved in that folder too", "Bake Missing, Rebake All and Rescan sit with your Brush Libraries"] },
     { v: "pref_preview_type", h: "Animation, Static or Alpha Texture", p: "Preview Type sets what each preview shows: the stroke playing, a still of the finished stroke, or the brush's own black and white texture image.", l: ["In its own Preview Type box", "Static bakes faster: one frame per brush", "Brushes without an image texture show their last frame"] },
-    { v: "preview_types", h: "See the difference", p: "Animation plays every brush's stroke. Static shows the finished stroke as a still. Alpha Texture shows each brush's own black and white texture image, handy for alpha brush libraries.", l: ["Pick the one that suits your library", "Switch any time in the Preview Type box", "Brushes without an image texture show their last frame"] },
     { v: "pref_animate", h: "Which previews play", p: "All Previews play at once. Hovered Only plays just the one under the pointer, and None shows every finished stroke.", l: ["Playback speed and the pause at the end are set right below"] },
     { v: "pref_size", h: "Preview size", p: "Type a size and the popup's previews follow: bigger to see detail, smaller to see more brushes at once.", l: ["48 to 320 px", "Columns and rows set how many show"] },
     { v: "pref_names", h: "Names on or off", p: "Turn Brush Names off for a cleaner grid of previews.", l: ["On by default", "When on, names keep one size"] }
@@ -1598,7 +1598,7 @@ body{background:var(--bg)}
 
   /* WATCH: chapter headers between the stacked clips, and a chapter index at the top */
   var CHAP = [
-    { at: "open_pick", t: "Pick a brush", s: "Open, look, click." },
+    { at: "preview_types", t: "See every brush", s: "Three preview types, then open, look, click." },
     { at: "search", t: "Find it fast", s: "Search, tabs and your own libraries." },
     { at: "recent", t: "Keep favourites close", s: "Recents and bookmarks." },
     { at: "texpaint", t: "Texture Paint", s: "The same popup for painting." },
