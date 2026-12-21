@@ -748,6 +748,29 @@ body{background:var(--bg)}
 /* the fifth fix (adding brush packs) spans the whole row */
 @media (min-width:700px){.fixes .fx.wide{grid-column:1/-1}}
 
+/* ---------- SCULPT A CLAY BALL (three.js; the clay itself is img/sculpt.js, loaded near the section) ---------- */
+.sc{display:grid;gap:14px;margin-top:34px}
+.sc-pick{display:block;width:100%;outline:none;border-radius:10px}
+.sc-pick:focus-visible{box-shadow:0 0 0 2px #6fd6ff}
+.sc-stage{position:relative;height:clamp(380px,62vh,580px);border-radius:18px;border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(ellipse 60% 55% at 50% 45%,#2a2b30 0%,#17181b 70%,#121315 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -30px rgba(0,0,0,.9)}
+.sc-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sc-stage.turning canvas{cursor:grabbing}
+.sc-bar{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}
+.sc-bar>*{pointer-events:auto}
+.sc-b{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:8px;background:#395a8d;color:#eef4ff;font-size:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sc-b b{font-weight:600}
+.sc-f{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:8px;background:rgba(40,40,40,.92);color:#cfd3d9;font-size:12.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sc-f input{width:96px;accent-color:#4a9eff}
+.sc-t{height:30px;padding:0 12px;border-radius:8px;border:0;background:rgba(40,40,40,.92);color:#cfd3d9;font:500 12.5px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sc-t:hover{background:#3a3a3a;color:#fff}.sc-t[aria-pressed="true"]{background:#4772b3;color:#fff}
+.sc-t:focus-visible{outline:2px solid #6fd6ff;outline-offset:2px}
+#scReset{margin-left:auto}
+.sc-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-size:14px;pointer-events:none;transition:opacity .4s}
+.sc-stage.ready .sc-load{opacity:0}
+.sc-hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--faint);font-size:12.5px;pointer-events:none}
+@media (max-width:640px){.sc-f input{width:70px}.sc-hint{font-size:11.5px;padding:0 10px}#scReset{margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -863,6 +886,30 @@ body{background:var(--bg)}
       </div>
       <p class="small-note">Best on a computer: the keyboard, the wheel and right click work there.</p>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SCULPT A CLAY BALL (three.js) ============================== -->
+<section id="sculpt" aria-labelledby="sc-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="center rv"><div class="eyebrow">Play with clay</div><h2 id="sc-h">Pick a brush, <span class="grad">then sculpt.</span></h2>
+      <p class="lead">A little sculpting toy right here on the page. Choose a brush from its preview, the way Brushaboo shows them, then drag on the clay.</p></div>
+    <div class="sc rv">
+      <canvas id="scPick" class="sc-pick" tabindex="0" role="img" aria-label="Brushes to sculpt with: Draw, Clay Strips, Inflate/Deflate, Crease Sharp, Pinch/Magnify, Flatten/Contrast, Smooth and Grab. Left and right arrow keys change the brush."></canvas>
+      <div class="sc-stage" id="scStage">
+        <canvas id="scView" aria-label="Clay ball: drag on it to sculpt, drag beside it to turn it"></canvas>
+        <div class="sc-bar">
+          <span class="sc-b"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><b id="scBrush">Draw</b></span>
+          <label class="sc-f">Size<input id="scSize" type="range" min="0.1" max="0.5" step="0.01" value="0.24"></label>
+          <label class="sc-f">Strength<input id="scStr" type="range" min="0.1" max="1" step="0.05" value="0.5"></label>
+          <button type="button" class="sc-t" id="scInv" aria-pressed="false" title="Or hold Ctrl while you drag">Invert</button>
+          <button type="button" class="sc-t" id="scReset">Reset</button>
+        </div>
+        <div class="sc-load" id="scLoad">Loading the clay</div>
+        <div class="sc-hint">Drag on the clay to sculpt. Drag beside it to turn it. Hold Ctrl to invert.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1529,7 +1576,7 @@ body{background:var(--bg)}
     var L = { cols: 0, rows: 0, T: 0, NH: 0, W: 0, H: 0, x0: 0 }, hov = -1, vis = false, raf = 0, t0 = 0, lastF = -1;
     list.forEach(function (b) { img(b.src); });
     function layout() {
-      var w = cv.parentNode.clientWidth, gap = o.gap || 10, rows = o.rows || 1, still = o.shelf ? 1 : 0;
+      var w = cv.parentNode.clientWidth, gap = o.gap || 10, rows = (typeof o.rows === "function" ? o.rows(w) : o.rows) || 1, still = o.shelf ? 1 : 0;
       var cols = Math.max(o.minCols || 3, Math.min(Math.ceil(list.length / rows), Math.floor((w + gap) / ((o.tile || 112) + gap))));
       var T = Math.min(o.maxTile || 128, Math.floor((w - gap * (cols - 1)) / cols));
       L.cols = cols; L.rows = rows; L.T = T; L.gap = gap; L.NH = o.names === false ? 0 : (T >= 100 ? 21 : 18);
@@ -1577,11 +1624,25 @@ body{background:var(--bg)}
     }
     function loop() { raf = 0; if (!vis || document.hidden || reduce) return; draw(false); raf = requestAnimationFrame(loop); }
     function go() { if (!raf && vis && !document.hidden && !reduce) raf = requestAnimationFrame(loop); }
-    cv.addEventListener("pointermove", function (e) {
+    function at(e) {
       var r = cv.getBoundingClientRect(), mx = e.clientX - r.left - L.x0, my = e.clientY - r.top, c = Math.floor(mx / (L.T + L.gap)), h = -1;
       if (o.shelf) { var ty = L.labH + L.T + 18 + L.labH; if (my >= ty && c >= 0 && c < L.cols && mx - c * (L.T + L.gap) <= L.T) h = c; }
       else { var rw = Math.floor(my / (L.rowH + L.gap)); if (mx >= 0 && c < L.cols && mx - c * (L.T + L.gap) <= L.T && my - rw * (L.rowH + L.gap) <= L.rowH) h = rw * L.cols + c; }
       if (h >= Math.min(list.length, L.cols * L.rows)) h = -1;
+      return h;
+    }
+    if (o.onPick) {                                           // a picker (the clay section): click or arrow keys choose a brush
+      cv.style.cursor = "pointer";
+      var choose = function (i) { if (i < 0 || i >= list.length) return; o.act = list[i].n; o.onPick(list[i].n); draw(true); };
+      cv.addEventListener("click", function (e) { choose(at(e)); });
+      cv.addEventListener("keydown", function (e) {
+        var i = list.findIndex(function (b) { return b.n === o.act; });
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); choose((i + 1) % list.length); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); choose((i - 1 + list.length) % list.length); }
+      });
+    }
+    cv.addEventListener("pointermove", function (e) {
+      var h = at(e);
       if (h !== hov) { hov = h; cv.title = h >= 0 ? list[h].n + (list[h].tp ? " (Texture Paint)" : "") : ""; draw(true); }
     });
     cv.addEventListener("pointerleave", function () { if (hov !== -1) { hov = -1; draw(true); } });
@@ -1713,6 +1774,32 @@ body{background:var(--bg)}
     cv._bf = { running: function () { return run; }, tiles: function () { return tiles.length; },
       probe: function () { var t = tiles[tiles.length - 1]; return t ? { x: t.x, y: t.y, hot: +t.hot.toFixed(2), ox: +t.ox.toFixed(1), n: t.b.n } : null; } };
   }
+  /* SCULPT A CLAY BALL: the picker is a preview ribbon; the three.js clay (img/sculpt.js) loads only
+     when the section comes near, and draws only when something changes */
+  var scS = $("#scStage"), scP = $("#scPick");
+  if (scS && scP) {
+    var SC = ["Draw", "Clay Strips", "Inflate/Deflate", "Crease Sharp", "Pinch/Magnify", "Flatten/Contrast", "Smooth", "Grab"];
+    var sc = null, scCur = "Draw", scName = $("#scBrush"), scSize = $("#scSize"), scStr = $("#scStr"), scInv = $("#scInv");
+    var scPick = function (n) { scCur = n; if (scName) scName.textContent = n; if (sc) sc.setBrush(n); };
+    ribbon(scP, { keys: SC.map(function (n) { return "s:" + n; }), rows: function (w) { return w < 760 ? 2 : 1; }, tile: 84, maxTile: 116, gap: 10, minCols: 4, act: "Draw", onPick: scPick });
+    scSize.addEventListener("input", function () { if (sc) sc.setSize(+scSize.value); });
+    scStr.addEventListener("input", function () { if (sc) sc.setStrength(+scStr.value); });
+    scInv.addEventListener("click", function () { scInv.setAttribute("aria-pressed", scInv.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+    $("#scReset").addEventListener("click", function () { if (sc) sc.reset(); });
+    var scLoad = function () {
+      if (scLoad.done) return; scLoad.done = true;
+      var el = document.createElement("script"); el.src = "img/sculpt.js"; el.async = true;
+      el.onload = function () {
+        try { sc = window.BBSculpt.mount(scS, $("#scView"), { brush: scCur, invertDefault: function () { return scInv.getAttribute("aria-pressed") === "true"; } });
+          sc.setSize(+scSize.value); sc.setStrength(+scStr.value); scS.classList.add("ready"); window._bbSculpt = sc; }
+        catch (x) { $("#scLoad").textContent = "The clay needs WebGL, which this browser has turned off."; }
+      };
+      el.onerror = function () { $("#scLoad").textContent = "The clay could not load. Reload the page to try again."; };
+      document.head.appendChild(el);
+    };
+    if (hasIO) new IntersectionObserver(function (es) { if (es[0].isIntersecting) scLoad(); }, { rootMargin: "700px 0px" }).observe(scS); else scLoad();
+  }
+
   $$("canvas.tabfield").forEach(function (c) { try { brushField(c); } catch (e) { /* decoration only: never block the page */ } });
 
   /* LOGO HOVER: the stroke draws again from its start while the brush ring rides its tip (0.8 s),
