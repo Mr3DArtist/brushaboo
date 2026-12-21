@@ -1622,14 +1622,20 @@ body{background:var(--bg)}
     /* the tiles keep to a band along each side edge: the gutter beside the section's own content */
     var wrapEl = host.querySelector(".wrap");
     function gutter() { var cw = wrapEl ? Math.min(W, wrapEl.getBoundingClientRect().width) : 760; return (W - cw) / 2 + 12; }
-    function band() { return Math.max(60, Math.min(W * 0.26, gutter())); }
-    function tileSize() { return Math.max(56, Math.min(96, band() - 28)); }
-    function edgeLimits(side, w) { var b = band(); return side ? [W - b + w / 2 + 8, Math.max(W - b + w / 2 + 10, W - w / 2 - 10)] : [w / 2 + 10, Math.max(w / 2 + 12, b - w / 2 - 8)]; }
+    /* NARROW (owner: the Superhive iframe is 832 px, no room beside the content): tiles keep a
+       readable size, drift along the very edges, partly past them, dimmed behind the content */
+    var narrow = false;
+    function band() { return narrow ? 125 : Math.max(60, Math.min(W * 0.26, gutter())); }
+    function tileSize() { return narrow ? 74 : Math.max(56, Math.min(96, band() - 28)); }
+    function edgeLimits(side, w) { var b = band();
+      if (narrow) return side ? [W - b + w * 0.1, W - w * 0.15] : [w * 0.15, b - w * 0.1];
+      return side ? [W - b + w / 2 + 8, Math.max(W - b + w / 2 + 10, W - w / 2 - 10)] : [w / 2 + 10, Math.max(w / 2 + 12, b - w / 2 - 8)]; }
     function edgeX(s) { var l = edgeLimits(s.side, s.T); return l[0] + rnd() * (l[1] - l[0]); }
     function size() {
       var r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      tiles = []; if (gutter() < 84) return;                        // no room beside the content (narrow screens): no tiles, nothing runs
+      tiles = []; if (W < 600) return;                              // phones: no tiles, nothing runs
+      narrow = gutter() < 84;
       var T0 = tileSize(), n = Math.round(Math.max(4, Math.min(14, 2 * band() * H / 26000))); seed = 11 + base;
       var order = list.slice(); for (var q = order.length - 1; q > 0; q--) { var r2 = Math.floor(rnd() * (q + 1)), tq = order[q]; order[q] = order[r2]; order[r2] = tq; }   // each brush once per section
       for (var i = 0; i < n; i++) {
@@ -1660,7 +1666,7 @@ body{background:var(--bg)}
     function caches() { tiles.forEach(function (s) { s.c0 = chrome(s, false); s.c1 = chrome(s, true); s.NH = Math.round(s.T * 0.18); }); }
     function drawTile(s, cx, cy, f) {
       var T = s.T, NH = s.NH, h = NH + 2 + T, x = cx - T / 2, y = cy - h / 2, hot = s.hot, cw = T + 6 + PADC * 2, ch = h + 6 + PADC * 2;
-      var a = Math.min(1, 0.42 + 0.5 * s.z + hot * 0.4);
+      var a = Math.min(1, (0.42 + 0.5 * s.z) * (narrow ? 0.75 : 1) + hot * 0.4);
       g.globalAlpha = a; g.drawImage(s.c0, x - 3 - PADC, y - 3 - PADC, cw, ch);
       if (hot > 0.02) { g.globalAlpha = a * Math.min(1, hot * 1.4); g.drawImage(s.c1, x - 3 - PADC, y - 3 - PADC, cw, ch); g.globalAlpha = a; }
       var y0 = y + NH + 2, im = IMGS[s.b.src];
