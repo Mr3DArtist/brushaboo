@@ -7,274 +7,253 @@
 <meta name="description" content="Brushaboo 1.0.0 by Mr3D: press Alt+B in Sculpt Mode or Texture Paint and see every brush with an animated preview of its own stroke. Search, libraries, recents, bookmarks. Blender 5.2 and newer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
   var PALETTE = {
-    paper: "#efeae0",  paper2: "#f7f4ee", ink: "#141416", ink2: "#3b3a36", plate: "#1b1b1e",
-    muted: "#6f6a60",  faint: "#9a958a",  rule: "rgba(20,20,22,.12)", rule2: "rgba(20,20,22,.22)",
-    accent: "#2a56d4", accent2: "#8fb4ff"
+    black: "#111111", white: "#fbfaf6", yellow: "#ffd400", pink: "#ff6bb5", cyan: "#47d4ff",
+    orange: "#ff8a2a", lime: "#a6e83a", blue: "#2457ff"
   };
   Object.keys(PALETTE).forEach(function (k) { document.documentElement.style.setProperty("--" + k, PALETTE[k]); });
 </script>
 <style>
 /* =====================================================================
-   Brushaboo 1.0.0 product page, design 2: "the brush catalogue".
-   Paper, ink and one blue, serif display type, numbered sections, plates.
+   Brushaboo 1.0.0 product page, design 3: "the poster".
+   Anton headlines, solid colour blocks, thick black outlines, hard shadows.
    Every colour comes from ONE place: var PALETTE in the <head> script.
-   The first design is kept as index_v1.html (built by make_page.py).
+   Backups: index_v1.html (make_page.py), index_v2.html (make_page_v2.py).
    ===================================================================== */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--toph,110px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--white);color:var(--black);font:400 16.5px/1.6 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,canvas,video{max-width:100%}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:400}
 p{margin:0}
-:root{--ease:cubic-bezier(.2,.8,.2,1);--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-@media (max-width:560px){.wrap{padding:0 18px}}
-em{font-style:italic;color:var(--accent)}
-kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 7px;border-radius:5px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--rule2),0 2px 0 var(--rule2);font:600 12.5px/1 var(--mono);color:var(--ink);vertical-align:2px}
-.p{color:var(--muted);margin:0 4px}
 button{font:inherit;color:inherit}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--d:"Anton",Impact,"Arial Narrow",sans-serif;--bw:3px;--sh:6px 6px 0 var(--black)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media (max-width:560px){.wrap{padding:0 16px}:root{--bw:2.5px;--sh:4px 4px 0 var(--black)}}
+mark{background:none;color:inherit}
+kbd{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 12px;border-radius:8px;background:var(--white);border:var(--bw) solid var(--black);box-shadow:0 4px 0 var(--black);font:700 15px/1 "Space Grotesk",sans-serif;color:var(--black)}
+.p{font-weight:700;margin:0 6px}
 
-/* ---------- masthead ---------- */
-.top{position:sticky;top:0;z-index:50;background:var(--paper);box-shadow:0 1px 0 var(--rule)}
-.mast{max-width:1180px;margin:0 auto;padding:0 32px;height:60px;display:flex;align-items:center;gap:16px}
+/* ---------- top bar: black with yellow ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--black);color:var(--white);border-bottom:var(--bw) solid var(--black)}
+.mast{max-width:1180px;margin:0 auto;padding:0 32px;height:62px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand .bn{font:400 27px/1 var(--serif);letter-spacing:.005em}
+.brand .bn{font:400 30px/1 var(--d);text-transform:uppercase;letter-spacing:.01em;color:var(--yellow)}
 .brand .bs{stroke-dasharray:40;stroke-dashoffset:0}
 .brand:hover .bs{animation:bsdraw .9s var(--ease) 1}
 @keyframes bsdraw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
-.brand .br{transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease)}
-.brand:hover .br{transform:translate(-13px,7px)}
-.verbtn{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:999px;text-decoration:none;font:500 12px/1 var(--mono);box-shadow:inset 0 0 0 1px var(--rule2)}
-.verbtn .vl{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
-.verbtn .vn{font-weight:600}
-.verbtn:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.verbtn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;background:var(--white);color:var(--black);text-decoration:none;font:700 12.5px/1 "Space Grotesk",sans-serif;border:2px solid var(--white)}
+.verbtn .vl{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding:3px 6px;border-radius:999px;background:var(--lime)}
+.verbtn:hover{background:var(--yellow);border-color:var(--yellow)}
 .top .buy.sm{margin-left:auto}
-.qnav{position:relative;max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:stretch;gap:26px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rule)}
+.qnav{position:relative;background:var(--yellow);color:var(--black);border-top:var(--bw) solid var(--black);height:44px;display:flex;align-items:stretch;gap:6px;padding:0 max(32px,calc((100vw - 1116px)/2));overflow-x:auto;scrollbar-width:none}
 .qnav::-webkit-scrollbar{display:none}
-.qnav a{display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .2s}
-.qnav a i{font-style:normal;color:var(--faint)}
-.qnav a:hover,.qnav a.on{color:var(--ink)}
-.qnav a.on i{color:var(--accent)}
-.qnav .ind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ink);opacity:0;transition:transform .35s var(--ease),width .35s var(--ease),opacity .2s}
-@media (max-width:560px){.mast{padding:0 18px;gap:10px;height:56px}.qnav{padding:0 18px;gap:20px}.brand .bn{font-size:24px}.verbtn .vl{display:none}}
+.qnav a{position:relative;z-index:1;display:flex;align-items:center;padding:0 12px;white-space:nowrap;text-decoration:none;font:400 17px/1 var(--d);text-transform:uppercase;letter-spacing:.03em;transition:color .2s}
+.qnav a.on{color:var(--yellow)}
+.qnav .ind{position:absolute;left:0;top:7px;height:30px;width:0;border-radius:6px;background:var(--black);opacity:0;transition:transform .35s var(--ease),width .35s var(--ease),opacity .2s}
+@media (max-width:560px){.mast{padding:0 16px;gap:10px;height:56px}.qnav{padding:0 10px}.brand .bn{font-size:25px}.verbtn .vl{display:none}}
 @media (max-width:380px){.brand .bn{display:none}}
 
 /* ---------- buttons ---------- */
-.buy{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:3px;border:0;background:var(--ink);color:var(--paper);font:600 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
-.buy:hover{background:var(--accent)}
-.buy:hover svg{transform:translateX(3px)}
-.buy svg{transition:transform .2s var(--ease)}
-.buy.sm{height:36px;padding:0 15px;font-size:13.5px}
-.buy.inv{background:var(--paper);color:var(--ink)}
-.buy.inv:hover{background:var(--ink);color:var(--paper)}
-.buy.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.buy.ghost:hover{background:var(--ink);color:var(--paper)}
-.txt{background:none;border:0;padding:6px 2px;cursor:pointer;font:500 15px/1 Inter,sans-serif;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:5px}
-.txt:hover{text-decoration-color:var(--ink)}
+.buy{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;border-radius:10px;border:var(--bw) solid var(--black);background:var(--yellow);color:var(--black);font:400 22px/1 var(--d);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+.buy:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--black)}
+.buy:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--black)}
+.buy.sm{height:38px;padding:0 15px;font-size:17px;box-shadow:none;border-color:var(--yellow)}
+.buy.sm:hover{transform:none;background:var(--white);border-color:var(--white)}
+.buy.alt{background:var(--white)}
 
-/* ---------- cover ---------- */
-.band{background:var(--ink);color:var(--paper);padding:16px 0 6px}
-.band-l{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a7a294}
+/* ---------- hero poster ---------- */
+.hero{background:var(--yellow)}
+.band{background:var(--black);color:var(--white);padding:16px 0 6px}
+.band-l{font:400 15px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
 .mr3dp{margin-top:4px}
 .mr3dp iframe{display:block;width:100%;height:220px;border:0;background:transparent}
-.cover{display:grid;gap:44px;padding-top:64px;padding-bottom:84px;align-items:center}
-@media (min-width:1000px){.cover{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:56px}}
-.kick{display:flex;flex-wrap:wrap;gap:6px 12px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.kick span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 12px;border-radius:50%;background:var(--accent);vertical-align:middle}
-h1{margin-top:22px;font:400 clamp(52px,8.2vw,100px)/.94 var(--serif);letter-spacing:-.012em}
-h1 em{display:block}
-.sub{margin-top:26px;max-width:34em;font-size:18px;line-height:1.6;color:var(--ink2)}
-.ctas{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:32px}
-.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:40px 0 0;border-top:1px solid var(--rule)}
-.facts div{padding:14px 26px 0 0;margin-right:26px;border-right:1px solid var(--rule)}
-.facts div:last-child{border-right:0;margin-right:0}
-.facts dt{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.facts dd{margin:8px 0 0;font-size:14.5px;font-weight:500}
-@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts div{margin-right:0;padding-right:12px;border-right:0;padding-bottom:12px}}
-
-/* plates: dark figures on the paper, like the plates of a catalogue */
-.plate{margin:0;padding:14px 14px 14px;border-radius:6px;background:var(--plate);color:#d9d6cd;box-shadow:0 30px 60px -40px rgba(20,20,22,.6)}
-.plate canvas{display:block;width:100%}
-.cap{display:flex;justify-content:space-between;gap:12px;margin:0 2px 12px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8d897f}
-.cap span:first-child{color:#e9e5da}
-.cap2{margin:12px 2px 0;font-size:13px;line-height:1.5;color:#a9a599}
+.poster{padding-top:46px;padding-bottom:64px}
+h1{font:400 clamp(58px,11.4vw,150px)/.9 var(--d);text-transform:uppercase;letter-spacing:-.005em}
+h1 span{display:block}
+h1 mark{display:inline-block;padding:0 .12em;margin-top:.06em;background:var(--black);color:var(--yellow);transform:rotate(-1.5deg)}
+.poster-grid{display:grid;gap:40px;margin-top:44px;align-items:start}
+@media (min-width:960px){.poster-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
+.bigkeys{display:flex;align-items:center;gap:12px}
+.bigkeys .bk{display:grid;place-items:center;min-width:86px;height:80px;padding:0 18px;border-radius:14px;background:var(--white);border:var(--bw) solid var(--black);box-shadow:0 8px 0 var(--black);font:400 42px/1 var(--d);text-transform:uppercase}
+.bigkeys .plus{font:400 44px/1 var(--d)}
+.sub{margin-top:30px;font-size:18.5px;line-height:1.55;font-weight:500;max-width:32em}
+.ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0}
+.chips li{padding:6px 12px;border-radius:999px;border:2px solid var(--black);background:var(--white);font-weight:700;font-size:13.5px}
+.card{margin:0;padding:14px;border-radius:14px;background:var(--black);color:#ddd;border:var(--bw) solid var(--black);box-shadow:10px 10px 0 var(--black)}
+.card canvas{display:block;width:100%}
+.card figcaption{margin:12px 4px 2px;font-size:13.5px;line-height:1.5;color:#bdbdbd}
+.hero-card{transform:rotate(1.2deg);box-shadow:10px 10px 0 var(--pink)}
 .tpk{display:inline-flex;align-items:center;gap:6px;margin-left:8px;white-space:nowrap}
-.tpk i{width:8px;height:8px;border-radius:50%;background:#f3a35a;box-shadow:0 0 0 3px rgba(20,20,20,.7)}
+.tpk i{width:9px;height:9px;border-radius:50%;background:#f3a35a;box-shadow:0 0 0 3px rgba(20,20,20,.7)}
+.tape{display:flex;gap:28px;overflow:hidden;white-space:nowrap;padding:12px 0;background:var(--black);color:var(--yellow);border-top:var(--bw) solid var(--black);font:400 26px/1 var(--d);text-transform:uppercase;letter-spacing:.04em}
+.tape span{flex:0 0 auto}
+.tape span::after{content:"";display:inline-block;width:12px;height:12px;margin-left:28px;border-radius:50%;background:var(--pink);vertical-align:4px}
 
 /* ---------- sections ---------- */
-.sec{padding:96px 0 40px;scroll-margin-top:var(--toph,110px)}
-@media (max-width:560px){.sec{padding-top:64px}}
-.sh{display:flex;align-items:center;gap:14px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.sh .sn{color:var(--accent);font-weight:600}
-.sh::after{content:"";flex:1;height:1px;background:var(--rule2)}
-.headrow{display:grid;gap:18px;margin:26px 0 44px;align-items:end}
-@media (min-width:900px){.headrow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px}}
-h2{font:400 clamp(40px,5.6vw,68px)/1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.lead{font-size:17px;line-height:1.6;color:var(--ink2);max-width:36em}
+.sec{padding:90px 0 96px;scroll-margin-top:var(--toph,110px);border-top:var(--bw) solid var(--black)}
+@media (max-width:560px){.sec{padding:60px 0 64px}}
+.white{background:var(--white)}
+.black{background:var(--black);color:var(--white)}
+.yellow{background:var(--yellow)}
+.pink{background:var(--pink)}
+.hd{margin-bottom:44px}
+.tagline{display:inline-block;padding:7px 13px 6px;border-radius:999px;border:2px solid currentColor;font:700 12.5px/1 "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+h2{margin-top:18px;font:400 clamp(46px,7.4vw,96px)/.92 var(--d);text-transform:uppercase;text-wrap:balance}
+h2 mark{color:var(--hl,var(--blue))}
+.black h2 mark{--hl:var(--yellow)}
+.pink h2 mark,.yellow h2 mark{display:inline-block;padding:0 .1em;background:var(--black);color:var(--white);transform:rotate(-1deg)}
+.yellow h2 mark{color:var(--yellow)}
+.lead{margin-top:20px;max-width:40em;font-size:18px;line-height:1.55;font-weight:500}
+.black .lead{color:#d9d9d9}
 
-/* 01: before and after, as a ruled list */
-.sec .plate+.ba{margin-top:56px}
-.ba{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.ba li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 18px;padding:24px 0;border-bottom:1px solid var(--rule)}
-.ba .n{font:400 30px/1 var(--serif);font-style:italic;color:var(--accent)}
-.ba h3{font:400 28px/1.1 var(--serif)}
-.ba-now p{margin-top:8px;color:var(--ink2)}
-.ba-was{grid-column:2;font-size:14.5px;color:var(--muted)}
-.ba-was b{display:inline-block;margin-right:10px;font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-@media (min-width:860px){.ba li{grid-template-columns:70px minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:baseline}.ba-was{grid-column:auto}.ba-was b{display:block;margin:0 0 8px}}
+/* what it fixes: four colour cards */
+.vs{display:grid;gap:22px;margin-top:48px}
+@media (min-width:760px){.vs{grid-template-columns:1fr 1fr;gap:26px}}
+.vsc{padding:22px 24px 24px;border-radius:14px;background:var(--cc);border:var(--bw) solid var(--black);box-shadow:var(--sh)}
+.vsc .was{display:block;font-size:14px;font-weight:500;text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.vsc h3{margin-top:14px;font:400 34px/1 var(--d);text-transform:uppercase}
+.vsc p{margin-top:10px;font-weight:500}
 
-/* 02: the live demo, on a dark desk */
+/* live demo */
 .play{position:relative}
-.desk{padding:14px;border-radius:8px;background:var(--plate);box-shadow:0 40px 80px -50px rgba(20,20,22,.7)}
-.frame{position:relative;overflow:hidden;border-radius:4px;background:#161616}
-.hud{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;padding:4px 2px 2px;color:#ece8de}
-.keycap{position:relative;display:grid;place-items:center;width:96px;height:50px;border:0;border-radius:7px;cursor:pointer;flex:0 0 auto;background:var(--paper);color:var(--ink);font:600 15px/1 var(--mono);box-shadow:0 5px 0 #a8a194,0 7px 14px -4px rgba(0,0,0,.6);transition:transform .08s,box-shadow .08s,background .2s}
-.keycap::after{content:"";position:absolute;inset:-6px;border-radius:11px;box-shadow:0 0 0 2px var(--accent2);opacity:0;animation:ring 2s ease-out 3}
-@keyframes ring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.12)}}
-.keycap.down{transform:translateY(4px);box-shadow:0 1px 0 #a8a194,0 2px 6px -2px rgba(0,0,0,.6);background:#c9dcff}
+.desk{padding:14px;border-radius:16px;background:#1c1c1c;border:var(--bw) solid var(--yellow);box-shadow:10px 10px 0 var(--yellow)}
+.cap{display:flex;justify-content:space-between;gap:12px;margin:0 2px 12px;font:400 17px/1 var(--d);letter-spacing:.04em;text-transform:uppercase;color:var(--yellow)}
+.cap span+span{color:#9a9a9a}
+.frame{position:relative;overflow:hidden;border-radius:6px;background:#161616}
+.hud{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;padding:2px;color:#f2f2f2}
+.keycap{position:relative;display:grid;place-items:center;width:104px;height:56px;border:var(--bw) solid var(--black);border-radius:10px;cursor:pointer;flex:0 0 auto;background:var(--yellow);color:var(--black);font:400 24px/1 var(--d);text-transform:uppercase;box-shadow:0 6px 0 #8a7400;transition:transform .08s,box-shadow .08s,background .2s}
+.keycap::after{content:"";position:absolute;inset:-8px;border-radius:14px;border:3px solid var(--yellow);opacity:0;animation:ring 2s ease-out 3}
+@keyframes ring{0%{opacity:.9;transform:scale(.95)}100%{opacity:0;transform:scale(1.14)}}
+.keycap.down{transform:translateY(5px);box-shadow:0 1px 0 #8a7400;background:var(--white)}
 .hint{flex:1 1 260px;min-width:0}
-.hint .t{font-weight:600;font-size:15.5px;line-height:1.35}
-.hint .s{color:#a9a599;font-size:13.5px;margin-top:3px}
+.hint .t{font-weight:700;font-size:16.5px;line-height:1.35}
+.hint .s{color:#b5b5b5;font-size:14px;margin-top:3px}
 .hint .t,.hint .s{transition:opacity .2s,transform .2s}
 .hint.swap .t,.hint.swap .s{opacity:0;transform:translateY(6px)}
-.reset{background:none;border:0;color:#a9a599;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:9px 10px;border-radius:4px}
-.reset:hover{color:#fff;background:rgba(255,255,255,.07)}
-.gate{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border-radius:8px;
-  background:rgba(20,20,22,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .45s var(--ease),visibility .45s}
+.reset{background:none;border:2px solid #555;color:#ddd;font:400 16px/1 var(--d);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;padding:9px 14px;border-radius:8px}
+.reset:hover{border-color:var(--yellow);color:var(--yellow)}
+.gate{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border-radius:16px;
+  background:rgba(17,17,17,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .45s var(--ease),visibility .45s}
 .play:not(.locked) .gate{opacity:0;visibility:hidden;pointer-events:none}
 .play.locked .desk{pointer-events:none;user-select:none}
-.gate-s{color:#f4f1ea;font-size:15px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-.live{position:relative;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 10px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font:600 17px/1 Inter,sans-serif;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .25s var(--ease),background .2s}
-.live:hover{transform:scale(1.04);background:#fff}
-.live .lv{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 11.5px/1 var(--mono);letter-spacing:.14em}
-.live .lv i{position:relative;width:8px;height:8px;border-radius:50%;background:#ff4d5e}
-.live .lv i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,77,94,.7);animation:dotping 1.6s ease-out 4}
+.gate-s{color:#fff;font-size:16px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.live{position:relative;display:inline-flex;align-items:center;gap:14px;height:66px;padding:0 26px 0 10px;border-radius:14px;background:var(--yellow);color:var(--black);text-decoration:none;font:400 28px/1 var(--d);text-transform:uppercase;letter-spacing:.02em;border:var(--bw) solid var(--black);box-shadow:8px 8px 0 var(--black);transition:transform .15s,box-shadow .15s}
+.live:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--black)}
+.live .lv{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 13px;border-radius:9px;background:var(--black);color:var(--white);font:700 13px/1 "Space Grotesk",sans-serif;letter-spacing:.14em}
+.live .lv i{position:relative;width:9px;height:9px;border-radius:50%;background:#ff3b4f}
+.live .lv i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,59,79,.7);animation:dotping 1.6s ease-out 4}
 @keyframes dotping{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.8);opacity:0}}
-.small-note{display:none;margin-top:12px;text-align:center;color:var(--muted);font-size:13.5px}
+.small-note{display:none;margin-top:18px;text-align:center;color:#bbb;font-size:14px}
 @media (hover:none){.small-note{display:block}}
 
-/* 03: the reader: contents on the left, clips stacked on the right */
-.reader{display:grid;gap:34px}
-@media (min-width:1100px){.reader{grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}.toc{position:sticky;top:calc(var(--toph,110px) + 24px)}}
-.toc{display:grid;gap:0;align-content:start}
-.toc-h{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.tc{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:0 8px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;cursor:pointer}
-.tc .tn{font:400 20px/1 var(--serif);font-style:italic;color:var(--faint);transition:color .2s}
-.tc .tt{font:400 22px/1.1 var(--serif)}
-.tc .tk{font:500 11px/1 var(--mono);color:var(--faint)}
-.tc:hover .tt,.tc.on .tt{color:var(--accent)}
-.tc.on .tn{color:var(--accent)}
-.tsub{list-style:none;margin:0;padding:0 0 8px 42px;display:none}
-.tsub button{display:block;width:100%;padding:4px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:13.5px;line-height:1.35;color:var(--muted)}
-.tsub button:hover{color:var(--ink)}
-.tsub button.on{color:var(--ink);font-weight:600}
-@media (min-width:1100px){.tsub.open{display:block}}
-@media (min-width:600px) and (max-width:1099px){.toc{grid-template-columns:1fr 1fr;column-gap:28px}.toc-h{grid-column:1/-1}}
-
-.clips{display:grid;gap:0;--acc:var(--accent)}
-.chap{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 18px;padding:40px 0 10px;border-top:3px solid var(--ink);scroll-margin-top:var(--toph,110px)}
-.chap:first-child{padding-top:22px}
-.chap-k{font:400 54px/.9 var(--serif);font-style:italic;color:var(--accent)}
-.chap-t{font:400 clamp(30px,3.6vw,42px)/1 var(--serif)}
-.chap-s{grid-column:2;color:var(--muted);font-size:15px}
-.clip{padding:34px 0 46px;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--toph,110px) + 10px)}
-.chap+.clip{border-top:0;padding-top:20px}
-.clip-head{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:20px}
-.clip-no{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.clip-no b{font-weight:600;color:var(--ink)}
-.clip-no .pl{display:none;align-items:center;gap:7px;margin-left:6px;color:var(--accent)}
-.clip-no .pl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+/* watch: chapter cards, chapter bands, clip cards */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:56px}
+.tc{display:grid;gap:6px;align-content:start;text-align:left;padding:14px 16px 16px;border-radius:12px;border:var(--bw) solid var(--black);background:var(--cc);box-shadow:4px 4px 0 var(--black);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black)}
+.tc .tn{font:400 38px/1 var(--d)}
+.tc .tt{font:400 21px/1.05 var(--d);text-transform:uppercase}
+.tc .tk{font-size:13px;font-weight:700}
+.clips{display:grid;gap:40px}
+.chap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 22px;margin-top:30px;padding:22px 26px;border-radius:16px;background:var(--cc,var(--yellow));border:var(--bw) solid var(--black);box-shadow:var(--sh);scroll-margin-top:calc(var(--toph,110px) + 16px)}
+.chap:first-child{margin-top:0}
+.chap-k{font:400 clamp(64px,9vw,104px)/.85 var(--d)}
+.chap-t{font:400 clamp(34px,4.6vw,56px)/.95 var(--d);text-transform:uppercase}
+.chap-s{margin-top:6px;font-weight:600}
+.chap-c{align-self:start;padding:6px 11px;border-radius:999px;background:var(--black);color:var(--white);font-weight:700;font-size:13px;white-space:nowrap}
+@media (max-width:560px){.chap{grid-template-columns:auto 1fr;padding:18px}.chap-c{grid-column:1/-1;justify-self:start}}
+.clip{padding:22px;border-radius:16px;background:var(--white);border:var(--bw) solid var(--black);box-shadow:8px 8px 0 var(--cc,var(--black));scroll-margin-top:calc(var(--toph,110px) + 16px);transition:box-shadow .3s}
+@media (max-width:560px){.clip{padding:14px}}
+.clip-head{margin-bottom:18px}
+.clip-no{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.clip-no b{display:inline-block;padding:5px 10px 4px;border-radius:7px;background:var(--black);color:var(--white);font:400 16px/1 var(--d);letter-spacing:.05em;text-transform:uppercase}
+.clip-no .pl{display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:7px;border:2px solid var(--black);background:var(--cc,var(--yellow));font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.clip-no .pl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--black)}
 .clip.playing .clip-no .pl{display:inline-flex}
-.clip-head h3{font:400 clamp(28px,3.3vw,38px)/1.05 var(--serif)}
-.clip-head p{max-width:40em;color:var(--ink2);font-size:16px}
-.vbox{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#1c1c1e;box-shadow:0 0 0 1px rgba(20,20,22,.18),0 34px 60px -38px rgba(20,20,22,.75)}
+.clip-head h3{margin-top:12px;font:400 clamp(30px,3.6vw,44px)/1 var(--d);text-transform:uppercase}
+.clip-head .cp{margin-top:10px;max-width:46em;font-weight:500}
+.vbox{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#1c1c1c;border:var(--bw) solid var(--black)}
 .vbox video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .vc{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s}
 .vbox:hover .vc,.vbox.paused .vc,.vc:focus-within{opacity:1}
-.vc button{flex:0 0 auto;width:32px;height:32px;border:0;border-radius:4px;cursor:pointer;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14)}
-.vc button:hover{background:rgba(255,255,255,.26)}
-.vc button:focus-visible,.vtrack:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.vc button{flex:0 0 auto;width:34px;height:34px;border:2px solid var(--black);border-radius:7px;cursor:pointer;display:grid;place-items:center;color:var(--black);background:var(--yellow)}
+.vc button:hover{background:var(--white)}
+.vc button:focus-visible,.vtrack:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .vc svg{width:14px;height:14px;fill:currentColor}
 .vc .i-pl{display:none}.vbox.paused .vc .i-pl{display:block}.vbox.paused .vc .i-pa{display:none}
 .vtrack{position:relative;flex:1;height:18px;cursor:pointer;touch-action:none}
-.vtrack::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
-.vtrack i{position:absolute;left:0;top:7px;height:4px;width:0;border-radius:2px;background:#fff}
-.vtrack.drag::before,.vtrack.drag i,.vtrack:hover::before,.vtrack:hover i{top:6px;height:6px}
-.vt{flex:0 0 auto;font:500 11.5px/1 var(--mono);color:#eee;min-width:32px;text-align:right}
-.vbox>.bar{position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;transition:opacity .25s}
-.vbox>.bar i{display:block;height:100%;width:0;background:var(--accent2)}
+.vtrack::before{content:"";position:absolute;left:0;right:0;top:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+.vtrack i{position:absolute;left:0;top:6px;height:6px;width:0;border-radius:3px;background:var(--yellow)}
+.vt{flex:0 0 auto;font-weight:700;font-size:12.5px;color:#fff;min-width:34px;text-align:right}
+.vbox>.bar{position:absolute;left:0;right:0;bottom:0;height:5px;pointer-events:none;transition:opacity .25s}
+.vbox>.bar i{display:block;height:100%;width:0;background:var(--cc,var(--yellow))}
 .vbox:hover>.bar,.vbox.paused>.bar{opacity:0}
-.clip-pts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 26px}
-.clip-pts li{position:relative;padding-left:18px;font-size:14px;line-height:1.45;color:var(--muted)}
-.clip-pts li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--accent)}
+.clip-pts{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.clip-pts li{padding:6px 12px;border-radius:999px;border:2px solid var(--black);font-size:13.5px;font-weight:600;line-height:1.35}
 
-/* 04: the settings, on ink */
-.ink{background:var(--ink);color:var(--paper);--rule:rgba(239,234,224,.12);--rule2:rgba(239,234,224,.24);--muted:#a7a294;--faint:#77736a;--ink2:#d6d1c5;padding-bottom:60px}
-.ink em{color:var(--accent2)}
-.ink .sh .sn{color:var(--accent2)}
-.ink .clip-no b{color:var(--paper)}
-.ink .clip-no .pl{color:var(--accent2)}.ink .clip-no .pl::before{background:var(--accent2)}
-.ink .clip-pts li::before{background:var(--accent2)}
-.ink .vbox{box-shadow:0 0 0 1px rgba(239,234,224,.14),0 34px 60px -30px #000}
-.ink .clips{margin-top:0}
-.ink .clip:first-child{border-top:2px solid var(--paper)}
-.where{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:16px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink2)}
-.where span{padding:6px 9px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--rule2)}
-.where i{font-style:normal;color:var(--faint)}
-@media (min-width:1100px){.clips.solo{max-width:900px;margin-left:auto;margin-right:auto}}
+/* settings on pink: white cards with black shadows */
+.pink .clip{box-shadow:8px 8px 0 var(--black)}
+.pink .clip-no .pl{background:var(--pink)}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:20px}
+.where span{padding:7px 12px;border-radius:8px;background:var(--white);border:2px solid var(--black);box-shadow:3px 3px 0 var(--black);font-weight:700;font-size:14px}
+.where i{font-style:normal;font-weight:700}
+@media (min-width:1100px){#pclips{max-width:960px}}
 
-/* 05: the index */
-.idx{list-style:none;margin:0;padding:0;display:grid;border-top:2px solid var(--ink)}
-@media (min-width:700px){.idx{grid-template-columns:1fr 1fr;column-gap:40px}}
-@media (min-width:1100px){.idx{grid-template-columns:1fr 1fr 1fr}}
-.idx li{display:grid;align-content:start;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
-.idx .n{grid-row:span 2;font:500 12px/1.9 var(--mono);color:var(--accent)}
-.idx h3{font:400 25px/1.1 var(--serif)}
-.idx p{font-size:14.5px;line-height:1.55;color:var(--ink2)}
-.tag{display:inline-block;margin-left:8px;padding:4px 7px;border-radius:3px;background:var(--accent);color:#fff;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;vertical-align:5px}
+/* features: colour tiles on black */
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+@media (min-width:640px){.tiles{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.tiles{grid-template-columns:1fr 1fr 1fr}}
+.tiles li{padding:20px 22px 22px;border-radius:14px;background:var(--c);color:var(--black);border:var(--bw) solid var(--black)}
+.tiles li:nth-child(5n+1){--c:var(--yellow)}.tiles li:nth-child(5n+2){--c:var(--cyan)}.tiles li:nth-child(5n+3){--c:var(--pink)}
+.tiles li:nth-child(5n+4){--c:var(--orange)}.tiles li:nth-child(5n+5){--c:var(--lime)}
+.tiles .n{display:block;font:400 46px/1 var(--d)}
+.tiles h3{margin-top:10px;font:400 27px/1.02 var(--d);text-transform:uppercase}
+.tiles p{margin-top:10px;font-size:15px;font-weight:500;line-height:1.5}
+.tiles li.new{box-shadow:0 0 0 4px var(--white)}
+.tag{display:inline-block;margin-left:6px;padding:4px 8px 3px;border-radius:6px;background:var(--black);color:var(--white);font:700 11px/1 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:6px}
 
-/* 06: shortcuts */
-.keys{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
-.keys th,.keys td{padding:16px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
-.keys th{font-weight:400;width:42%;padding-right:24px}
-.keys td{color:var(--ink2);font-size:15.5px}
-.kn{color:var(--muted);font-size:13.5px;margin-left:4px}
-@media (max-width:640px){.keys tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}.keys th,.keys td{display:block;width:auto;padding:0;border:0}.keys td{margin-top:8px}}
+/* shortcuts: big keycap cards */
+.keygrid{display:grid;gap:18px}
+@media (min-width:640px){.keygrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.keygrid{grid-template-columns:1fr 1fr 1fr}}
+.kc{padding:20px;border-radius:14px;background:var(--white);border:var(--bw) solid var(--black);box-shadow:var(--sh)}
+.kk{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.kc p{margin-top:16px;font-weight:600;line-height:1.45}
+.kn{display:block;margin-top:4px;font-weight:500;opacity:.7}
 
-/* CTA: one blue band */
-.cta{padding:96px 0 0}
-.cta-in{display:grid;gap:34px;align-items:center;padding:52px 48px;border-radius:8px;background:var(--accent);color:#fff}
-@media (min-width:1000px){.cta-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:560px){.cta-in{padding:34px 22px}}
-.cta h2{font-size:clamp(40px,5.2vw,62px)}
-.cta h2 em{color:#fff;opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.45)}
-.cta p{margin:14px 0 26px;font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
-.cta-tiles{padding:12px;border-radius:6px;background:var(--plate)}
-.cta-tiles canvas{display:block;width:100%}
+/* CTA */
+.cta{padding:96px 0;background:var(--black);color:var(--white);border-top:var(--bw) solid var(--black)}
+.cta h2{margin-top:0;font-size:clamp(52px,9vw,120px)}
+.cta h2 mark{color:var(--yellow)}
+.cta-row{display:grid;gap:34px;margin-top:44px;align-items:center}
+@media (min-width:900px){.cta-row{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px}}
+.cta-tiles{background:#1c1c1c;border-color:var(--white);box-shadow:10px 10px 0 var(--cyan)}
+.cta-txt p{margin-bottom:24px;font:400 34px/1.05 var(--d);text-transform:uppercase;color:var(--yellow)}
 
-/* 07: changelog */
-.rel{display:grid;gap:24px;border-top:2px solid var(--ink);padding-top:28px}
-@media (min-width:900px){.rel{grid-template-columns:240px minmax(0,1fr);gap:48px}}
-.rel-v .big{display:block;font:400 clamp(96px,12vw,150px)/.85 var(--serif);letter-spacing:-.02em}
-.rel-t{display:block;margin-top:16px;font:600 13px/1 var(--mono)}
-.rel ul{list-style:none;margin:0;padding:0;display:grid;column-gap:36px}
+/* changelog */
+.rel{display:grid;gap:28px}
+@media (min-width:900px){.rel{grid-template-columns:260px minmax(0,1fr);gap:44px}}
+.rel-v{align-self:start}
+.rel-v .big{display:block;padding:20px 18px 18px;border-radius:14px;background:var(--yellow);border:var(--bw) solid var(--black);box-shadow:var(--sh);font:400 clamp(64px,8vw,92px)/.9 var(--d);text-transform:uppercase}
+.rel-v .tag{margin:16px 0 0;vertical-align:0;font-size:12px;padding:6px 10px}
+.rel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 @media (min-width:1100px){.rel ul{grid-template-columns:1fr 1fr}}
-.rel li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.55;color:var(--ink2)}
-.rel li b{font-weight:600;color:var(--ink)}
-.logmore{margin:40px 0 90px}
+.rel li{padding:14px 16px;border-radius:10px;border:2px solid var(--black);font-size:15px;line-height:1.5;font-weight:500}
+.rel li b{display:block;margin-bottom:4px;font:400 21px/1.05 var(--d);text-transform:uppercase}
+.logmore{margin-top:40px}
 
 /* lightbox */
 dialog.lb{padding:0;border:0;background:transparent;width:min(1280px,96vw);max-width:96vw}
-dialog.lb::backdrop{background:rgba(20,20,22,.88)}
-dialog.lb video{width:100%;height:auto;border-radius:6px;background:#000}
-dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:4px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+dialog.lb::backdrop{background:rgba(17,17,17,.9)}
+dialog.lb video{width:100%;height:auto;border-radius:10px;border:3px solid var(--yellow);background:#000}
+dialog.lb .close{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:8px;border:2px solid var(--black);background:var(--yellow);color:var(--black);font-size:18px;cursor:pointer}
 
 /* reveal on view (finite), paused off screen */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .zz,.zz *,.zz *::before,.zz *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}
@@ -356,7 +335,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
 <header class="top">
   <div class="mast">
     <a class="brand" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=logo" target="_top" aria-label="Brushaboo on Superhive">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="#141416"/><path class="bs" d="M7 22c3-8 6-11 9-6s6 2 9-6" fill="none" stroke="#8fc2ff" stroke-width="3.2" stroke-linecap="round"/><circle class="br" cx="25" cy="10" r="4.2" fill="none" stroke="#efeae0" stroke-width="1.4"/></svg>
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="#ffd400" stroke="#111" stroke-width="2"/><path class="bs" d="M7 22c3-8 6-11 9-6s6 2 9-6" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/><circle class="br" cx="25" cy="10" r="4.2" fill="#fff" stroke="#111" stroke-width="1.6"/></svg>
       <span class="bn">Brushaboo</span>
     </a>
     <a class="verbtn" id="verBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=versions" target="_top" rel="noopener" aria-label="Latest version 1.0.0, see it on Superhive"><span class="vl">Latest</span><span class="vn">v1.0.0</span></a>
@@ -364,18 +343,18 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   </div>
   <nav class="qnav" aria-label="Page">
     <span class="ind" aria-hidden="true"></span>
-    <a class="l" data-sec="fixes" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_fixes" target="_top"><i>01</i>What it fixes</a>
-    <a class="l" data-sec="try" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_try" target="_top"><i>02</i>Try it</a>
-    <a class="l" data-sec="watch" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_watch" target="_top"><i>03</i>Watch</a>
-    <a class="l" data-sec="prefs" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_prefs" target="_top"><i>04</i>Settings</a>
-    <a class="l" data-sec="features" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_features" target="_top"><i>05</i>Features</a>
-    <a class="l" data-sec="keys" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_keys" target="_top"><i>06</i>Shortcuts</a>
-    <a class="l" data-sec="changelog" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_changelog" target="_top"><i>07</i>Changelog</a>
+    <a class="l" data-sec="fixes" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_fixes" target="_top">What it fixes</a>
+    <a class="l" data-sec="try" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_try" target="_top">Try it</a>
+    <a class="l" data-sec="watch" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_watch" target="_top">Watch</a>
+    <a class="l" data-sec="prefs" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_prefs" target="_top">Settings</a>
+    <a class="l" data-sec="features" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_features" target="_top">Features</a>
+    <a class="l" data-sec="keys" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_keys" target="_top">Shortcuts</a>
+    <a class="l" data-sec="changelog" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=nav_changelog" target="_top">Changelog</a>
   </nav>
 </header>
 
 <main id="top">
-<!-- ============================== COVER ============================== -->
+<!-- ============================== HERO: a poster ============================== -->
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="band">
     <div class="wrap"><p class="band-l">More addons by Mr3D</p></div>
@@ -386,60 +365,56 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     });</script>
     <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe></div>
   </div>
-  <div class="wrap cover">
-    <div class="cover-txt">
-      <p class="kick"><span>Blender addon</span><span>Sculpt Mode</span><span>Texture Paint</span></p>
-      <h1 id="h1">See every brush <em>before you pick&nbsp;it.</em></h1>
-      <p class="sub">Press <kbd>Alt</kbd><span class="p">+</span><kbd>B</kbd> in Sculpt Mode or Texture Paint and a popup shows every brush with an animated preview of its own stroke. Search, browse your libraries, click one and get to work.</p>
-      <div class="ctas">
-        <a class="buy" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=hero_button" target="_top">Get Brushaboo
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <button class="txt" type="button" data-go="watch">Watch it work <span aria-hidden="true">↓</span></button>
+  <div class="wrap poster">
+    <h1 id="h1"><span class="l1">See every brush</span> <span class="l2">before you <mark>pick it.</mark></span></h1>
+    <div class="poster-grid">
+      <div class="poster-txt">
+        <div class="bigkeys" aria-hidden="true"><span class="bk">Alt</span><span class="plus">+</span><span class="bk">B</span></div>
+        <p class="sub">Press Alt+B in Sculpt Mode or Texture Paint and a popup shows every brush with an animated preview of its own stroke. Search, browse your libraries, click one and get to work.</p>
+        <div class="ctas">
+          <a class="buy" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=hero_button" target="_top">Get Brushaboo
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="buy alt" type="button" data-go="watch">Watch it work</button>
+        </div>
+        <ul class="chips">
+          <li>Blender 5.2 and newer</li>
+          <li>Sculpt Mode</li>
+          <li>Texture Paint</li>
+          <li>Your own libraries</li>
+        </ul>
       </div>
-      <dl class="facts">
-        <div><dt>Blender</dt><dd>5.2 and newer</dd></div>
-        <div><dt>Modes</dt><dd>Sculpt, Texture Paint</dd></div>
-        <div><dt>Brushes</dt><dd>Essentials, your libraries</dd></div>
-      </dl>
+      <figure class="card hero-card">
+        <canvas id="heroTiles" role="img" aria-label="Real Brushaboo previews of sculpt and texture paint brushes, each playing its own stroke"></canvas>
+        <figcaption>Real previews baked by Brushaboo, played the way the popup plays them. <span class="tpk"><i></i>Texture Paint brush</span></figcaption>
+      </figure>
     </div>
-    <figure class="plate cover-plate">
-      <figcaption class="cap"><span>Fig. 1</span><span>Real previews</span></figcaption>
-      <canvas id="heroTiles" role="img" aria-label="Real Brushaboo previews of sculpt and texture paint brushes, each playing its own stroke"></canvas>
-      <figcaption class="cap2">Baked by Brushaboo and played the way the popup plays them. <span class="tpk"><i></i>Texture Paint brush</span></figcaption>
-    </figure>
   </div>
+  <div class="tape" aria-hidden="true"><span>Alt+B</span><span>Look</span><span>Click</span><span>Sculpt</span><span>Alt+B</span><span>Look</span><span>Click</span><span>Sculpt</span><span>Alt+B</span><span>Look</span><span>Click</span><span>Sculpt</span></div>
 </section>
 
-<!-- ============================== 01 WHAT IT FIXES ============================== -->
-<section id="fixes" class="sec" aria-labelledby="fix-h">
+<!-- ============================== WHAT IT FIXES ============================== -->
+<section id="fixes" class="sec white" aria-labelledby="fix-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">01</span><span class="sl">What it fixes</span></p>
-    <div class="headrow rv">
-      <h2 id="fix-h">Stop guessing <em>what a brush does.</em></h2>
-      <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it.</p>
-    </div>
-    <figure class="plate rv">
-      <figcaption class="cap"><span>Fig. 2</span><span>Blender 5.2, then Brushaboo</span></figcaption>
+    <div class="hd rv"><span class="tagline">What it fixes</span><h2 id="fix-h">Stop guessing <mark>what a brush does.</mark></h2>
+      <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it.</p></div>
+    <figure class="card rv">
       <canvas id="shelfTiles" role="img" aria-label="Above: Blender's brush shelf with one still icon per brush. Below: the same brushes in Brushaboo, each playing its stroke"></canvas>
-      <figcaption class="cap2">Above, a real capture of Blender 5.2's shelf. Below, the same brushes as Brushaboo previews, in the same order.</figcaption>
+      <figcaption>Above, a real capture of Blender 5.2's shelf. Below, the same brushes as Brushaboo previews, in the same order.</figcaption>
     </figure>
-    <ol class="ba">
-      <li class="rv"><span class="n">i</span><div class="ba-now"><h3>See the stroke, not an icon</h3><p>Every preview plays the brush's own stroke, with the brush ring following it.</p></div><p class="ba-was"><b>Before</b>Picking from still icons and trying strokes to find out.</p></li>
-      <li class="rv"><span class="n">ii</span><div class="ba-now"><h3>No test strokes to undo</h3><p>Compare brushes side by side in the popup instead of on your model.</p></div><p class="ba-was"><b>Before</b>Stroke, Ctrl+Z, next brush, stroke, Ctrl+Z.</p></li>
-      <li class="rv"><span class="n">iii</span><div class="ba-now"><h3>Find it by typing</h3><p>Open the popup and type. The previews filter as you type.</p></div><p class="ba-was"><b>Before</b>Scrolling a long shelf of look alike icons.</p></li>
-      <li class="rv"><span class="n">iv</span><div class="ba-now"><h3>Big libraries, tidy</h3><p>Your brush packs get a column with their sub folders, plus recents and bookmarks.</p></div><p class="ba-was"><b>Before</b>Hunting through hundreds of brushes from packs.</p></li>
-    </ol>
+    <div class="vs">
+      <div class="vsc rv" style="--cc:var(--yellow)"><span class="was">Before: Picking from still icons and trying strokes to find out.</span><h3>See the stroke, not an icon</h3><p>Every preview plays the brush's own stroke, with the brush ring following it.</p></div>
+      <div class="vsc rv" style="--cc:var(--cyan)"><span class="was">Before: Stroke, Ctrl+Z, next brush, stroke, Ctrl+Z.</span><h3>No test strokes to undo</h3><p>Compare brushes side by side in the popup instead of on your model.</p></div>
+      <div class="vsc rv" style="--cc:var(--pink)"><span class="was">Before: Scrolling a long shelf of look alike icons.</span><h3>Find it by typing</h3><p>Open the popup and type. The previews filter as you type.</p></div>
+      <div class="vsc rv" style="--cc:var(--lime)"><span class="was">Before: Hunting through hundreds of brushes from packs.</span><h3>Big libraries, tidy</h3><p>Your brush packs get a column with their sub folders, plus recents and bookmarks.</p></div>
+    </div>
   </div>
 </section>
 
-<!-- ============================== 02 TRY IT ============================== -->
-<section id="try" class="sec" aria-labelledby="try-h">
+<!-- ============================== TRY IT ============================== -->
+<section id="try" class="sec black" aria-labelledby="try-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">02</span><span class="sl">Try it</span></p>
-    <div class="headrow rv">
-      <h2 id="try-h">Try Brushaboo <em>right here.</em></h2>
-      <p class="lead">A real Blender 5.2 sculpt view with the real previews. Press Alt+B, or the key below.</p>
-    </div>
+    <div class="hd rv"><span class="tagline">Live demo</span><h2 id="try-h">Try Brushaboo <mark>right here.</mark></h2>
+      <p class="lead">A real Blender 5.2 sculpt view with the real previews. Press Alt+B, or the key below.</p></div>
     <div class="play locked" id="play">
       <div class="gate" id="gate">
         <a class="live" id="liveBtn" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=live_addon_demo" target="_top" rel="noopener">
@@ -449,7 +424,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
         <p class="gate-s">Click to start the interactive demo</p>
       </div>
       <div class="desk">
-        <p class="cap"><span>Plate 2</span><span>Interactive</span></p>
+        <p class="cap"><span>Interactive demo</span><span>Blender 5.2</span></p>
         <div class="frame" id="frame">
           <div class="stage" id="stage">
             <img class="st-img" src="img/stage.webp" alt="" width="1050" height="598">
@@ -488,42 +463,31 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   </div>
 </section>
 
-<!-- ============================== 03 WATCH ============================== -->
-<section id="watch" class="sec" aria-labelledby="w-h">
+<!-- ============================== WATCH ============================== -->
+<section id="watch" class="sec white" aria-labelledby="w-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">03</span><span class="sl">Watch it work</span></p>
-    <div class="headrow rv">
-      <h2 id="w-h">Recorded in Blender 5.2, <em>nothing staged.</em></h2>
-      <p class="lead">Every clip is Brushaboo 1.0.0 running in Blender 5.2, with the cursor and the keys shown. Only Brushaboo is on screen.</p>
-    </div>
-    <div class="reader">
-      <nav class="toc" id="toc" aria-label="Chapters"><p class="toc-h">Contents</p></nav>
-      <div class="clips" id="clips"></div>
-    </div>
+    <div class="hd rv"><span class="tagline">Watch it work</span><h2 id="w-h">Recorded in Blender 5.2. <mark>Nothing staged.</mark></h2>
+      <p class="lead">Every clip is Brushaboo 1.0.0 running in Blender 5.2, with the cursor and the keys shown. Only Brushaboo is on screen.</p></div>
+    <nav class="toc rv" id="toc" aria-label="Chapters"></nav>
+    <div class="clips" id="clips"></div>
   </div>
 </section>
 
-<!-- ============================== 04 SETTINGS ============================== -->
-<section id="prefs" class="sec ink" aria-labelledby="p-h">
+<!-- ============================== SETTINGS ============================== -->
+<section id="prefs" class="sec pink" aria-labelledby="p-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">04</span><span class="sl">Settings</span></p>
-    <div class="headrow rv">
-      <h2 id="p-h">Set it up <em>your way.</em></h2>
-      <div>
-        <p class="lead">Recorded in Blender's own Preferences, with the popup below showing what each setting changes.</p>
-        <p class="where"><span>Edit</span><i>›</i><span>Preferences</span><i>›</i><span>Addons</span><i>›</i><span>Brushaboo</span></p>
-      </div>
-    </div>
-    <div class="clips solo" id="pclips"></div>
+    <div class="hd rv"><span class="tagline">Settings</span><h2 id="p-h">Set it up <mark>your way.</mark></h2>
+      <p class="lead">Recorded in Blender's own Preferences, with the popup below showing what each setting changes.</p>
+      <p class="where"><span>Edit</span><i>›</i><span>Preferences</span><i>›</i><span>Addons</span><i>›</i><span>Brushaboo</span></p></div>
+    <div class="clips" id="pclips"></div>
   </div>
 </section>
 
-<!-- ============================== 05 FEATURES ============================== -->
-<section id="features" class="sec" aria-labelledby="f-h">
+<!-- ============================== FEATURES ============================== -->
+<section id="features" class="sec black" aria-labelledby="f-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">05</span><span class="sl">Everything in 1.0</span></p>
-    <div class="headrow rv"><h2 id="f-h">One shortcut. <em>Every brush.</em></h2></div>
-    <ol class="idx">
+    <div class="hd rv"><span class="tagline">Everything in 1.0</span><h2 id="f-h">One shortcut. <mark>Every brush.</mark></h2></div>
+    <ol class="tiles">
       <li class="rv"><span class="n">01</span><h3>Hold or tap Alt+B</h3><p>Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap in the preferences, or change the key.</p></li>
       <li class="rv"><span class="n">02</span><h3>Animated previews</h3><p>All previews play, only the hovered one, or none. Set the speed and the pause on the finished stroke.</p></li>
       <li class="rv"><span class="n">03</span><h3>Rendered in the background</h3><p>A hidden Blender renders the previews while you work. Tiles show their progress, the status bar counts them.</p></li>
@@ -543,47 +507,45 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   </div>
 </section>
 
-<!-- ============================== 06 SHORTCUTS ============================== -->
-<section id="keys" class="sec" aria-labelledby="k-h">
+<!-- ============================== SHORTCUTS ============================== -->
+<section id="keys" class="sec yellow" aria-labelledby="k-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">06</span><span class="sl">Cheat sheet</span></p>
-    <div class="headrow rv"><h2 id="k-h">Every <em>shortcut.</em></h2></div>
-    <table class="keys rv"><tbody>
-      <tr><th><kbd>Alt</kbd><span class="p">+</span><kbd>B</kbd> <span class="kn">in Sculpt Mode or Texture Paint</span></th><td>Hold to show the popup, let go to close it. A quick tap keeps it open.</td></tr>
-      <tr><th><kbd>Click</kbd></th><td>Use that brush</td></tr>
-      <tr><th><kbd>Right click</kbd></th><td>The brush's own settings, without switching to it</td></tr>
-      <tr><th><kbd>Type</kbd></th><td>Search; the popup stays open</td></tr>
-      <tr><th><kbd>Enter</kbd></th><td>Use the brush under the pointer, or the first match</td></tr>
-      <tr><th><kbd>Esc</kbd></th><td>Clear the search, then close</td></tr>
-      <tr><th><kbd>Wheel</kbd> <span class="kn">or</span> <kbd>Middle drag</kbd></th><td>Scroll the previews</td></tr>
-      <tr><th><kbd>Ctrl</kbd><span class="p">+</span><kbd>Wheel</kbd></th><td>Next or previous catalog tab</td></tr>
-      <tr><th><kbd>Drag</kbd> <span class="kn">the top bar</span></th><td>Move the popup, even over another editor</td></tr>
-    </tbody></table>
+    <div class="hd rv"><span class="tagline">Cheat sheet</span><h2 id="k-h">Every shortcut.</h2></div>
+    <div class="keygrid">
+      <div class="kc rv"><div class="kk"><kbd>Alt</kbd><span class="p">+</span><kbd>B</kbd></div><p>Hold to show the popup, let go to close it. A quick tap keeps it open. <span class="kn">In Sculpt Mode or Texture Paint.</span></p></div>
+      <div class="kc rv"><div class="kk"><kbd>Click</kbd></div><p>Use that brush</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Right click</kbd></div><p>The brush's own settings, without switching to it</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Type</kbd></div><p>Search; the popup stays open</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Enter</kbd></div><p>Use the brush under the pointer, or the first match</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Esc</kbd></div><p>Clear the search, then close</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Wheel</kbd><span class="p">or</span><kbd>Middle drag</kbd></div><p>Scroll the previews</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Ctrl</kbd><span class="p">+</span><kbd>Wheel</kbd></div><p>Next or previous catalog tab</p></div>
+      <div class="kc rv"><div class="kk"><kbd>Drag</kbd></div><p>Drag the top bar to move the popup, even over another editor</p></div>
+    </div>
   </div>
 </section>
 
 <!-- ============================== CTA ============================== -->
 <section class="cta" aria-labelledby="cta-h">
   <div class="wrap">
-    <div class="cta-in">
-      <div class="cta-txt">
-        <h2 id="cta-h" class="rv">Pick the right brush <em>the first time.</em></h2>
-        <p class="rv">Alt+B, look, click, sculpt.</p>
-        <a class="buy inv rv" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=cta_button" target="_top">Get Brushaboo
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h2 id="cta-h" class="rv">Pick the right brush <mark>the first time.</mark></h2>
+    <div class="cta-row">
+      <div class="card cta-tiles rv"><canvas id="ctaTiles" aria-hidden="true"></canvas></div>
+      <div class="cta-txt rv">
+        <p>Alt+B, look, click, sculpt.</p>
+        <a class="buy" href="https://superhivemarket.com/products/brushaboo?utm_source=bbpage&amp;ref=473&amp;utm_content=cta_button" target="_top">Get Brushaboo
+          <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="cta-tiles rv"><canvas id="ctaTiles" aria-hidden="true"></canvas></div>
     </div>
   </div>
 </section>
 
-<!-- ============================== 07 CHANGELOG ============================== -->
-<section id="changelog" class="sec" aria-labelledby="cl-h">
+<!-- ============================== CHANGELOG ============================== -->
+<section id="changelog" class="sec white" aria-labelledby="cl-h">
   <div class="wrap">
-    <p class="sh rv"><span class="sn">07</span><span class="sl">Changelog</span></p>
-    <div class="headrow rv"><h2 id="cl-h">Everything in <em>version 1.0.</em></h2></div>
+    <div class="hd rv"><span class="tagline">Changelog</span><h2 id="cl-h">Everything in <mark>version 1.0.</mark></h2></div>
     <article class="rel rv">
-      <div class="rel-v"><span class="big">1.0</span><span class="rel-t">v1.0.0 <span class="tag">Latest</span></span></div>
+      <div class="rel-v"><span class="big">v1.0.0</span><span class="tag">Latest</span></div>
       <ul>
         <li><b>One shortcut, every brush.</b> Alt+B in Sculpt Mode or Texture Paint opens a popup with every brush. Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap, or change the key, in the preferences.</li>
         <li><b>Animated previews.</b> Each preview plays the brush drawing its own stroke. All previews play, only the hovered one, or none, at the speed you set, with a pause on the finished stroke.</li>
@@ -606,7 +568,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
         <li><b>Mr3D Messages.</b> News and update notes from Mr3D, at the end of the preferences.</li>
       </ul>
     </article>
-    <div class="logmore rv"><a class="buy ghost" id="logBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=changelog" target="_top" rel="noopener">Brushaboo on Superhive</a></div>
+    <div class="logmore rv"><a class="buy alt" id="logBtn" href="https://superhivemarket.com/products/brushaboo/versions?utm_source=brushaboo&amp;ref=473&amp;utm_campaign=changelog" target="_top" rel="noopener">Brushaboo on Superhive</a></div>
   </div>
 </section>
 </main>
@@ -1056,7 +1018,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     $(".big", a).addEventListener("click", function () { openBig(v); });
     clipsEl.appendChild(a); vids.push(v); reveal(a);
   }); }
-  buildClips(CH, $("#clips"), "No.");
+  buildClips(CH, $("#clips"), "Clip");
   buildClips(PR, $("#pclips"), "Setting");
 
   /* clips load one at a time, top to bottom, after the page itself has loaded. A clip the visitor scrolls to
@@ -1104,59 +1066,36 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   $("#lbx").addEventListener("click", function () { lb.close(); });
 
   /* =====================================================================
-     WATCH: chapter titles between the clips, and a contents list
-     (a sticky column on wide screens, with every clip under its chapter)
+     WATCH: a colour per chapter. Big chapter bands between the clips,
+     and a row of chapter cards at the top that jump to them.
      ===================================================================== */
   (function () {
     var CHAP = [
-      { at: "open_pick", t: "Pick a brush", s: "Open, look, click." },
-      { at: "search", t: "Find it fast", s: "Search, tabs and your own libraries." },
-      { at: "recent", t: "Keep favourites close", s: "Recents and bookmarks." },
-      { at: "texpaint", t: "Texture Paint", s: "The same popup for painting." },
-      { at: "brush_menu", t: "Around the popup", s: "Settings, moving, names, baking." }
+      { at: "open_pick", t: "Pick a brush", s: "Open, look, click.", c: "var(--yellow)" },
+      { at: "search", t: "Find it fast", s: "Search, tabs and your own libraries.", c: "var(--cyan)" },
+      { at: "recent", t: "Keep favourites close", s: "Recents and bookmarks.", c: "var(--pink)" },
+      { at: "texpaint", t: "Texture Paint", s: "The same popup for painting.", c: "var(--orange)" },
+      { at: "brush_menu", t: "Around the popup", s: "Settings, moving, names, baking.", c: "var(--lime)" }
     ];
-    var ROMAN = ["I", "II", "III", "IV", "V", "VI"];
     var clipsEl = $("#clips"), toc = $("#toc"); if (!clipsEl || !toc) return;
     var arts = [].slice.call(clipsEl.children), byName = {};
     arts.forEach(function (a) { var v = $("video", a); if (v) byName[v._name] = a; });
-    var heads = [], rows = [], subs = [], clipBtn = {};
+    var cards = [];
     CHAP.forEach(function (c, i) {
       var a = byName[c.at]; if (!a) return;
-      var k = arts.indexOf(a), stop = i + 1 < CHAP.length ? byName[CHAP[i + 1].at] : null, mine = [];
-      for (var j = k; j < arts.length && arts[j] !== stop; j++) mine.push(arts[j]);
-      var h = document.createElement("div"); h.className = "chap rv"; h.id = "ch" + (i + 1);
-      h.innerHTML = '<span class="chap-k"></span><h3 class="chap-t"></h3><span class="chap-s"></span>';
-      $(".chap-k", h).textContent = ROMAN[i]; $(".chap-t", h).textContent = c.t; $(".chap-s", h).textContent = c.s;
-      clipsEl.insertBefore(h, a); reveal(h); heads.push(h);
-      var b = document.createElement("button"); b.type = "button"; b.className = "tc";
+      var k = arts.indexOf(a), stop = i + 1 < CHAP.length ? byName[CHAP[i + 1].at] : null, n = 0;
+      for (var j = k; j < arts.length && arts[j] !== stop; j++) { arts[j].style.setProperty("--cc", c.c); arts[j]._chap = i; n++; }
+      var h = document.createElement("div"); h.className = "chap rv"; h.id = "ch" + (i + 1); h.style.setProperty("--cc", c.c);
+      h.innerHTML = '<span class="chap-k"></span><div><h3 class="chap-t"></h3><p class="chap-s"></p></div><span class="chap-c"></span>';
+      $(".chap-k", h).textContent = two(i + 1); $(".chap-t", h).textContent = c.t; $(".chap-s", h).textContent = c.s;
+      $(".chap-c", h).textContent = n + (n > 1 ? " clips" : " clip");
+      clipsEl.insertBefore(h, a); reveal(h);
+      var b = document.createElement("button"); b.type = "button"; b.className = "tc"; b.style.setProperty("--cc", c.c);
       b.innerHTML = '<span class="tn"></span><span class="tt"></span><span class="tk"></span>';
-      $(".tn", b).textContent = ROMAN[i]; $(".tt", b).textContent = c.t; $(".tk", b).textContent = two(mine.length);
+      $(".tn", b).textContent = two(i + 1); $(".tt", b).textContent = c.t; $(".tk", b).textContent = n + (n > 1 ? " clips" : " clip");
       b.addEventListener("click", function () { h.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
-      var ul = document.createElement("ul"); ul.className = "tsub";
-      mine.forEach(function (art) {
-        var li = document.createElement("li"), cb = document.createElement("button"); cb.type = "button"; cb.textContent = $("h3", art).textContent;
-        cb.addEventListener("click", function () { art.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
-        li.appendChild(cb); ul.appendChild(li); clipBtn[art.id] = cb; art._chap = i;
-      });
-      toc.appendChild(b); toc.appendChild(ul); rows.push(b); subs.push(ul);
+      toc.appendChild(b); cards.push(b);
     });
-    /* the chapter and clip you are reading light up in the contents */
-    if (!hasIO) return;
-    var curArt = null;
-    function mark(art) {
-      if (art === curArt) return; curArt = art;
-      var ci = art ? art._chap : -1;
-      rows.forEach(function (b, i) { b.classList.toggle("on", i === ci); });
-      subs.forEach(function (u, i) { u.classList.toggle("open", i === ci); });
-      Object.keys(clipBtn).forEach(function (id) { clipBtn[id].classList.toggle("on", art && art.id === id); });
-    }
-    var seen = {};
-    var tio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-      var on = null; arts.forEach(function (a) { if (!on && seen[a.id]) on = a; });
-      if (on || !Object.keys(seen).some(function (k) { return seen[k]; })) mark(on);
-    }, { rootMargin: "-35% 0px -60% 0px" });
-    arts.forEach(function (a) { tio.observe(a); });
   })();
 
   (function () {   /* design 2: same ribbons, hero is 3 rows beside the text on wide screens. own scope: demo.js has functions with the same names (fitName) */
