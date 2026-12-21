@@ -1253,7 +1253,7 @@ h2 mark{color:var(--accent)}
 })();
 </script>
 <div class="dsw" role="group" aria-label="Design preview"><span>Design</span>
-  <button type="button" data-step="-1" aria-label="Previous design">‹</button><select aria-label="Pick a design"><option value="preview_sleek.html">1 Sleek</option><option value="preview_cinema.html" selected>2 Cinematic</option><option value="preview_blender.html">3 Blender styled</option></select><button type="button" data-step="1" aria-label="Next design">›</button></div>
+  <button type="button" data-step="-1" aria-label="Previous design">‹</button><select aria-label="Pick a design"><option value="index.html">1 Sleek</option><option value="preview_cinema.html" selected>2 Cinematic</option><option value="preview_blender.html">3 Blender styled</option></select><button type="button" data-step="1" aria-label="Next design">›</button></div>
 <script>(function () {   /* preview only: switch designs and keep the place on the page */
   var box = document.querySelector(".dsw"), sel = box.querySelector("select");
   function go(url) { try { sessionStorage.setItem("bb_dsw_at", String(scrollY / Math.max(1, document.documentElement.scrollHeight))); } catch (e) {} location.href = url; }
