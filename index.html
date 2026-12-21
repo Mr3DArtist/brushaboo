@@ -875,7 +875,6 @@ body{background:var(--bg)}
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Watch it work</div><h2 id="w-h">See it <span class="grad">in action.</span></h2>
       <p class="lead">Open the popup, find the brush you want, keep your favourites close, and use the same popup in Texture Paint.</p></div>
-    <nav class="chap-idx rv" id="chapIdx" aria-label="Chapters"></nav>
     <div class="clips" id="clips"></div>
   </div>
 </section>
@@ -1605,7 +1604,7 @@ body{background:var(--bg)}
     { at: "brush_menu", t: "Around the popup", s: "Settings, moving, names, baking.", th: "move_scroll" }
   ];
   var clipsEl = $("#clips"), idx = $("#chapIdx");
-  if (clipsEl && idx) {
+  if (clipsEl) {   /* chapter headings; the chapter index row was removed (owner) */
     var arts = [].slice.call(clipsEl.children), byName = {};
     arts.forEach(function (a) { var v = $("video", a); if (v) byName[v._name] = a; });
     CHAP.forEach(function (c, i) {
@@ -1616,6 +1615,7 @@ body{background:var(--bg)}
       h.innerHTML = '<span class="chap-k">Chapter ' + (i + 1) + '</span><h3 class="chap-t"></h3><span class="chap-s"></span>';
       $(".chap-t", h).textContent = c.t; $(".chap-s", h).textContent = c.s;
       clipsEl.insertBefore(h, a); if (hasIO && !reduce) rio.observe(h); else h.classList.add("in");
+      if (!idx) return;
       var b = document.createElement("button"); b.type = "button"; b.className = "ci";
       b.innerHTML = '<img alt="" loading="lazy" width="144" height="81"><span class="ci-n">' + (i + 1) + '</span><span class="ci-t"></span><span class="ci-c">' + n + (n > 1 ? " clips" : " clip") + '</span>';
       $("img", b).src = "img/ch/" + (c.th || c.at) + ".webp"; $(".ci-t", b).textContent = c.t;
