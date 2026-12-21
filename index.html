@@ -798,6 +798,7 @@ body{background:var(--bg)}
 <main id="top">
 <!-- ============================== HERO ============================== -->
 <section class="hero" id="hero" aria-labelledby="h1">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="aurora" id="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
   <script>/* registered before the strip loads, so its first height message is never missed */
   window.addEventListener("message", function (e) {
@@ -871,6 +872,7 @@ body{background:var(--bg)}
 
 <!-- ============================== WATCH ============================== -->
 <section id="watch" class="spot" aria-labelledby="w-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="blob" aria-hidden="true" style="left:-220px;top:120px"></div>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Watch it work</div><h2 id="w-h">See it <span class="grad">in action.</span></h2>
@@ -881,6 +883,7 @@ body{background:var(--bg)}
 
 <!-- ============================== PREFERENCES ============================== -->
 <section id="prefs" class="spot" aria-labelledby="p-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="blob" aria-hidden="true" style="right:-240px;top:40px;--c1:#8a5cff;--c2:#3bc7ff"></div>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow" style="color:#c6a4ff;background:rgba(198,164,255,.08);box-shadow:inset 0 0 0 1px rgba(198,164,255,.25)">Preferences</div><h2 id="p-h">Set it up <span class="grad">your way.</span></h2>
@@ -892,6 +895,7 @@ body{background:var(--bg)}
 
 <!-- ============================== WHAT IT FIXES ============================== -->
 <section id="fixes" aria-labelledby="fix-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">What it fixes</div><h2 id="fix-h">Stop guessing <span class="grad">what a brush does.</span></h2>
       <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it. And your own brush packs go in with a few clicks.</p></div>
@@ -909,6 +913,7 @@ body{background:var(--bg)}
 
 <!-- ============================== FEATURES ============================== -->
 <section id="features" class="spot" aria-labelledby="f-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Everything in 1.0</div><h2 id="f-h">One shortcut. <span class="grad">Every brush.</span></h2></div>
     <div class="feat">
@@ -933,6 +938,7 @@ body{background:var(--bg)}
 
 <!-- ============================== SHORTCUTS ============================== -->
 <section id="keys" aria-labelledby="k-h" style="padding-top:20px">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Cheat sheet</div><h2 id="k-h">Every shortcut.</h2></div>
     <table class="keys rv"><tbody>
@@ -950,6 +956,7 @@ body{background:var(--bg)}
 </section>
 
 <section class="cta" aria-labelledby="cta-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="aurora" aria-hidden="true" style="--mx:50%;--my:40%"></div>
   <div class="wrap" style="position:relative">
     <div class="cta-tiles rv"><canvas id="ctaTiles" aria-hidden="true"></canvas></div>
@@ -961,6 +968,7 @@ body{background:var(--bg)}
 
 <!-- ============================== CHANGELOG ============================== -->
 <section id="changelog" aria-labelledby="cl-h">
+  <canvas class="tabfield" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Changelog</div><h2 id="cl-h">Everything in <span class="grad">version 1.0.</span></h2></div>
     <div class="log">
@@ -1594,6 +1602,115 @@ body{background:var(--bg)}
     rows: 1, tile: 82, maxTile: 104, gap: 10, minCols: 4, act: "Draw", shelf: "img/shelf.webp", shelfLabel: "Blender's brush shelf", afterLabel: "The same brushes in Brushaboo" });
   var c3 = $("#ctaTiles"); if (c3) ribbon(c3, { keys: ["s:Round Rivet", "t:Fish Scales", "s:Elastic Grab", "s:Cross Stitch", "t:Paint Hard", "s:Clay Thumb", "s:Knurl", "t:Rivet Ring", "s:Scrape/Fill", "s:Split Crack"],
     rows: 1, tile: 84, maxTile: 92, gap: 9, minCols: 4, names: false, tpDot: true });
+  /* =====================================================================
+     BRUSH FIELD (owner: "like the tabs in the background, but brushes", after TabFlow's tab field):
+     Brushaboo preview tiles drifting up the left and right edges of a section in three depths,
+     each playing its own stroke. Tiles near the pointer light up blue and move aside.
+     24 fps, only while the section is on screen and the tab is visible; reduced motion draws
+     one still frame with the finished strokes. Decoration only: it never blocks the page.
+     ===================================================================== */
+  var FIELD = ["s:Clay Strips", "s:Snake Hook", "t:Bricks", "s:Hex Bolt", "s:Crease Sharp", "t:Fish Scales", "s:Dragon Scales", "s:Inflate/Deflate",
+    "t:Paint Soft", "s:Rivet Ring", "s:Draw Sharp", "t:Waves", "s:Crack Burst", "s:Elastic Grab", "t:Hex Plates", "s:Layer", "s:Zigzag Stitch",
+    "s:Pinch/Magnify", "s:Knurl", "t:Rivet Ring", "s:Blob", "s:Scrape/Fill", "s:Cross Stitch", "s:Split Crack", "t:Paint Hard", "s:Round Rivet",
+    "s:Clay Thumb", "s:Fish Scales", "s:Grab Cloth", "t:Zigzag Stitch"];
+  var fieldN = 0;
+  function brushField(cv) {
+    var host = cv.parentNode, g = cv.getContext("2d"); if (!g) return;
+    var list = FIELD.map(function (k) { return SPR[k]; }).filter(Boolean); if (!list.length) return;
+    var box = document.createElement("div"); box.className = "tfw"; box.setAttribute("aria-hidden", "true"); host.insertBefore(box, cv); box.appendChild(cv);
+    list.forEach(function (b) { img(b.src); });
+    var W = 0, H = 0, dpr = Math.min(1.5, window.devicePixelRatio || 1), tiles = [], run = false, raf = 0, last = 0, t0 = performance.now();
+    var mx = -1e4, my = -1e4, px = 0, py = 0, tx = 0, ty = 0, base = (fieldN++) * 7;
+    var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    /* the tiles keep to a band along each side edge: the gutter beside the section's own content */
+    var wrapEl = host.querySelector(".wrap");
+    function gutter() { var cw = wrapEl ? Math.min(W, wrapEl.getBoundingClientRect().width) : 760; return (W - cw) / 2 + 12; }
+    function band() { return Math.max(60, Math.min(W * 0.26, gutter())); }
+    function tileSize() { return Math.max(56, Math.min(96, band() - 28)); }
+    function edgeLimits(side, w) { var b = band(); return side ? [W - b + w / 2 + 8, Math.max(W - b + w / 2 + 10, W - w / 2 - 10)] : [w / 2 + 10, Math.max(w / 2 + 12, b - w / 2 - 8)]; }
+    function edgeX(s) { var l = edgeLimits(s.side, s.T); return l[0] + rnd() * (l[1] - l[0]); }
+    function size() {
+      var r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      tiles = []; if (gutter() < 84) return;                        // no room beside the content (narrow screens): no tiles, nothing runs
+      var T0 = tileSize(), n = Math.round(Math.max(4, Math.min(14, 2 * band() * H / 26000))); seed = 11 + base;
+      var order = list.slice(); for (var q = order.length - 1; q > 0; q--) { var r2 = Math.floor(rnd() * (q + 1)), tq = order[q]; order[q] = order[r2]; order[r2] = tq; }   // each brush once per section
+      for (var i = 0; i < n; i++) {
+        var z = [0.62, 0.8, 1][i % 3], s = { b: order[i % order.length], side: i % 2, T: Math.round(T0 * z), z: z,
+          y: rnd() * H, vx: (rnd() - .5) * 6 * z, vy: (-14 - rnd() * 16) * z, ph: Math.floor(rnd() * CYCLE), ox: 0, oy: 0, hot: 0 };
+        s.x = edgeX(s); tiles.push(s);
+      }
+      tiles.sort(function (a, b) { return a.z - b.z; });            // far tiles first, near ones on top
+      caches();
+    }
+    /* each tile's frame, shadow and name are drawn ONCE (normal and lit), so a frame only
+       copies two small images and the current preview frame: much cheaper than redrawing */
+    var PADC = 22;
+    function chrome(s, lit) {
+      var T = s.T, NH = Math.round(T * 0.18), h = NH + 2 + T, c = document.createElement("canvas"), k = dpr;
+      c.width = Math.ceil((T + 6 + PADC * 2) * k); c.height = Math.ceil((h + 6 + PADC * 2) * k);
+      var q = c.getContext("2d"); q.setTransform(k, 0, 0, k, 0, 0); var x = PADC + 3, y = PADC + 3;
+      q.shadowColor = "rgba(0,0,0,.55)"; q.shadowBlur = 14 * s.z; q.shadowOffsetY = 6 * s.z;
+      q.fillStyle = "#1d1d1d"; rr(q, x - 3, y - 3, T + 6, h + 6, [7, 7, 7, 7]); q.fill();
+      q.shadowColor = "transparent"; q.shadowBlur = 0; q.shadowOffsetY = 0;
+      q.fillStyle = lit ? "#395a8d" : "#292929"; rr(q, x, y, T, NH, [4, 4, 0, 0]); q.fill();
+      if (NH >= 9) { q.font = "500 " + Math.max(8, Math.round(NH * 0.6)) + "px Inter, sans-serif"; q.fillStyle = "#d6d6d6"; q.textAlign = "center"; q.textBaseline = "middle";
+        q.fillText(fitName(q, s.b.n, T - 10), x + T / 2, y + NH / 2 + .5); }
+      q.fillStyle = "#232323"; rr(q, x, y + NH + 2, T, T, [0, 0, 4, 4]); q.fill();
+      q.lineWidth = 1.5; q.strokeStyle = lit ? "rgba(79,127,196,1)" : "rgba(79,127,196,.22)"; rr(q, x - 3, y - 3, T + 6, h + 6, [7, 7, 7, 7]); q.stroke();
+      return c;
+    }
+    function caches() { tiles.forEach(function (s) { s.c0 = chrome(s, false); s.c1 = chrome(s, true); s.NH = Math.round(s.T * 0.18); }); }
+    function drawTile(s, cx, cy, f) {
+      var T = s.T, NH = s.NH, h = NH + 2 + T, x = cx - T / 2, y = cy - h / 2, hot = s.hot, cw = T + 6 + PADC * 2, ch = h + 6 + PADC * 2;
+      var a = Math.min(1, 0.42 + 0.5 * s.z + hot * 0.4);
+      g.globalAlpha = a; g.drawImage(s.c0, x - 3 - PADC, y - 3 - PADC, cw, ch);
+      if (hot > 0.02) { g.globalAlpha = a * Math.min(1, hot * 1.4); g.drawImage(s.c1, x - 3 - PADC, y - 3 - PADC, cw, ch); g.globalAlpha = a; }
+      var y0 = y + NH + 2, im = IMGS[s.b.src];
+      if (im.complete && im.naturalWidth) g.drawImage(im, f * 128, 0, 128, 128, x, y0, T, T - 1);
+      if (s.b.tp) { g.fillStyle = "#f3a35a"; g.beginPath(); g.arc(x + 9, y0 + T - 9, 2.8, 0, 6.3); g.fill(); }
+      g.globalAlpha = 1;
+    }
+    function frame(t) {
+      if (run && last && t - last < 41) { raf = requestAnimationFrame(frame); return; }   // 24 fps
+      var dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
+      px += (tx - px) * Math.min(1, dt * 3); py += (ty - py) * Math.min(1, dt * 3);
+      var fr = Math.max(0, Math.floor((performance.now() - t0) / (1000 / 24)));
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      for (var i = 0; i < tiles.length; i++) {
+        var s = tiles[i], z = s.z, hh = s.T * 1.2 + 6;
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        if (s.y < -hh) { s.y = H + hh; s.x = edgeX(s); }
+        var lim = edgeLimits(s.side, s.T);                            // drift sideways, but bounce inside its edge band
+        if (s.x < lim[0]) { s.x = lim[0]; s.vx = Math.abs(s.vx); }
+        if (s.x > lim[1]) { s.x = lim[1]; s.vx = -Math.abs(s.vx); }
+        var cx = s.x + px * 26 * z, cy = s.y + py * 18 * z;
+        var ddx = Math.max(Math.abs(cx - mx) - s.T / 2, 0), ddy = Math.max(Math.abs(cy - my) - hh / 2, 0);
+        var d = Math.sqrt(ddx * ddx + ddy * ddy), near = Math.max(0, 1 - d / 160);
+        var dx = cx - mx, dy = cy - my, dl = Math.sqrt(dx * dx + dy * dy) || 1, push = near * near * 30 * z;
+        s.ox += (dx / dl * push - s.ox) * Math.min(1, dt * 6); s.oy += (dy / dl * push - s.oy) * Math.min(1, dt * 6);
+        s.hot += (near - s.hot) * Math.min(1, dt * 5);
+        var nf = Math.max(1, s.b.f || 24), f = reduce ? nf - 1 : Math.min(nf - 1, (fr + s.ph) % CYCLE);
+        drawTile(s, cx + s.ox, cy + s.oy, f);
+      }
+      if (run) raf = requestAnimationFrame(frame);
+    }
+    function start() { if (run || reduce || !tiles.length) return; run = true; last = 0; raf = requestAnimationFrame(frame); }
+    function stop() { run = false; cancelAnimationFrame(raf); }
+    host.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; tx = (mx / W - .5); ty = (my / H - .5); }, { passive: true });
+    host.addEventListener("pointerleave", function () { mx = my = -1e4; tx = ty = 0; });
+    size(); frame(16); cv.classList.add("on");
+    list.forEach(function (b) { var im = IMGS[b.src]; if (!im.complete) im.addEventListener("load", function () { if (!run) frame(16); }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { caches(); if (!run) frame(16); });   // names drawn again in Inter
+    var vis = false;
+    onView(host, function (v) { vis = v; if (v && !document.hidden) start(); else stop(); }, { threshold: 0 });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (vis) start(); });
+    var rt = 0, resized = function () { clearTimeout(rt); rt = setTimeout(function () { var r = cv.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) { size(); if (!tiles.length) stop(); else if (vis && !document.hidden) start(); if (!run) frame(16); } }, 150); };
+    window.addEventListener("resize", resized); if (window.ResizeObserver) new ResizeObserver(resized).observe(box);
+    cv._bf = { running: function () { return run; }, tiles: function () { return tiles.length; },
+      probe: function () { var t = tiles[tiles.length - 1]; return t ? { x: t.x, y: t.y, hot: +t.hot.toFixed(2), ox: +t.ox.toFixed(1), n: t.b.n } : null; } };
+  }
+  $$("canvas.tabfield").forEach(function (c) { try { brushField(c); } catch (e) { /* decoration only: never block the page */ } });
 
   /* WATCH: chapter headers between the stacked clips, and a chapter index at the top */
   var CHAP = [
