@@ -748,6 +748,9 @@ body{background:var(--bg)}
 .cta-tiles{max-width:960px;margin:0 auto 40px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 
+/* the fifth fix (adding brush packs) spans the whole row */
+@media (min-width:700px){.fixes .fx.wide{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -870,7 +873,7 @@ body{background:var(--bg)}
 <section id="fixes" aria-labelledby="fix-h">
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">What it fixes</div><h2 id="fix-h">Stop guessing <span class="grad">what a brush does.</span></h2>
-      <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it.</p></div>
+      <p class="lead">Blender's brush shelf shows one still picture per brush. Brushaboo shows each brush making its own stroke, on a real surface, before you use it. And your own brush packs go in with a few clicks.</p></div>
     <figure class="cmp rv"><canvas id="shelfTiles" role="img" aria-label="Above: Blender's brush shelf with one still icon per brush. Below: the same brushes in Brushaboo, each playing its stroke"></canvas>
       <figcaption>Above: Blender's brush shelf, one still icon per brush. Below: the same brushes in Brushaboo, each playing its own stroke.</figcaption></figure>
     <div class="fixes">
@@ -878,6 +881,7 @@ body{background:var(--bg)}
       <div class="fx rv"><span class="ft-n">02</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span>No test strokes to undo</h3><p>Compare brushes side by side in the popup instead of on your model.</p><div class="was"><b>Before</b>Stroke, Ctrl+Z, next brush, stroke, Ctrl+Z.</div></div>
       <div class="fx rv"><span class="ft-n">03</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span>Find it by typing</h3><p>Open the popup and type. The previews filter as you type.</p><div class="was"><b>Before</b>Scrolling a long shelf of look alike icons.</div></div>
       <div class="fx rv"><span class="ft-n">04</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Big libraries, tidy</h3><p>Your brush packs get a column with their sub folders, plus recents and bookmarks.</p><div class="was"><b>Before</b>Hunting through hundreds of brushes from packs.</div></div>
+      <div class="fx wide rv"><span class="ft-n">05</span><h3><span class="fx-ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Add your brush packs in a few clicks</h3><p>Click + under Brush Libraries and pick a folder. Brush .blend files and plain images both work: images become brushes, sub folders become categories, and the previews render on their own.</p><div class="was"><b>Before</b>Setting up asset libraries, or making a brush for every image by hand.</div></div>
     </div>
   </div>
 </section>
