@@ -600,12 +600,9 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
    ===================================================================== */
 body{background:var(--bg)}
 .top .btn.sm{margin-left:auto}
-.brand .bs{stroke-dasharray:40;stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease)}
-.brand:hover .bs{animation:bsdraw .9s var(--ease) 1}
-@keyframes bsdraw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
-.brand .br{transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease)}
-.brand:hover .br{transform:translate(-13px,7px)}
-.brand:hover .bt1,.brand:hover .bt2{transform:none}
+/* logo hover (owner: the old one was broken): the stroke draws again with the brush ring riding
+   its tip, like a Brushaboo preview, and ends in the resting logo. Played by the script (showcase.js). */
+.brand:hover svg{transform:translateY(-1px)}
 .kn{color:var(--faint);font-size:13px}
 .keys .p,.sub .p{color:var(--faint);margin:0 3px}
 
@@ -1711,6 +1708,21 @@ body{background:var(--bg)}
       probe: function () { var t = tiles[tiles.length - 1]; return t ? { x: t.x, y: t.y, hot: +t.hot.toFixed(2), ox: +t.ox.toFixed(1), n: t.b.n } : null; } };
   }
   $$("canvas.tabfield").forEach(function (c) { try { brushField(c); } catch (e) { /* decoration only: never block the page */ } });
+
+  /* LOGO HOVER: the stroke draws again from its start while the brush ring rides its tip (0.8 s),
+     ending exactly in the resting logo. Pointer over or keyboard focus; nothing under reduced motion. */
+  (function () {
+    var a = $(".brand"), p = a && $(".bs", a), ring = a && $(".br", a); if (!p || !ring || !p.getTotalLength) return;
+    var L = p.getTotalLength(), raf = 0, end = p.getPointAtLength(L);
+    p.style.strokeDasharray = L.toFixed(2) + " " + (L + 4).toFixed(2);
+    function set(k) {
+      var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, pt = e >= 1 ? end : p.getPointAtLength(L * e);
+      p.style.strokeDashoffset = (L * (1 - e)).toFixed(2); ring.setAttribute("cx", pt.x.toFixed(2)); ring.setAttribute("cy", pt.y.toFixed(2));
+    }
+    function play() { if (reduce || raf) return; var t0 = performance.now(); set(0);
+      raf = requestAnimationFrame(function step(t) { var k = Math.min(1, (t - t0) / 800); set(k); raf = k < 1 ? requestAnimationFrame(step) : 0; }); }
+    a.addEventListener("pointerenter", play); a.addEventListener("focus", play);
+  })();
 
   /* WATCH: chapter headers between the stacked clips, and a chapter index at the top */
   var CHAP = [
