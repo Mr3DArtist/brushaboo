@@ -771,6 +771,54 @@ body{background:var(--bg)}
 .sc-hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--faint);font-size:12.5px;pointer-events:none}
 @media (max-width:640px){.sc-f input{width:70px}.sc-hint{font-size:11.5px;padding:0 10px}#scReset{margin-left:0}}
 
+/* ---------- SPECIAL OFFER, right below the products strip (from the owner's Auto Face MoCap Pro page) ---------- */
+.hero .mr3dp{margin-bottom:14px}
+.offer{position:relative;z-index:2;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(1076px,100% - 24px);min-height:206px;margin:0 auto 48px;padding:16px 24px;border-radius:20px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;column-gap:clamp(14px,3vw,38px);scroll-margin-top:150px;
+  border:1px solid rgba(0,150,255,.34);box-shadow:0 12px 32px -16px rgba(0,150,255,.45);
+  background:radial-gradient(88% 60% at 0% 0%,rgba(56,224,255,.5) 0%,rgba(0,178,255,.42) 20%,rgba(0,150,255,.32) 38%,rgba(0,112,235,.22) 54%,rgba(0,74,195,.12) 68%,rgba(0,40,140,0) 90%),
+    radial-gradient(88% 60% at 100% 0%,rgba(56,224,255,.26) 0%,rgba(0,150,255,.15) 40%,rgba(0,74,195,.04) 74%,rgba(0,40,140,0) 88%),rgba(10,13,20,.86)}
+.offer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6) 1.1px,transparent 1.5px) 0 0/10px 10px;
+  -webkit-mask-image:radial-gradient(46% 110% at 0% 0%,#000,transparent 78%),radial-gradient(46% 110% at 100% 0%,#000,transparent 78%);mask-image:radial-gradient(46% 110% at 0% 0%,#000,transparent 78%),radial-gradient(46% 110% at 100% 0%,#000,transparent 78%)}
+.of-net{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.offer a{color:inherit;text-decoration:none}
+.of-copy{display:block;padding-left:6px;min-width:0}
+.of-title{display:block;font-size:clamp(17px,2.3vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.of-prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
+.of-prices[hidden]{display:none}
+.of-prices s{color:#aeb9c9;font-size:18px}
+.of-prices s:empty{display:none}
+.of-prices b{color:#37c9ff;font-size:clamp(30px,4.6vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.1;text-shadow:0 2px 14px rgba(0,150,255,.4)}
+.of-mid{display:grid;justify-items:stretch;gap:5px;text-align:center;width:268px;max-width:100%}
+.of-kick{font-size:17px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#fff;line-height:1.2;margin-bottom:4px;padding-left:.2em}
+.of-btn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:44px;padding:5px 14px;border-radius:999px;border:2px dashed rgba(0,150,255,.6);
+  background:rgba(8,24,44,.72);cursor:pointer;transition:border-color .2s,background .2s}
+.of-btn:hover,.of-btn:focus-visible{border-color:#37c9ff;background:rgba(0,80,150,.55)}
+.offer a:focus-visible{border-radius:14px}.offer .of-btn:focus-visible{border-radius:999px}
+.of-disc{font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+.of-lab{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#dbe4ef}
+.of-code{display:none;font-size:17px;font-weight:800;letter-spacing:.06em;color:#fff;user-select:all}
+.offer.shown .of-code{display:inline}.offer.shown .of-lab{display:none}
+.of-cp{position:relative;overflow:hidden;padding:3px 12px;border-radius:999px;background:#37c9ff;color:#042438;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.of-hint{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--dim)}
+.of-valid{justify-self:center;padding:3px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600;color:#eef3f9}
+.of-note{margin:2px 0 0;font-size:13px;line-height:1.4;color:#eef3f9}
+.of-media{display:block;justify-self:end;width:100%;max-width:252px;min-width:0}
+.of-media canvas{display:block;width:100%}
+/* the shine and the attention pulse: a few passes each time the card comes into view, and on hover; never endless */
+.of-btn::after,.of-cp::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 40%,rgba(255,255,255,.85) 70%,transparent 70%);transform:translateX(-170%) skewX(-20deg)}
+@keyframes ofShine{0%{transform:translateX(-170%) skewX(-20deg)}40%,100%{transform:translateX(340%) skewX(-20deg)}}
+@keyframes ofPulse{0%,48%,100%{scale:1;box-shadow:0 0 0 0 transparent}16%,24%{scale:1.045;box-shadow:0 0 0 3px #42ceff,0 0 20px rgba(34,163,255,.75)}40%{scale:1;box-shadow:0 0 0 9px rgba(66,206,255,0)}}
+@media (prefers-reduced-motion:no-preference){
+  .offer.go .of-btn::after,.offer.go .of-cp::after{animation:ofShine 3s linear 4}
+  .offer.go .of-btn{animation:ofPulse 2.5s ease-in-out 4}
+  .offer .of-btn:hover::after,.offer .of-btn:hover .of-cp::after{animation:ofShine 1.6s linear 1}
+}
+@media (max-width:700px){
+  .offer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:14px;padding:18px 14px}
+  .of-copy{padding:0}.of-prices{justify-content:center}.of-mid{order:-1}.of-media{justify-self:center}
+}
+
 </style>
 </head>
 <body>
@@ -826,6 +874,27 @@ body{background:var(--bg)}
     if (f && d && d.type === "mr3d-products:height" && e.source === f.contentWindow && d.height > 0) f.style.height = Math.ceil(d.height) + "px";
   });</script>
   <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe></div>
+  <!-- SPECIAL OFFER. Edit it here only. Prices without the dollar sign; leave both empty to show the discount instead. -->
+  <script id="offerSettings" type="application/json">
+  { "title": "Limited Time OFFER", "discount": "37% Off", "regularPrice": "16", "salePrice": "10.08", "couponCode": "mr3dbf37", "expiry": "Valid through December 27, 2026" }
+  </script>
+  <aside class="offer" id="offer" aria-label="Special offer">
+    <canvas class="of-net" id="ofNet" aria-hidden="true"></canvas>
+    <a class="of-copy" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_text" target="_top">
+      <span class="of-title" id="ofTitle"></span>
+      <span class="of-prices" id="ofPrices"><s id="ofOld"></s><b id="ofNew"></b></span>
+    </a>
+    <div class="of-mid">
+      <div class="of-kick">Special Offer</div>
+      <a class="of-btn" id="ofBtn" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_coupon" target="_top">
+        <span class="of-disc" id="ofDisc"></span><span class="of-lab">Coupon</span><span class="of-code" id="ofCode"></span><span class="of-cp" id="ofCp">Copy</span>
+      </a>
+      <p class="of-hint" id="ofHint" role="status">Click to copy the code.</p>
+      <div class="of-valid" id="ofValid"></div>
+      <p class="of-note">Click <strong>Copy</strong>, then paste in the checkout box.</p>
+    </div>
+    <a class="of-media" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_previews" target="_top" aria-label="Brushaboo on Superhive"><canvas id="ofTiles" aria-hidden="true"></canvas></a>
+  </aside>
   <div class="wrap center">
     <h1 id="h1"><span class="ln"><span>See every brush</span></span><span class="ln"><span class="grad">before you pick it.</span></span></h1>
     <p class="sub">Press <span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> in Sculpt Mode or Texture Paint and a popup shows every brush with an animated preview of its own stroke. Search, browse your libraries, click one and get to work.</p>
@@ -1660,6 +1729,78 @@ body{background:var(--bg)}
     rows: 1, tile: 82, maxTile: 104, gap: 10, minCols: 4, act: "Draw", shelf: "img/shelf.webp", shelfLabel: "Blender's brush shelf", afterLabel: "The same brushes in Brushaboo" });
   var c3 = $("#ctaTiles"); if (c3) ribbon(c3, { keys: ["s:Round Rivet", "t:Fish Scales", "s:Elastic Grab", "s:Cross Stitch", "t:Paint Hard", "s:Clay Thumb", "s:Knurl", "t:Rivet Ring", "s:Scrape/Fill", "s:Split Crack"],
     rows: 1, tile: 84, maxTile: 92, gap: 9, minCols: 4, names: false, tpDot: true });
+  /* =====================================================================
+     SPECIAL OFFER card (from the owner's Auto Face MoCap Pro page). All values come from
+     #offerSettings in the markup. One click copies the code, shows it, then opens the store in
+     the same tab. If the copy fails nothing opens, and the code stays there to copy by hand.
+     ===================================================================== */
+  (function () {
+    var card = $("#offer"), S; if (!card) return;
+    try { S = JSON.parse($("#offerSettings").textContent); } catch (e) { card.hidden = true; return; }
+    $("#ofTitle").textContent = S.title; $("#ofDisc").textContent = S.discount; $("#ofCode").textContent = S.couponCode; $("#ofValid").textContent = S.expiry;
+    var priced = S.regularPrice && S.salePrice;
+    $("#ofOld").textContent = priced ? "$" + S.regularPrice : ""; $("#ofNew").textContent = priced ? "$" + S.salePrice : S.discount;
+    var btn = $("#ofBtn"), cp = $("#ofCp"), hint = $("#ofHint"), KEY = "bb_coupon_until", SHOW = 25000, busy = false, tm = 0, rest = hint.textContent;
+    btn.setAttribute("aria-label", "Copy the " + S.discount + " coupon code and open the store");
+    function reveal(until) {                                   // the code stays readable for 25 s, also after the store page reloads
+      clearTimeout(tm); var left = until - Date.now();
+      if (!(left > 0 && left <= SHOW)) { card.classList.remove("shown"); cp.textContent = "Copy"; hint.textContent = rest; return; }
+      card.classList.add("shown"); tm = setTimeout(function () { reveal(0); }, left);
+    }
+    function start() { var u = Date.now() + SHOW; try { sessionStorage.setItem(KEY, String(u)); } catch (e) {} reveal(u); }
+    try { reveal(+sessionStorage.getItem(KEY) || 0); } catch (e) {}
+    window.addEventListener("pageshow", function (e) { if (e.persisted) busy = false; });
+    function sync() {
+      var t = document.createElement("textarea"), ok = false; t.value = S.couponCode; t.readOnly = true; t.style.cssText = "position:fixed;top:0;left:-9999px";
+      document.body.appendChild(t); t.focus({ preventScroll: true }); t.select(); try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); btn.focus({ preventScroll: true }); return ok;
+    }
+    function done(ok) {
+      start();
+      if (!ok) { busy = false; cp.textContent = "Copy"; hint.textContent = "Copy was blocked. Select the code and press Ctrl+C.";
+        try { var r = document.createRange(), s = getSelection(); r.selectNodeContents($("#ofCode")); s.removeAllRanges(); s.addRange(r); } catch (e) {} return; }
+      cp.textContent = "Copied";
+      try { sessionStorage.setItem("bb_jump", "offer"); } catch (e) {}
+      setTimeout(function () {
+        try { window.top.location.href = btn.href; } catch (e) {}
+        setTimeout(function () { busy = false; try { sessionStorage.removeItem("bb_jump"); } catch (e) {} }, 4000);
+      }, 100);
+    }
+    btn.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); if (busy) return; busy = true;
+      if (sync()) return done(true);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.couponCode).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+    ribbon($("#ofTiles"), { keys: ["s:Clay Strips", "s:Snake Hook", "s:Dragon Scales", "t:Bricks", "s:Crease Sharp", "s:Hex Bolt"], rows: 2, tile: 70, maxTile: 78, gap: 8, minCols: 3, names: false });
+
+    /* the moving nodes and lines behind the card: 24 fps, only on screen, one still frame under reduced motion */
+    var cv = $("#ofNet"), g = cv.getContext("2d"), W = 0, H = 0, P = [], vis = false, raf = 0, last = 0, mx = -1e4, my = -1e4, dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    function size() {
+      W = card.clientWidth; H = card.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var n = Math.max(16, Math.min(56, Math.round(W * H / 3800)));
+      while (P.length < n) P.push({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * .7 - .35, b: Math.random() * .7 - .35, r: 1 + Math.random() * 1.8 });
+      P.length = n; P.forEach(function (p) { p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); }); draw();
+    }
+    function step() { P.forEach(function (p) {
+      var dx = p.x - mx, dy = p.y - my, d = Math.sqrt(dx * dx + dy * dy); if (d < 110 && d > .1) { p.x += dx / d * (1 - d / 110) * 4; p.y += dy / d * (1 - d / 110) * 4; }
+      p.x += p.a; p.y += p.b; if (p.x < 0 || p.x > W) { p.a = p.x < 0 ? Math.abs(p.a) : -Math.abs(p.a); p.x = Math.max(0, Math.min(W, p.x)); } if (p.y < 0 || p.y > H) { p.b = p.y < 0 ? Math.abs(p.b) : -Math.abs(p.b); p.y = Math.max(0, Math.min(H, p.y)); } }); }
+    function draw() {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineWidth = 1;
+      for (var i = 0; i < P.length; i++) for (var k = i + 1; k < P.length; k++) { var dx = P[i].x - P[k].x, dy = P[i].y - P[k].y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 120) { g.strokeStyle = "rgba(110,150,220," + ((1 - d / 120) * .5).toFixed(3) + ")"; g.beginPath(); g.moveTo(P[i].x, P[i].y); g.lineTo(P[k].x, P[k].y); g.stroke(); } }
+      g.fillStyle = "rgba(0,150,255,.85)"; P.forEach(function (p) { g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.3); g.fill(); });
+    }
+    function loop(t) { raf = 0; if (!vis || document.hidden) return; if (t - last >= 41) { last = t; step(); draw(); } raf = requestAnimationFrame(loop); }
+    function run() { if (!reduce && vis && !document.hidden && !raf) raf = requestAnimationFrame(loop); }
+    card.addEventListener("pointermove", function (e) { var r = card.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+    card.addEventListener("pointerleave", function () { mx = my = -1e4; });
+    onView(card, function (v) { vis = v; card.classList.toggle("go", v); run(); }, { threshold: 0 });
+    document.addEventListener("visibilitychange", run);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (card.clientWidth !== W || card.clientHeight !== H) size(); }).observe(card);
+    size();
+    cv._of = { on: function () { return !!raf; } };
+  })();
   /* =====================================================================
      BRUSH FIELD (owner: "like the tabs in the background, but brushes", after TabFlow's tab field):
      Brushaboo preview tiles drifting up the left and right edges of a section in three depths,
