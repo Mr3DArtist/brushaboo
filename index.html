@@ -803,8 +803,9 @@ body{background:var(--bg)}
 .of-hint{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--dim)}
 .of-valid{justify-self:center;padding:3px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600;color:#eef3f9}
 .of-note{margin:2px 0 0;font-size:13px;line-height:1.4;color:#eef3f9}
-.of-media{display:block;justify-self:end;width:100%;max-width:252px;min-width:0}
-.of-media canvas{display:block;width:100%}
+/* the girl stands on the card's bottom edge: the margins cancel the card's own padding */
+.of-media{display:block;justify-self:end;align-self:end;width:100%;max-width:240px;min-width:0;margin:-16px -8px -16px 0}
+.of-media img{display:block;width:100%;height:auto}
 /* the shine and the attention pulse: a few passes each time the card comes into view, and on hover; never endless */
 .of-btn::after,.of-cp::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 40%,rgba(255,255,255,.85) 70%,transparent 70%);transform:translateX(-170%) skewX(-20deg)}
 @keyframes ofShine{0%{transform:translateX(-170%) skewX(-20deg)}40%,100%{transform:translateX(340%) skewX(-20deg)}}
@@ -816,7 +817,7 @@ body{background:var(--bg)}
 }
 @media (max-width:700px){
   .offer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:14px;padding:18px 14px}
-  .of-copy{padding:0}.of-prices{justify-content:center}.of-mid{order:-1}.of-media{justify-self:center}
+  .of-copy{padding:0}.of-prices{justify-content:center}.of-mid{order:-1}.of-media{justify-self:center;margin:0 0 -18px}
 }
 
 </style>
@@ -893,7 +894,7 @@ body{background:var(--bg)}
       <div class="of-valid" id="ofValid"></div>
       <p class="of-note">Click <strong>Copy</strong>, then paste in the checkout box.</p>
     </div>
-    <a class="of-media" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_previews" target="_top" aria-label="Brushaboo on Superhive"><canvas id="ofTiles" aria-hidden="true"></canvas></a>
+    <a class="of-media" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_clip" target="_top" aria-label="Brushaboo on Superhive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/offer_girl_still.webp"><img id="ofGirl" src="img/offer_girl.webp" alt="" width="453" height="391" decoding="async"></picture></a>
   </aside>
   <div class="wrap center">
     <h1 id="h1"><span class="ln"><span>See every brush</span></span><span class="ln"><span class="grad">before you pick it.</span></span></h1>
@@ -1772,7 +1773,6 @@ body{background:var(--bg)}
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.couponCode).then(function () { done(true); }, function () { done(false); });
       else done(false);
     });
-    ribbon($("#ofTiles"), { keys: ["s:Clay Strips", "s:Snake Hook", "s:Dragon Scales", "t:Bricks", "s:Crease Sharp", "s:Hex Bolt"], rows: 2, tile: 70, maxTile: 78, gap: 8, minCols: 3, names: false });
 
     /* the moving nodes and lines behind the card: 24 fps, only on screen, one still frame under reduced motion */
     var cv = $("#ofNet"), g = cv.getContext("2d"), W = 0, H = 0, P = [], vis = false, raf = 0, last = 0, mx = -1e4, my = -1e4, dpr = Math.min(1.5, window.devicePixelRatio || 1);
