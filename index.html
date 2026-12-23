@@ -710,13 +710,23 @@ body{background:var(--bg)}
 
 /* ---------- page upgrade (2026-12-19) ---------- */
 /* hero: the real previews, playing (canvas, 24 fps, only on screen) */
-.hero-tiles{max-width:1000px;margin:46px auto 0;padding:14px 14px 12px;border-radius:20px;background:rgba(38,39,42,.62);
+/* the three preview types, named as in the addon's own Previews dropdown */
+.ptypes{display:flex;gap:4px;width:max-content;max-width:100%;margin:46px auto 0;padding:4px;box-sizing:border-box;border-radius:14px;background:rgba(38,39,42,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.ptypes button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border:0;border-radius:10px;background:transparent;color:#aab2bd;font:600 14px/1.2 Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s,color .18s}
+.ptypes button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.ptypes button[aria-pressed="true"]{background:#4772b3;color:#fff;box-shadow:0 4px 16px -6px rgba(74,158,255,.7)}
+.ptypes button:focus-visible{outline:2px solid #6fd6ff;outline-offset:2px}
+.ptypes svg{width:15px;height:15px;fill:currentColor;flex:none}
+@media (max-width:560px){.ptypes{margin-top:34px}.ptypes button{padding:0 11px;gap:6px;font-size:13px}}
+@media (max-width:400px){.ptypes svg{display:none}}
+.tpk[hidden]{display:none}
+.hero-tiles{max-width:1000px;margin:14px auto 0;padding:14px 14px 12px;border-radius:20px;background:rgba(38,39,42,.62);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 50px 90px -50px #000}
 .hero-tiles canvas,.cmp canvas,.cta-tiles canvas{display:block;width:100%}
 .hero-tiles figcaption,.cmp figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--faint);text-align:center}
 .tpk{display:inline-flex;align-items:center;gap:6px;margin-left:8px;white-space:nowrap}
 .tpk i{width:8px;height:8px;border-radius:50%;background:#f3a35a;box-shadow:0 0 0 3px rgba(20,20,20,.7)}
-@media (max-width:560px){.hero-tiles{padding:10px 10px 10px;margin-top:34px;border-radius:16px}.tpk{margin-left:0}}
+@media (max-width:560px){.hero-tiles{padding:10px 10px 10px;margin-top:12px;border-radius:16px}.tpk{margin-left:0}}
 /* what it fixes: Blender's shelf against the same brushes in Brushaboo, then the cards two by two */
 .cmp{max-width:860px;margin:34px auto 0;padding:20px 20px 14px;border-radius:20px;background:#131418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .cmp figcaption{text-align:left;margin-top:14px}
@@ -791,6 +801,9 @@ body{background:var(--bg)}
     radial-gradient(88% 60% at 100% 0%,rgba(56,224,255,.26) 0%,rgba(0,150,255,.15) 40%,rgba(0,74,195,.04) 74%,rgba(0,40,140,0) 88%),rgba(10,13,20,.86)}
 .offer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6) 1.1px,transparent 1.5px) 0 0/10px 10px;
   -webkit-mask-image:radial-gradient(46% 110% at 0% 0%,#000,transparent 78%),radial-gradient(46% 110% at 100% 0%,#000,transparent 78%);mask-image:radial-gradient(46% 110% at 0% 0%,#000,transparent 78%),radial-gradient(46% 110% at 100% 0%,#000,transparent 78%)}
+/* the same dots with a slow wave of light through them (from the owner's Auto Face MoCap Pro card), drawn at 24 fps */
+.of-wave{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}
+.offer.waving .of-wave{display:block}.offer.waving::before{display:none}
 .offer a{color:inherit;text-decoration:none}
 .of-copy{display:block;padding-left:6px;min-width:0}
 .of-title{display:block;font-size:clamp(17px,2.3vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff}
@@ -890,6 +903,7 @@ body{background:var(--bg)}
   { "title": "Limited Time OFFER", "discount": "37% Off", "regularPrice": "16", "salePrice": "10.08", "couponCode": "mr3dbf37", "expiry": "Valid through December 27, 2026" }
   </script>
   <aside class="offer" id="offer" aria-label="Special offer">
+    <canvas class="of-wave" id="ofWave" aria-hidden="true"></canvas>
     <a class="of-copy" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_text" target="_top">
       <span class="of-title" id="ofTitle"></span>
       <span class="of-prices" id="ofPrices"><s id="ofOld"></s><b id="ofNew"></b></span>
@@ -913,8 +927,13 @@ body{background:var(--bg)}
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="meta"><span>Blender 5.2 and newer</span><span>Sculpt and Texture Paint</span><span>Your own brush libraries</span></div>
+    <div class="ptypes" id="ptypes" role="group" aria-label="Preview type">
+      <button type="button" data-kind="anim" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>Animation</button>
+      <button type="button" data-kind="still" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM4 11l2.8-3.4 2 2.2 1.4-1.5L12 11z" fill-rule="evenodd"/></svg>Static</button>
+      <button type="button" data-kind="alpha" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zm0 1.5v9a4.500 4.500 0 0 1 0-9z" fill-rule="evenodd"/></svg>Alpha Texture</button>
+    </div>
     <figure class="hero-tiles"><canvas id="heroTiles" role="img" aria-label="Real Brushaboo previews of sculpt and texture paint brushes, each playing its own stroke"></canvas>
-      <figcaption>Every preview is baked from the brush itself and plays its own stroke. <span class="tpk"><i></i>Texture Paint brush</span></figcaption></figure>
+      <figcaption aria-live="polite"><span id="ptText">Every preview is baked from the brush itself and plays its own stroke.</span> <span class="tpk" id="ptKey"><i></i>Texture Paint brush</span></figcaption></figure>
   </div>
 </section>
 
@@ -1665,6 +1684,9 @@ body{background:var(--bg)}
   var SPR = {};
   (window.BP && BP.brushes || []).forEach(function (b) { SPR["s:" + b.n] = { n: b.n, src: "img/spr/" + b.s + ".webp", f: b.f }; });
   (window.BPT || []).forEach(function (b) { SPR["t:" + b.n] = { n: b.n, src: "img/tp/" + b.s + ".webp", f: b.f, tp: true }; });
+  /* the real Alpha Texture previews, one column of 128 px tiles (_work/build_alpha_atlas.py) */
+  ["Bricks", "Crack Burst", "Cross Stitch", "Dashed Seam", "Dot Grid", "Dragon Scales", "Fine Scales", "Fish Scales", "Hairline Cracks", "Hex Bolt", "Hex Plates", "Knurl", "Rivet Ring", "Rivet Row", "Round Rivet", "Slanted Stitch", "Split Crack", "Waves", "Zigzag Stitch"]
+    .forEach(function (n, i) { SPR["a:" + n] = { n: n, src: "img/alphas.webp", al: i }; });
   var IMGS = {};
   function img(src) { if (!IMGS[src]) { var i = new Image(); i.decoding = "async"; i.src = src; IMGS[src] = i; } return IMGS[src]; }
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r[0], y); g.lineTo(x + w - r[1], y); g.quadraticCurveTo(x + w, y, x + w, y + r[1]);
@@ -1675,7 +1697,7 @@ body{background:var(--bg)}
   var CYCLE = 38;                                            // 24 frames + 0.6 s hold, in 24 fps frames
   function ribbon(cv, o) {
     var list = o.keys.map(function (k) { return SPR[k]; }).filter(Boolean), g = cv.getContext("2d"), dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    var L = { cols: 0, rows: 0, T: 0, NH: 0, W: 0, H: 0, x0: 0 }, hov = -1, vis = false, raf = 0, t0 = 0, lastF = -1;
+    var L = { cols: 0, rows: 0, T: 0, NH: 0, W: 0, H: 0, x0: 0 }, hov = -1, vis = false, raf = 0, t0 = 0, lastF = -1, still = false;
     list.forEach(function (b) { img(b.src); });
     function layout() {
       var w = cv.parentNode.clientWidth, gap = o.gap || 10, rows = (typeof o.rows === "function" ? o.rows(w) : o.rows) || 1, still = o.shelf ? 1 : 0;
@@ -1689,7 +1711,7 @@ body{background:var(--bg)}
       lastF = -1; draw(true);
     }
     function frameOf(i, t) {                                  // a diagonal wave: neighbours start a little later
-      if (reduce) return 23;
+      if (reduce || still) return 23;
       var col = i % L.cols, row = Math.floor(i / L.cols), k = ((t - col * 3 - row * 6) % CYCLE + CYCLE) % CYCLE;
       return Math.min(23, k);
     }
@@ -1700,7 +1722,7 @@ body{background:var(--bg)}
         g.fillStyle = "#1c1c1c"; rr(g, x + (T - tw) / 2 - 6, y + (NH - 15) / 2, tw + 12, 15, [3, 3, 3, 3]); g.fill();
         g.fillStyle = "#d6d6d6"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(nm, x + T / 2, y + NH / 2 + .5); }
       var im = IMGS[b.src]; g.save(); rr(g, x, py, T, T, NH ? [0, 0, 4, 4] : [5, 5, 5, 5]); g.clip(); g.fillStyle = "#232323"; g.fillRect(x, py, T, T);
-      if (im.complete && im.naturalWidth) g.drawImage(im, f * 128, 0, 128, 128, x, py, T, T);
+      if (im.complete && im.naturalWidth) g.drawImage(im, b.al === undefined ? f * 128 : 0, b.al === undefined ? 0 : b.al * 128, 128, 128, x, py, T, T);
       g.restore();
       if (on || act) { g.strokeStyle = on ? "#4f7fc4" : "rgba(69,110,172,.85)"; g.lineWidth = 2; rr(g, x - 1, y - 1, T + 2, py - y + T + 2, [5, 5, 5, 5]); g.stroke(); }
       if (b.tp && o.tpDot) { g.fillStyle = "rgba(20,20,20,.72)"; rr(g, x + 5, py + T - 19, 15, 14, [3, 3, 3, 3]); g.fill();
@@ -1724,8 +1746,8 @@ body{background:var(--bg)}
       }
       for (i = 0; i < n; i++) { x = L.x0 + (i % L.cols) * (L.T + L.gap); y = Math.floor(i / L.cols) * (L.rowH + L.gap); tile(i, list[i], x, y, frameOf(i, t)); }
     }
-    function loop() { raf = 0; if (!vis || document.hidden || reduce) return; if (!sculptBusy) draw(false); raf = requestAnimationFrame(loop); }   // the previews wait while a stroke runs
-    function go() { if (!raf && vis && !document.hidden && !reduce) raf = requestAnimationFrame(loop); }
+    function loop() { raf = 0; if (!vis || document.hidden || reduce || still) return; if (!sculptBusy) draw(false); raf = requestAnimationFrame(loop); }   // the previews wait while a stroke runs
+    function go() { if (!raf && vis && !document.hidden && !reduce && !still) raf = requestAnimationFrame(loop); }
     function at(e) {
       var r = cv.getBoundingClientRect(), mx = e.clientX - r.left - L.x0, my = e.clientY - r.top, c = Math.floor(mx / (L.T + L.gap)), h = -1;
       if (o.shelf) { var ty = L.labH + L.T + 18 + L.labH; if (my >= ty && c >= 0 && c < L.cols && mx - c * (L.T + L.gap) <= L.T) h = c; }
@@ -1754,10 +1776,22 @@ body{background:var(--bg)}
     else vis = true;
     document.addEventListener("visibilitychange", go);
     t0 = performance.now(); layout(); go();
+    return function (keys, isStill) { list = keys.map(function (k) { return SPR[k]; }).filter(Boolean); still = !!isStill; hov = -1; t0 = performance.now(); layout(); go(); };   // show other previews
   }
   var HERO = ["s:Clay Strips", "s:Snake Hook", "s:Hex Bolt", "t:Bricks", "s:Crease Sharp", "s:Dragon Scales", "t:Paint Soft", "s:Inflate/Deflate", "s:Rivet Ring",
     "s:Draw Sharp", "t:Waves", "s:Relax Pinch", "s:Crack Burst", "s:Grab Cloth", "t:Hex Plates", "s:Layer", "s:Zigzag Stitch", "s:Pinch/Magnify", "t:Zigzag Stitch", "s:Fish Scales"];
-  var c1 = $("#heroTiles"); if (c1) ribbon(c1, { keys: HERO, rows: 2, tile: 112, maxTile: 124, gap: 10, minCols: 3, tpDot: true });
+  /* the same places filled with brushes that have a texture of their own */
+  var HEROA = ["Fish Scales", "Crack Burst", "Hex Bolt", "Bricks", "Hex Plates", "Dragon Scales", "Knurl", "Dot Grid", "Rivet Ring", "Zigzag Stitch", "Waves", "Cross Stitch", "Round Rivet", "Fine Scales", "Slanted Stitch", "Hairline Cracks", "Rivet Row", "Split Crack", "Dashed Seam"].map(function (n) { return "a:" + n; });
+  img("img/alphas.webp");
+  var c1 = $("#heroTiles"), heroShow = c1 && ribbon(c1, { keys: HERO, rows: 2, tile: 112, maxTile: 124, gap: 10, minCols: 3, tpDot: true });
+  var PT = { anim: "Every preview is baked from the brush itself and plays its own stroke.", still: "A still of the finished stroke, much faster to bake.",
+    alpha: "The brush's own black and white texture image. Brushes without one show the still." };
+  $$("#ptypes button").forEach(function (b) { b.addEventListener("click", function () {
+    var k = b.dataset.kind; if (!heroShow || b.getAttribute("aria-pressed") === "true") return;
+    $$("#ptypes button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    heroShow(k === "alpha" ? HEROA : HERO, k !== "anim"); $("#ptText").textContent = PT[k]; $("#ptKey").hidden = k === "alpha";
+    c1.setAttribute("aria-label", k === "alpha" ? "Real Brushaboo alpha texture previews: each brush's black and white texture" : k === "still" ? "Real Brushaboo still previews: the finished stroke of each brush" : "Real Brushaboo previews of sculpt and texture paint brushes, each playing its own stroke");
+  }); });
   var c2 = $("#shelfTiles"); if (c2) ribbon(c2, { keys: ["s:Blob", "s:Clay", "s:Clay Strips", "s:Clay Thumb", "s:Crease Polish", "s:Crease Sharp", "s:Draw", "s:Draw Sharp"],
     rows: 1, tile: 82, maxTile: 104, gap: 10, minCols: 4, act: "Draw", shelf: "img/shelf.webp", shelfLabel: "Blender's brush shelf", afterLabel: "The same brushes in Brushaboo" });
   var c3 = $("#ctaTiles"); if (c3) ribbon(c3, { keys: ["s:Round Rivet", "t:Fish Scales", "s:Elastic Grab", "s:Cross Stitch", "t:Paint Hard", "s:Clay Thumb", "s:Knurl", "t:Rivet Ring", "s:Scrape/Fill", "s:Split Crack"],
@@ -1943,6 +1977,41 @@ body{background:var(--bg)}
     };
     if (hasIO) new IntersectionObserver(function (es) { if (es[0].isIntersecting) scLoad(); }, { rootMargin: "700px 0px" }).observe(scS); else scLoad();
   }
+
+  /* OFFER CARD: a wave of light travels through its dots, and the dots near the pointer light up. The dots
+     never move. The band passes one period (160 px) in 3.6 s; 24 fps, only on screen; the plain dots stay
+     (CSS) under reduced motion. */
+  (function () {
+    var cv = $("#ofWave"), card = $("#offer"); if (!cv || !card || reduce) return;
+    var g = cv.getContext("2d"), dpr = 1, W = 0, H = 0, dots, base, band, spot, vis = false, raf = 0, last = 0, mx = 0, my = 0, near = 0, over = false;
+    function sheet(w, h) { var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+    function build() {
+      dpr = Math.min(1.5, window.devicePixelRatio || 1); W = card.clientWidth; H = card.clientHeight; if (!W || !H) return; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      dots = sheet(W * dpr, H * dpr); var d = dots.getContext("2d"); d.scale(dpr, dpr); d.fillStyle = "rgba(255,255,255,.96)"; d.beginPath();
+      for (var y = 5; y < H; y += 10) for (var x = 5; x < W; x += 10) { d.moveTo(x + 1.3, y); d.arc(x, y, 1.3, 0, 6.3); } d.fill();
+      var m = sheet(W * dpr, H * dpr), q = m.getContext("2d");                       // the two corner fades of the card
+      [0, 1].forEach(function (s) { q.setTransform(W * dpr * .52, 0, 0, H * dpr * 1.25, s * W * dpr, 0); var r = q.createRadialGradient(0, 0, 0, 0, 0, .78); r.addColorStop(0, "#000"); r.addColorStop(1, "transparent"); q.fillStyle = r; q.fillRect(-2, -2, 4, 4); });
+      base = sheet(W * dpr, H * dpr); d = base.getContext("2d"); d.drawImage(dots, 0, 0); d.globalCompositeOperation = "destination-in"; d.drawImage(m, 0, 0);
+      band = sheet((W + 160) * dpr, 1); d = band.getContext("2d"); d.scale(dpr, 1); for (x = 0; x < W + 160; x += 160) { var l = d.createLinearGradient(x, 0, x + 160, 0); l.addColorStop(0, "rgba(0,0,0,.15)"); l.addColorStop(.5, "#000"); l.addColorStop(1, "rgba(0,0,0,.15)"); d.fillStyle = l; d.fillRect(x, 0, 160, 1); }
+      spot = sheet(326 * dpr, 326 * dpr);
+    }
+    function draw(t) {
+      if (!dots) return; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0);
+      g.globalCompositeOperation = "destination-in"; g.drawImage(band, Math.round((1 - (t / 3600) % 1) * 160 * dpr), 0, cv.width, 1, 0, 0, cv.width, cv.height);
+      near += ((over ? 1 : 0) - near) * .25; if (near < .02) return;
+      var s = spot.getContext("2d"), z = spot.width, r = s.createRadialGradient(z / 2, z / 2, 0, z / 2, z / 2, z / 2), x = Math.round(mx * dpr - z / 2), y = Math.round(my * dpr - z / 2); r.addColorStop(0, "#000"); r.addColorStop(1, "transparent");
+      s.globalCompositeOperation = "source-over"; s.clearRect(0, 0, z, z); s.drawImage(dots, -x, -y); s.globalCompositeOperation = "destination-in"; s.fillStyle = r; s.fillRect(0, 0, z, z);
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = .8 * near; g.drawImage(spot, x, y); g.globalAlpha = 1;
+    }
+    function loop(t) { raf = 0; if (!vis || document.hidden) return; if (t - last >= 40 && !sculptBusy) { last = t; draw(t); } raf = requestAnimationFrame(loop); }
+    function go() { if (!raf && vis && !document.hidden) raf = requestAnimationFrame(loop); }
+    card.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; var r = card.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; over = true; }, { passive: true });
+    card.addEventListener("pointerleave", function () { over = false; });
+    build(); card.classList.add("waving"); draw(0);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (card.clientWidth !== W || card.clientHeight !== H) { build(); draw(performance.now()); } }).observe(card);
+    if (hasIO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(card); else { vis = true; go(); }
+    document.addEventListener("visibilitychange", go);
+  })();
 
   $$("canvas.tabfield").forEach(function (c) { try { brushField(c); } catch (e) { /* decoration only: never block the page */ } });
 
