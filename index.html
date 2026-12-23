@@ -614,6 +614,17 @@ body{background:var(--bg)}
 .keycap.wide{width:92px;font-size:15px}
 .stage{width:1050px;height:598px;background:#3f3f3f}
 .st-img{left:0;top:0;width:1050px;height:598px}
+/* the model you can sculpt sits on the picture; the toolbar of the picture is drawn over it again */
+.st-model{position:absolute;left:4px;top:94px;width:1042px;height:502px;opacity:0;pointer-events:none;touch-action:pan-y;cursor:grab}
+.stage.live .st-model{opacity:1}
+.play:not(.locked) .stage.live .st-model{pointer-events:auto}
+.frame.turning .st-model{cursor:grabbing}
+.st-tools{clip-path:path("M8 98H62V598H8ZM1034 116H1050V144H1034Z")}
+.bb-ring{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;overflow:hidden}
+.bb-ring path{fill:none;stroke:var(--rc);stroke-width:2;stroke-linejoin:round}
+.bb-ring path+path{stroke-width:1.2;opacity:.6}.bb-ring circle{fill:var(--rc);r:3px}
+.st-model+.bb-ring{left:4px;top:94px;width:1042px;height:502px}
+#scView+.bb-ring circle{display:none}
 .hdrname{position:absolute;left:14px;top:67px;width:150px;height:21px;background:#282828;color:#e2e2e2;font:500 13.4px/21px Inter,sans-serif;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px}
 .hdrname[hidden]{display:none}
 .pop{position:absolute;left:110px;top:116px;width:900px;height:358px;border-radius:6px;background:rgba(48,48,48,.92);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.45);overflow:hidden;font:500 13.4px/1 Inter,sans-serif;color:#e0e0e0;cursor:default}
@@ -927,7 +938,9 @@ body{background:var(--bg)}
       </div>
       <div class="frame" id="frame">
         <div class="stage" id="stage">
-          <img class="st-img" src="img/stage.webp" alt="" width="1050" height="598">
+          <img class="st-img" src="img/stage.webp?v=f4a56d29" alt="" width="1050" height="598">
+          <canvas class="st-model" id="model" aria-label="Model to try the brush on: drag on it to sculpt, drag beside it to turn it"></canvas>
+          <img class="st-img st-tools" src="img/stage.webp?v=f4a56d29" alt="" width="1050" height="598">
           <div class="hdrname" id="hdrname" hidden></div>
           <div class="pop" id="pop" hidden>
             <div class="pbar" id="pbar">
@@ -1244,7 +1257,27 @@ body{background:var(--bg)}
   function fit() { S = (frame.clientWidth || 800) / 1050; stage.style.transform = "scale(" + S + ")"; frame.style.height = Math.round(598 * S) + "px"; }
   window.addEventListener("resize", fit); fit();
   var frameVis = false;
-  onView(frame, function (v) { frameVis = v; if (v) frame.classList.add("in"); }, { threshold: 0.12 });
+  onView(frame, function (v) { frameVis = v; if (v) { frame.classList.add("in"); loadModel(); } }, { threshold: 0.12 });
+
+  /* the model in the viewport can be sculpted: img/sculpt.js draws the same view as the picture under it
+     (Blender's mesh, camera and shading). Loaded once the demo is open and on screen; the picture stays as the fallback. */
+  var model = null, modelAsked = false, modelFail = false, sculptBusy = false;
+  function sculptJs(ok, bad) {                                    // shared with the clay section
+    if (window.BBSculpt) { ok(); return; }
+    var el = $("#sculptJs"); if (!el) { el = document.createElement("script"); el.id = "sculptJs"; el.src = "img/sculpt.js?v=24dc646f"; el.async = true; document.head.appendChild(el); }
+    el.addEventListener("load", ok); el.addEventListener("error", bad);
+  }
+  function modelBrush() { if (!model) return; var b = BYS[st.active]; model.setBrush(b ? b.n : "Draw", b && b.lib !== "Essentials" ? b.s : ""); }
+  function loadModel() {
+    if (modelAsked || locked || !frameVis) return; modelAsked = true;
+    var fail = function () { modelFail = true; };
+    sculptJs(function () {
+      window.BBSculpt.mountStage({ canvas: $("#model"), box: frame, watch: frame, x: 4, y: 94, w: 1042, h: 502, px: 40,
+        canStart: function () { return !locked && !st.open; }, onStroke: function (b) { sculptBusy = b; },
+        onMiss: function (d) { hint("Try the rim of an eye.", d.note); }, fail: fail,
+        then: function (m) { model = m; modelBrush(); stage.classList.add("live"); window._bbModel = m; } });
+    }, fail);
+  }
 
   function hint(t, s) {
     if (hintT.textContent === t) return;
@@ -1380,9 +1413,10 @@ body{background:var(--bg)}
   function pick(s) {
     var b = BYS[s]; if (!b) return;
     st.active = s; st.recent = [s].concat(st.recent.filter(function (x) { return x !== s; })).slice(0, 24);
-    st.picks++; hdrname.hidden = false; hdrname.textContent = b.n;
+    st.picks++; hdrname.hidden = false; hdrname.textContent = b.n; modelBrush();
     closePop();
-    hint("Now sculpting with " + b.n + ".", st.picks < 2 ? "Open it again: Recent Brushes now has it, and try the Studio Alphas library." : "Bookmark a brush, or drag the popup by its top bar.");
+    var note = model ? model.note() : "", ed = b.lib !== "Essentials";
+    hint("Now sculpting with " + b.n + ".", modelFail ? "Sculpting on the model needs WebGL, which this browser has turned off." : note || (st.picks < 3 ? (ed ? "Press on the model, then drag to size the stamp." : "Drag on the model to use it. Drag beside it to turn it.") : st.picks < 5 ? "Open it again: Recent Brushes now has it, and try the Studio Alphas library." : "Bookmark a brush, or drag the popup by its top bar."));
   }
 
   /* ---------- the pointer ---------- */
@@ -1481,12 +1515,12 @@ body{background:var(--bg)}
   });
   window.addEventListener("blur", function () { keyBtn.classList.remove("down"); });
 
-  $("#reset").addEventListener("click", function () { closePop(); fresh(); cq.value = ""; hdrname.hidden = true; pop.style.transform = ""; hint("Hold Alt+B to open the popup.", "A quick tap keeps it open. Use the key, or Alt+B on your keyboard."); });
+  $("#reset").addEventListener("click", function () { closePop(); fresh(); if (model) { model.reset(); modelBrush(); } cq.value = ""; hdrname.hidden = true; pop.style.transform = ""; hint("Hold Alt+B to open the popup.", "A quick tap keeps it open. Use the key, or Alt+B on your keyboard."); });
 
   /* ---------- the gate: blurred until the Live Addon Demo button is clicked ---------- */
-  function unlock() { if (!locked) return; locked = false; playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); }
+  function unlock() { if (!locked) return; locked = false; playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); loadModel(); }
   var OPEN_MS = 5 * 60 * 1000, relockT;
-  function relock() { if (locked) return; locked = true; closePop(); playEl.classList.add("locked"); $("#gate").removeAttribute("aria-hidden"); try { sessionStorage.removeItem("bb_demo_open"); } catch (err) {} }
+  function relock() { if (locked) return; locked = true; closePop(); if (model) model.end(); playEl.classList.add("locked"); $("#gate").removeAttribute("aria-hidden"); try { sessionStorage.removeItem("bb_demo_open"); } catch (err) {} }
   function relockIn(ms) { clearTimeout(relockT); relockT = setTimeout(relock, Math.max(0, ms)); }
   try {
     var openedAt = +sessionStorage.getItem("bb_demo_open") || 0, left = openedAt + OPEN_MS - Date.now();
@@ -1690,7 +1724,7 @@ body{background:var(--bg)}
       }
       for (i = 0; i < n; i++) { x = L.x0 + (i % L.cols) * (L.T + L.gap); y = Math.floor(i / L.cols) * (L.rowH + L.gap); tile(i, list[i], x, y, frameOf(i, t)); }
     }
-    function loop() { raf = 0; if (!vis || document.hidden || reduce) return; draw(false); raf = requestAnimationFrame(loop); }
+    function loop() { raf = 0; if (!vis || document.hidden || reduce) return; if (!sculptBusy) draw(false); raf = requestAnimationFrame(loop); }   // the previews wait while a stroke runs
     function go() { if (!raf && vis && !document.hidden && !reduce) raf = requestAnimationFrame(loop); }
     function at(e) {
       var r = cv.getBoundingClientRect(), mx = e.clientX - r.left - L.x0, my = e.clientY - r.top, c = Math.floor(mx / (L.T + L.gap)), h = -1;
@@ -1849,7 +1883,7 @@ body{background:var(--bg)}
       g.globalAlpha = 1;
     }
     function frame(t) {
-      if (run && last && t - last < 41) { raf = requestAnimationFrame(frame); return; }   // 24 fps
+      if (run && last && (t - last < 41 || sculptBusy)) { raf = requestAnimationFrame(frame); return; }   // 24 fps
       var dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
       px += (tx - px) * Math.min(1, dt * 3); py += (ty - py) * Math.min(1, dt * 3);
       var fr = Math.max(0, Math.floor((performance.now() - t0) / (1000 / 24)));
@@ -1901,14 +1935,11 @@ body{background:var(--bg)}
     $("#scReset").addEventListener("click", function () { if (sc) sc.reset(); });
     var scLoad = function () {
       if (scLoad.done) return; scLoad.done = true;
-      var el = document.createElement("script"); el.src = "img/sculpt.js"; el.async = true;
-      el.onload = function () {
-        try { sc = window.BBSculpt.mount(scS, $("#scView"), { brush: scCur, invertDefault: function () { return scInv.getAttribute("aria-pressed") === "true"; } });
+      sculptJs(function () {
+        try { sc = window.BBSculpt.mount(scS, $("#scView"), { brush: scCur, onStroke: function (b) { sculptBusy = b; }, invertDefault: function () { return scInv.getAttribute("aria-pressed") === "true"; } });
           sc.setSize(+scSize.value); sc.setStrength(+scStr.value); scS.classList.add("ready"); window._bbSculpt = sc; }
         catch (x) { $("#scLoad").textContent = "The clay needs WebGL, which this browser has turned off."; }
-      };
-      el.onerror = function () { $("#scLoad").textContent = "The clay could not load. Reload the page to try again."; };
-      document.head.appendChild(el);
+      }, function () { $("#scLoad").textContent = "The clay could not load. Reload the page to try again."; });
     };
     if (hasIO) new IntersectionObserver(function (es) { if (es[0].isIntersecting) scLoad(); }, { rootMargin: "700px 0px" }).observe(scS); else scLoad();
   }
