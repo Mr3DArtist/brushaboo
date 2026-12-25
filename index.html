@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brushaboo: Animated previews of every sculpt and texture paint brush</title>
 <meta name="description" content="Brushaboo 1.0.0 by Mr3D: press Alt+B in Sculpt Mode or Texture Paint and see every brush with an animated preview of its own stroke. Search, libraries, recents, bookmarks. Blender 5.2 and newer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 900;font-display:swap;src:url(img/inter.woff2) format('woff2')}
 /* =====================================================================
    Brushaboo 1.0.0 product page (base: TabFlow 1.1.1), made to live in Superhive's iframe (~832 px).
    Rules: no 100vh, no fixed full-page layers, nothing driven by page scroll,
@@ -855,7 +853,23 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
 @media (max-width:560px){.ytv{margin:-28px auto 36px;border-radius:16px}.ytv-over{border-radius:16px;padding-bottom:3.4%}.ytv-btn{height:36px;gap:8px;padding:0 14px 0 5px;font-size:13px}.ytv-play{width:26px;height:26px}.ytv-play svg{width:15px;height:15px}}
 @media (prefers-reduced-motion:reduce){.ytv-cover,.ytv-over,.ytv-btn{transition:none}}
 
+/* ---------- speed (2026-12-26): the page lives in an iframe, often one as tall as the page itself ---------- */
+/* a tall frame: the brush field is a stack of short canvases (showcase.js), its fades are drawn by the script */
+.tfw.tall{-webkit-mask-image:none;mask-image:none}
+.tfw.tall .tabfield{display:none}
+.tfp{position:absolute;left:0;width:100%;display:block;pointer-events:none}
+/* a playing clip never makes the rest of the page lay itself out again */
+.vbox{contain:strict}
+.vbox>.bar i{width:100%;transform:scaleX(0);transform-origin:0 50%}
+.top nav .ind{transition:transform .45s var(--ease),opacity .3s}
+/* its backing is solid already: the blur cost a pass per frame and nobody could see it */
+.top nav.qnav{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.tallframe{scrollbar-width:none}html.tallframe::-webkit-scrollbar{display:none}
+
 </style>
+<script>/* a frame as tall as the page: its scrollbar takes no width. With one, the page had two heights (832 or 817 px wide),
+   and between them the browser switched from one to the other on every frame. */
+(function () { function f() { document.documentElement.classList.toggle("tallframe", window.innerHeight > 1800); } f(); window.addEventListener("resize", f); })();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -909,7 +923,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     var d = e.data, f = document.getElementById("mr3dp");
     if (f && d && d.type === "mr3d-products:height" && e.source === f.contentWindow && d.height > 0) f.style.height = Math.ceil(d.height) + "px";
   });</script>
-  <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe></div>
+  <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true" loading="lazy"></iframe></div>
   <!-- SPECIAL OFFER. Edit it here only. Prices without the dollar sign; leave both empty to show the discount instead. -->
   <script id="offerSettings" type="application/json">
   { "title": "Limited Time OFFER", "discount": "40% Off", "regularPrice": "16", "salePrice": "9.60", "couponCode": "mr3dxmas40", "expiry": "Valid through December 27, 2026" }
@@ -929,7 +943,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       <div class="of-valid" id="ofValid"></div>
       <p class="of-note">Click <strong>Copy</strong>, then paste in the checkout box.</p>
     </div>
-    <a class="of-media" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_clip" target="_top" aria-label="Brushaboo on Superhive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/offer_girl_still.webp"><img id="ofGirl" src="img/offer_girl.webp" alt="" width="453" height="391" decoding="async"></picture></a>
+    <a class="of-media" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_clip" target="_top" aria-label="Brushaboo on Superhive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/offer_girl_still.webp"><img id="ofGirl" src="img/offer_girl_first.webp" data-anim="img/offer_girl_360.webp" alt="" width="453" height="391" decoding="async"></picture></a>
   </aside>
   <!-- YOUTUBE VIDEO (owner, 2026-12-25): one click opens the video in a new tab and the store page (ref link) in this tab.
        The cover stays until YouTube really plays, so a private or blocked video never shows an error here. -->
@@ -1158,8 +1172,14 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   <button class="close" type="button" id="lbx" aria-label="Close">✕</button>
 </dialog>
 
-<script src="img/demo.js"></script>
-<script src="img/tp.js"></script>
+<script>
+/* generated by _work/build_demo_assets.py from the real Brushaboo 0.25.1 previews */
+window.BP={"res":128,"brushes":[{"n":"Airbrush","s":"essentials_airbrush","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Bend Boundary Cloth","s":"essentials_bend_boundary_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Bend/Twist Cloth","s":"essentials_bend_twist_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Blend Hard","s":"essentials_blend_hard","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Blend Soft","s":"essentials_blend_soft","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Blend Square","s":"essentials_blend_square","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Blob","s":"essentials_blob","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Blur","s":"essentials_blur","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Boundary","s":"essentials_boundary","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Clay","s":"essentials_clay","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Clay Strips","s":"essentials_clay_strips","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Clay Thumb","s":"essentials_clay_thumb","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Crease Polish","s":"essentials_crease_polish","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Crease Sharp","s":"essentials_crease_sharp","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Density","s":"essentials_density","lib":"Essentials","tab":"General","sub":"Utilities","f":24},{"n":"Drag Cloth","s":"essentials_drag_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Draw","s":"essentials_draw","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Draw Sharp","s":"essentials_draw_sharp","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Elastic Grab","s":"essentials_elastic_grab","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Elastic Snake Hook","s":"essentials_elastic_snake_hook","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Erase Multires Displacement","s":"essentials_erase_multires_displacement","lib":"Essentials","tab":"General","sub":"Utilities","f":24},{"n":"Expand/Contract Cloth","s":"essentials_expand_contract_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Face Set Paint","s":"essentials_face_set_paint","lib":"Essentials","tab":"General","sub":"Utilities","f":24},{"n":"Fill/Deepen","s":"essentials_fill_deepen","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Flatten/Contrast","s":"essentials_flatten_contrast","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Grab","s":"essentials_grab","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Grab 2D","s":"essentials_grab_2d","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Grab Cloth","s":"essentials_grab_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Grab Planar Cloth ","s":"essentials_grab_planar_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Grab Random Cloth","s":"essentials_grab_random_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Grab Silhouette","s":"essentials_grab_silhouette","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Inflate Cloth","s":"essentials_inflate_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Inflate/Deflate","s":"essentials_inflate_deflate","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Layer","s":"essentials_layer","lib":"Essentials","tab":"General","sub":"Add & Subtract","f":24},{"n":"Mask","s":"essentials_mask","lib":"Essentials","tab":"General","sub":"Utilities","f":24},{"n":"Nudge","s":"essentials_nudge","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Paint Blend","s":"essentials_paint_blend","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Paint Hard","s":"essentials_paint_hard","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Paint Hard Pressure","s":"essentials_paint_hard_pressure","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Paint Soft","s":"essentials_paint_soft","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Paint Soft Pressure","s":"essentials_paint_soft_pressure","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Paint Square","s":"essentials_paint_square","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Pinch Folds Cloth","s":"essentials_pinch_folds_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Pinch Point Cloth","s":"essentials_pinch_point_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Pinch/Magnify","s":"essentials_pinch_magnify","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Plateau","s":"essentials_plateau","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Pose","s":"essentials_pose","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Pull","s":"essentials_pull","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Push Cloth","s":"essentials_push_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Relax Pinch","s":"essentials_relax_pinch","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Relax Slide","s":"essentials_relax_slide","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Scene Project","s":"essentials_scene_project","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Scrape Multiplane","s":"essentials_scrape_multiplane","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Scrape/Fill","s":"essentials_scrape_fill","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Sharpen","s":"essentials_sharpen","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Smear","s":"essentials_smear","lib":"Essentials","tab":"Paint","sub":"","f":24},{"n":"Smear Multires Displacement","s":"essentials_smear_multires_displacement","lib":"Essentials","tab":"General","sub":"Utilities","f":24},{"n":"Smooth","s":"essentials_smooth","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Snake Hook","s":"essentials_snake_hook","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Stretch/Move Cloth","s":"essentials_stretch_move_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Thumb","s":"essentials_thumb","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Trim","s":"essentials_trim","lib":"Essentials","tab":"General","sub":"Contrast","f":24},{"n":"Twist","s":"essentials_twist","lib":"Essentials","tab":"General","sub":"Transform","f":24},{"n":"Twist Boundary Cloth","s":"essentials_twist_boundary_cloth","lib":"Essentials","tab":"Simulation","sub":"","f":24},{"n":"Bricks","s":"studio_alphas_bricks","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Patterns","f":24},{"n":"Crack Burst","s":"studio_alphas_crack_burst","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Cracks","f":24},{"n":"Cross Stitch","s":"studio_alphas_cross_stitch","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Stitches","f":24},{"n":"Dashed Seam","s":"studio_alphas_dashed_seam","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Stitches","f":24},{"n":"Dot Grid","s":"studio_alphas_dot_grid","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Patterns","f":24},{"n":"Dragon Scales","s":"studio_alphas_dragon_scales","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Scales","f":24},{"n":"Fine Scales","s":"studio_alphas_fine_scales","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Scales","f":24},{"n":"Fish Scales","s":"studio_alphas_fish_scales","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Scales","f":24},{"n":"Hairline Cracks","s":"studio_alphas_hairline_cracks","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Cracks","f":24},{"n":"Hex Bolt","s":"studio_alphas_hex_bolt","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Rivets","f":24},{"n":"Hex Plates","s":"studio_alphas_hex_plates","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Scales","f":24},{"n":"Knurl","s":"studio_alphas_knurl","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Patterns","f":24},{"n":"Rivet Ring","s":"studio_alphas_rivet_ring","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Rivets","f":24},{"n":"Rivet Row","s":"studio_alphas_rivet_row","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Rivets","f":24},{"n":"Round Rivet","s":"studio_alphas_round_rivet","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Rivets","f":24},{"n":"Slanted Stitch","s":"studio_alphas_slanted_stitch","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Stitches","f":24},{"n":"Split Crack","s":"studio_alphas_split_crack","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Cracks","f":24},{"n":"Waves","s":"studio_alphas_waves","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Patterns","f":24},{"n":"Zigzag Stitch","s":"studio_alphas_zigzag_stitch","lib":"Studio Alphas","tab":"@Studio Alphas","sub":"Stitches","f":24}]};
+
+/* generated by _work/build_hero_assets.py from the real Brushaboo 0.25.1 Texture Paint previews */
+window.BPT=[{"n":"Airbrush","s":"essentials_airbrush","lib":"Essentials","f":24},{"n":"Blur","s":"essentials_blur","lib":"Essentials","f":24},{"n":"Paint Hard Pressure","s":"essentials_paint_hard_pressure","lib":"Essentials","f":24},{"n":"Paint Hard","s":"essentials_paint_hard","lib":"Essentials","f":24},{"n":"Paint Soft Pressure","s":"essentials_paint_soft_pressure","lib":"Essentials","f":24},{"n":"Paint Soft","s":"essentials_paint_soft","lib":"Essentials","f":24},{"n":"Smear","s":"essentials_smear","lib":"Essentials","f":24},{"n":"Erase Hard Pressure","s":"essentials_erase_hard_pressure","lib":"Essentials","f":24},{"n":"Erase Hard","s":"essentials_erase_hard","lib":"Essentials","f":24},{"n":"Erase Soft","s":"essentials_erase_soft","lib":"Essentials","f":24},{"n":"Erase Pixel Art","s":"essentials_erase_pixel_art","lib":"Essentials","f":24},{"n":"Paint Pixel Art","s":"essentials_paint_pixel_art","lib":"Essentials","f":24},{"n":"Clone","s":"essentials_clone","lib":"Essentials","f":24},{"n":"Fill","s":"essentials_fill","lib":"Essentials","f":24},{"n":"Mask","s":"essentials_mask","lib":"Essentials","f":24},{"n":"Crack Burst","s":"studio_alphas_crack_burst","lib":"Studio Alphas","f":24},{"n":"Hairline Cracks","s":"studio_alphas_hairline_cracks","lib":"Studio Alphas","f":24},{"n":"Split Crack","s":"studio_alphas_split_crack","lib":"Studio Alphas","f":24},{"n":"Bricks","s":"studio_alphas_bricks","lib":"Studio Alphas","f":24},{"n":"Dot Grid","s":"studio_alphas_dot_grid","lib":"Studio Alphas","f":24},{"n":"Knurl","s":"studio_alphas_knurl","lib":"Studio Alphas","f":24},{"n":"Waves","s":"studio_alphas_waves","lib":"Studio Alphas","f":24},{"n":"Hex Bolt","s":"studio_alphas_hex_bolt","lib":"Studio Alphas","f":24},{"n":"Rivet Ring","s":"studio_alphas_rivet_ring","lib":"Studio Alphas","f":24},{"n":"Rivet Row","s":"studio_alphas_rivet_row","lib":"Studio Alphas","f":24},{"n":"Round Rivet","s":"studio_alphas_round_rivet","lib":"Studio Alphas","f":24},{"n":"Dragon Scales","s":"studio_alphas_dragon_scales","lib":"Studio Alphas","f":24},{"n":"Fine Scales","s":"studio_alphas_fine_scales","lib":"Studio Alphas","f":24},{"n":"Fish Scales","s":"studio_alphas_fish_scales","lib":"Studio Alphas","f":24},{"n":"Hex Plates","s":"studio_alphas_hex_plates","lib":"Studio Alphas","f":24},{"n":"Cross Stitch","s":"studio_alphas_cross_stitch","lib":"Studio Alphas","f":24},{"n":"Dashed Seam","s":"studio_alphas_dashed_seam","lib":"Studio Alphas","f":24},{"n":"Slanted Stitch","s":"studio_alphas_slanted_stitch","lib":"Studio Alphas","f":24},{"n":"Zigzag Stitch","s":"studio_alphas_zigzag_stitch","lib":"Studio Alphas","f":24}];
+
+</script>
 <script>
 (function () {
   "use strict";
@@ -1621,6 +1641,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   ];
 
   var vids = [];
+  var touch = !!(window.matchMedia && matchMedia("(hover: none)").matches);
   function tryPlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function buildClips(list, clipsEl) { list.forEach(function (c, i) {
     var a = document.createElement("article"); a.className = "clip rv";
@@ -1634,7 +1655,10 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     var v = $("video", a), box = $(".vbox", a), bar = $(".bar i", a), tr = $(".vtrack", a), tri = $(".vtrack i", a), vt = $(".vt", a), drag = false;
     function fmt(x) { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
     function seekTo(e) { var r = tr.getBoundingClientRect(), k = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration) { v.currentTime = k * v.duration; paint(); } }
-    function paint() { if (!v.duration) return; var k = v.currentTime / v.duration * 100; bar.style.width = tri.style.width = k + "%"; vt.textContent = fmt(v.currentTime); tr.setAttribute("aria-valuenow", Math.round(k)); }
+    function paint() { if (!v.duration) return; var k = v.currentTime / v.duration * 100; bar.style.transform = "scaleX(" + (k / 100).toFixed(4) + ")";
+      if (!drag && !touch && !box.matches(":hover,.paused,:focus-within")) return;   // the controls are hidden
+      tri.style.width = k + "%"; var s = fmt(v.currentTime); if (vt.textContent !== s) vt.textContent = s; tr.setAttribute("aria-valuenow", Math.round(k)); }
+    ["pointerenter", "focusin"].forEach(function (n) { box.addEventListener(n, paint); });
     tr.addEventListener("pointerdown", function (e) { drag = true; tr.classList.add("drag"); tr.setPointerCapture(e.pointerId); ensure(v); seekTo(e); });
     tr.addEventListener("pointermove", function (e) { if (drag) seekTo(e); });
     tr.addEventListener("pointerup", function () { drag = false; tr.classList.remove("drag"); });
@@ -1653,32 +1677,31 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   }); }
   buildClips(CH, $("#clips"));
   buildClips(PR, $("#pclips"));
-  /* clips load one at a time, top to bottom, after the page itself has loaded. A clip the visitor scrolls to
-     (or clicks) loads straight away; the queue then carries on from the first clip still waiting. */
-  var qBusy = null;
+  /* a still picture is loaded for the clip on screen and the two after it; the clip itself loads once it has been the
+     one in view for a moment, and the next one follows when it can play through. Nothing else is downloaded.
+     (By index, because an iframe on another site can't look ahead of the screen.) */
+  function poster(v) { if (v && !v._ps) { v._ps = true; v.poster = "clips/" + v._name + ".webp"; } }
   function ensure(v, then) {
     if (v._ld) { if (then) then(); return; }
-    v._ld = true; v.poster = "clips/" + v._name + ".jpg"; v.preload = "auto"; v.src = "clips/" + v._name + ".mp4";
+    v._ld = true; poster(v); v.preload = "auto"; v.src = "clips/" + v._name + ".mp4";
     var done = false, fin = function () { if (done) return; done = true; clearTimeout(t); v.removeEventListener("canplaythrough", fin); v.removeEventListener("error", fin); if (then) then(); };
     var t = setTimeout(fin, 10000);
     v.addEventListener("canplaythrough", fin); v.addEventListener("error", fin);
   }
-  function nextClip() {
-    if (qBusy) return;
-    for (var i = 0; i < vids.length; i++) if (!vids[i]._ld) { qBusy = vids[i]; ensure(qBusy, function () { qBusy = null; nextClip(); }); return; }
-  }
-  if (document.readyState === "complete") nextClip(); else window.addEventListener("load", nextClip);
   /* the most visible clip plays as soon as about half of it is on screen */
+  var want = null, wantT = 0;
   function syncAll() {
     var best = null;
     vids.forEach(function (v) { if ((v._r || 0) >= 0.45 && (!best || v._r > best._r)) best = v; });
+    var go = best && !best._user && !document.hidden && !(lb && lb.open) ? best : null;
+    if (go !== want) { clearTimeout(wantT); want = go; if (go) wantT = setTimeout(function () { if (want !== go) return; ensure(go, function () { if (want === go) { var n = vids[vids.indexOf(go) + 1]; if (n) ensure(n); } }); tryPlay(go); }, 200); }
     vids.forEach(function (v) {
-      if (v === best && !v._user && !document.hidden && !(lb && lb.open)) { ensure(v); if (v.paused) tryPlay(v); }
+      if (v === go) { if (v._ld && v.paused) tryPlay(v); }
       else if (!v.paused) v.pause();
     });
   }
   if (hasIO) {
-    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._r = e.isIntersecting ? e.intersectionRatio : 0; }); syncAll(); }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._r = e.isIntersecting ? e.intersectionRatio : 0; if (e.isIntersecting) { var i = vids.indexOf(e.target); poster(vids[i]); poster(vids[i + 1]); poster(vids[i + 2]); } }); syncAll(); }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
     vids.forEach(function (v) { vio.observe(v); });
   }
   document.addEventListener("visibilitychange", syncAll);
@@ -1710,6 +1733,8 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   ["Bricks", "Crack Burst", "Cross Stitch", "Dashed Seam", "Dot Grid", "Dragon Scales", "Fine Scales", "Fish Scales", "Hairline Cracks", "Hex Bolt", "Hex Plates", "Knurl", "Rivet Ring", "Rivet Row", "Round Rivet", "Slanted Stitch", "Split Crack", "Waves", "Zigzag Stitch"]
     .forEach(function (n, i) { SPR["a:" + n] = { n: n, src: "img/alphas.webp", al: i }; });
   var IMGS = {};
+  /* extras wait until the page itself has loaded, so they never hold up the page or the store around it */
+  function afterLoad(fn) { if (document.readyState === "complete") setTimeout(fn, 0); else window.addEventListener("load", function () { setTimeout(fn, 0); }); }
   function img(src) { if (!IMGS[src]) { var i = new Image(); i.decoding = "async"; i.src = src; IMGS[src] = i; } return IMGS[src]; }
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r[0], y); g.lineTo(x + w - r[1], y); g.quadraticCurveTo(x + w, y, x + w, y + r[1]);
     g.lineTo(x + w, y + h - r[2]); g.quadraticCurveTo(x + w, y + h, x + w - r[2], y + h); g.lineTo(x + r[3], y + h); g.quadraticCurveTo(x, y + h, x, y + h - r[3]);
@@ -1720,7 +1745,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   function ribbon(cv, o) {
     var list = o.keys.map(function (k) { return SPR[k]; }).filter(Boolean), g = cv.getContext("2d"), dpr = Math.min(1.5, window.devicePixelRatio || 1);
     var L = { cols: 0, rows: 0, T: 0, NH: 0, W: 0, H: 0, x0: 0 }, hov = -1, vis = false, raf = 0, t0 = 0, lastF = -1, still = false;
-    list.forEach(function (b) { img(b.src); });
+    function need() { list.map(function (b) { return b.src; }).concat(o.shelf || []).forEach(function (s) { if (!IMGS[s] || !IMGS[s].complete) img(s).addEventListener("load", function () { draw(true); }); }); }   // called once the ribbon is on screen
     function layout() {
       var w = cv.parentNode.clientWidth, gap = o.gap || 10, rows = (typeof o.rows === "function" ? o.rows(w) : o.rows) || 1, still = o.shelf ? 1 : 0;
       var cols = Math.max(o.minCols || 3, Math.min(Math.ceil(list.length / rows), Math.floor((w + gap) / ((o.tile || 112) + gap))));
@@ -1744,7 +1769,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
         g.fillStyle = "#1c1c1c"; rr(g, x + (T - tw) / 2 - 6, y + (NH - 15) / 2, tw + 12, 15, [3, 3, 3, 3]); g.fill();
         g.fillStyle = "#d6d6d6"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(nm, x + T / 2, y + NH / 2 + .5); }
       var im = IMGS[b.src]; g.save(); rr(g, x, py, T, T, NH ? [0, 0, 4, 4] : [5, 5, 5, 5]); g.clip(); g.fillStyle = "#232323"; g.fillRect(x, py, T, T);
-      if (im.complete && im.naturalWidth) g.drawImage(im, b.al === undefined ? f * 128 : 0, b.al === undefined ? 0 : b.al * 128, 128, 128, x, py, T, T);
+      if (im && im.complete && im.naturalWidth) g.drawImage(im, b.al === undefined ? f * 128 : 0, b.al === undefined ? 0 : b.al * 128, 128, 128, x, py, T, T);
       g.restore();
       if (on || act) { g.strokeStyle = on ? "#4f7fc4" : "rgba(69,110,172,.85)"; g.lineWidth = 2; rr(g, x - 1, y - 1, T + 2, py - y + T + 2, [5, 5, 5, 5]); g.stroke(); }
       if (b.tp && o.tpDot) { g.fillStyle = "rgba(20,20,20,.72)"; rr(g, x + 5, py + T - 19, 15, 14, [3, 3, 3, 3]); g.fill();
@@ -1758,7 +1783,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       var n = Math.min(list.length, L.cols * L.rows), i, x, y;
       if (o.shelf) {                                         // Blender's real shelf icons above, the same brushes in Brushaboo below
         label(o.shelfLabel, 10, "#ff9c9c");
-        var sh = img(o.shelf); y = L.labH;
+        var sh = IMGS[o.shelf] || {}; y = L.labH;
         for (i = 0; i < Math.min(list.length, L.cols); i++) { x = L.x0 + i * (L.T + L.gap);
           g.save(); rr(g, x, y, L.T, L.T, [6, 6, 6, 6]); g.clip(); g.fillStyle = "#2b2b2b"; g.fillRect(x, y, L.T, L.T);
           if (sh.complete && sh.naturalWidth) g.drawImage(sh, 4 + 68 * i, 4, 65, 66, x, y, L.T, L.T * 66 / 65); g.restore(); }
@@ -1792,19 +1817,18 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       if (h !== hov) { hov = h; cv.title = h >= 0 ? list[h].n + (list[h].tp ? " (Texture Paint)" : "") : ""; draw(true); }
     });
     cv.addEventListener("pointerleave", function () { if (hov !== -1) { hov = -1; draw(true); } });
-    Object.keys(IMGS).forEach(function (s) { if (!IMGS[s].complete) IMGS[s].addEventListener("load", function () { draw(true); }); });
     var rt = 0; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 120); }, { passive: true });
-    if (hasIO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { draw(true); go(); } }, { rootMargin: "60px 0px" }).observe(cv);
-    else vis = true;
+    if (hasIO) new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { need(); draw(true); go(); } }, { rootMargin: "60px 0px" }).observe(cv);
+    else { vis = true; need(); }
     document.addEventListener("visibilitychange", go);
     t0 = performance.now(); layout(); go();
-    return function (keys, isStill) { list = keys.map(function (k) { return SPR[k]; }).filter(Boolean); still = !!isStill; hov = -1; t0 = performance.now(); layout(); go(); };   // show other previews
+    return function (keys, isStill) { list = keys.map(function (k) { return SPR[k]; }).filter(Boolean); still = !!isStill; hov = -1; t0 = performance.now(); need(); layout(); go(); };   // show other previews
   }
   var HERO = ["s:Clay Strips", "s:Snake Hook", "s:Hex Bolt", "t:Bricks", "s:Crease Sharp", "s:Dragon Scales", "t:Paint Soft", "s:Inflate/Deflate", "s:Rivet Ring",
     "s:Draw Sharp", "t:Waves", "s:Relax Pinch", "s:Crack Burst", "s:Grab Cloth", "t:Hex Plates", "s:Layer", "s:Zigzag Stitch", "s:Pinch/Magnify", "t:Zigzag Stitch", "s:Fish Scales"];
   /* the same places filled with brushes that have a texture of their own */
   var HEROA = ["Fish Scales", "Crack Burst", "Hex Bolt", "Bricks", "Hex Plates", "Dragon Scales", "Knurl", "Dot Grid", "Rivet Ring", "Zigzag Stitch", "Waves", "Cross Stitch", "Round Rivet", "Fine Scales", "Slanted Stitch", "Hairline Cracks", "Rivet Row", "Split Crack", "Dashed Seam"].map(function (n) { return "a:" + n; });
-  img("img/alphas.webp");
+  afterLoad(function () { img("img/alphas.webp"); });
   var c1 = $("#heroTiles"), heroShow = c1 && ribbon(c1, { keys: HERO, rows: 2, tile: 112, maxTile: 124, gap: 10, minCols: 3, tpDot: true });
   var PT = { anim: "Every preview is baked from the brush itself and plays its own stroke.", still: "A still of the finished stroke, much faster to bake.",
     alpha: "The brush's own black and white texture image. Brushes without one show the still." };
@@ -1861,7 +1885,11 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.couponCode).then(function () { done(true); }, function () { done(false); });
       else done(false);
     });
-    onView(card, function (v) { card.classList.toggle("go", v); }, { threshold: 0 });   // the shine plays when the card comes into view
+    /* the moving picture (1 MB) comes after the page has loaded; until then its first frame is shown */
+    var girl = $("#ofGirl"), seen = false, ready = false;
+    function wake() { if (!seen || !ready || reduce || !girl || !girl.dataset.anim) return; var i = new Image(), u = girl.dataset.anim; girl.removeAttribute("data-anim"); i.onload = function () { girl.src = u; }; i.src = u; }
+    afterLoad(function () { ready = true; wake(); });
+    onView(card, function (v) { if (v) { seen = true; wake(); } card.classList.toggle("go", v); }, { threshold: 0 });   // the shine plays when the card comes into view
   })();
   /* =====================================================================
      BRUSH FIELD (owner: "like the tabs in the background, but brushes", after TabFlow's tab field):
@@ -1874,12 +1902,11 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     "t:Paint Soft", "s:Rivet Ring", "s:Draw Sharp", "t:Waves", "s:Crack Burst", "s:Elastic Grab", "t:Hex Plates", "s:Layer", "s:Zigzag Stitch",
     "s:Pinch/Magnify", "s:Knurl", "t:Rivet Ring", "s:Blob", "s:Scrape/Fill", "s:Cross Stitch", "s:Split Crack", "t:Paint Hard", "s:Round Rivet",
     "s:Clay Thumb", "s:Fish Scales", "s:Grab Cloth", "t:Zigzag Stitch"];
-  var fieldN = 0;
+  var fieldN = 0, SKINS = {};
   function brushField(cv) {
     var host = cv.parentNode, g = cv.getContext("2d"); if (!g) return;
     var list = FIELD.map(function (k) { return SPR[k]; }).filter(Boolean); if (!list.length) return;
     var box = document.createElement("div"); box.className = "tfw"; box.setAttribute("aria-hidden", "true"); host.insertBefore(box, cv); box.appendChild(cv);
-    list.forEach(function (b) { img(b.src); });
     var W = 0, H = 0, dpr = Math.min(1.5, window.devicePixelRatio || 1), tiles = [], run = false, raf = 0, last = 0, t0 = performance.now();
     var mx = -1e4, my = -1e4, px = 0, py = 0, tx = 0, ty = 0, base = (fieldN++) * 7;
     var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -1895,20 +1922,38 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       if (narrow) return side ? [W - b + w * 0.1, W - w * 0.15] : [w * 0.15, b - w * 0.1];
       return side ? [W - b + w / 2 + 8, Math.max(W - b + w / 2 + 10, W - w / 2 - 10)] : [w / 2 + 10, Math.max(w / 2 + 12, b - w / 2 - 8)]; }
     function edgeX(s) { var l = edgeLimits(s.side, s.T); return l[0] + rnd() * (l[1] - l[0]); }
+    /* A TALL FRAME (an iframe as high as the page, no scrollbar of its own): one screen is then the whole section,
+       up to 13000 px, far too much to redraw. The section gets a stack of short canvases instead, over the same
+       tiles, and only the ones on screen have pixels and draw. */
+    var tall = false, parts = [], PART = 900;
+    function rectOf() { tall = window.innerHeight > 1800 && box.clientHeight > 1200; box.classList.toggle("tall", tall); return (tall ? box : cv).getBoundingClientRect(); }
+    function px2(p) { var h = p.vis ? Math.round(p.h * dpr) : 0, w = p.vis ? Math.round(W * dpr) : 0; if (p.cv.width !== w || p.cv.height !== h) { p.cv.width = w; p.cv.height = h; } }
+    function partsOff() { parts.forEach(function (p) { if (p.io) p.io.disconnect(); p.cv.remove(); }); parts = []; }
+    function partsOn() {
+      for (var y = 0; y < H; y += PART) (function (y) {
+        var c = document.createElement("canvas"), p = { cv: c, g: c.getContext("2d"), y: y, h: Math.min(PART, H - y), vis: !hasIO, io: null };
+        c.className = "tfp"; c.style.top = y + "px"; c.style.height = p.h + "px"; box.appendChild(c); parts.push(p); px2(p);
+        if (hasIO) { p.io = new IntersectionObserver(function (es) { p.vis = es[es.length - 1].isIntersecting; px2(p); if (p.vis && !run) frame(16); }); p.io.observe(c); }
+      })(y);
+    }
+    /* the preview pictures are asked for when the section is first on screen */
+    var asked = false;
+    function need() { asked = true; tiles.forEach(function (s) { var src = s.b.src; if (!IMGS[src] || !IMGS[src].complete) img(src).addEventListener("load", function () { if (!run) frame(16); }); }); }
     function size() {
-      var r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var r = rectOf(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+      partsOff(); cv.width = tall ? 1 : Math.round(W * dpr); cv.height = tall ? 1 : Math.round(H * dpr);
       tiles = []; if (W < 600) return;                              // phones: no tiles, nothing runs
       narrow = gutter() < 84;
-      var T0 = tileSize(), n = Math.round(Math.max(4, Math.min(14, 2 * band() * H / 26000))); seed = 11 + base;
+      var T0 = tileSize(), n = Math.round(Math.max(4, Math.min(14, 2 * band() * (tall ? 900 : H) / 26000)) * (tall ? H / 900 : 1)); seed = 11 + base;
       var order = list.slice(); for (var q = order.length - 1; q > 0; q--) { var r2 = Math.floor(rnd() * (q + 1)), tq = order[q]; order[q] = order[r2]; order[r2] = tq; }   // each brush once per section
       for (var i = 0; i < n; i++) {
         var z = [0.62, 0.8, 1][i % 3], s = { b: order[i % order.length], side: i % 2, T: Math.round(T0 * z), z: z,
-          y: rnd() * H, vx: (rnd() - .5) * 6 * z, vy: (-14 - rnd() * 16) * z, ph: Math.floor(rnd() * CYCLE), ox: 0, oy: 0, hot: 0 };
+          y: tall ? (i + rnd()) / n * H : rnd() * H, vx: (rnd() - .5) * 6 * z, vy: (-14 - rnd() * 16) * z, ph: Math.floor(rnd() * CYCLE), ox: 0, oy: 0, hot: 0 };
         s.x = edgeX(s); tiles.push(s);
       }
       tiles.sort(function (a, b) { return a.z - b.z; });            // far tiles first, near ones on top
-      caches();
+      if (tall) partsOn();
+      if (asked) need();
     }
     /* each tile's frame, shadow and name are drawn ONCE (normal and lit), so a frame only
        copies two small images and the current preview frame: much cheaper than redrawing */
@@ -1927,14 +1972,14 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       q.lineWidth = 1.5; q.strokeStyle = lit ? "rgba(79,127,196,1)" : "rgba(79,127,196,.22)"; rr(q, x - 3, y - 3, T + 6, h + 6, [7, 7, 7, 7]); q.stroke();
       return c;
     }
-    function caches() { tiles.forEach(function (s) { s.c0 = chrome(s, false); s.c1 = chrome(s, true); s.NH = Math.round(s.T * 0.18); }); }
-    function drawTile(s, cx, cy, f) {
-      var T = s.T, NH = s.NH, h = NH + 2 + T, x = cx - T / 2, y = cy - h / 2, hot = s.hot, cw = T + 6 + PADC * 2, ch = h + 6 + PADC * 2;
-      var a = Math.min(1, (0.42 + 0.5 * s.z) * (narrow ? 0.75 : 1) + hot * 0.4);
-      g.globalAlpha = a; g.drawImage(s.c0, x - 3 - PADC, y - 3 - PADC, cw, ch);
-      if (hot > 0.02) { g.globalAlpha = a * Math.min(1, hot * 1.4); g.drawImage(s.c1, x - 3 - PADC, y - 3 - PADC, cw, ch); g.globalAlpha = a; }
+    function skin(s, lit) { var k = (s.b.tp ? "t:" : "s:") + s.b.n + "|" + s.T + "|" + s.z + "|" + dpr + (lit ? "|1" : ""); return SKINS[k] || (SKINS[k] = chrome(s, lit)); }   // shared by all sections
+    function drawTile(g, s, cx, cy, f) {
+      var T = s.T, NH = Math.round(T * 0.18), h = NH + 2 + T, x = cx - T / 2, y = cy - h / 2, hot = s.hot, cw = T + 6 + PADC * 2, ch = h + 6 + PADC * 2;
+      var a = Math.min(1, (0.42 + 0.5 * s.z) * (narrow ? 0.75 : 1) + hot * 0.4) * (tall ? 0.85 * Math.max(0, Math.min(1, Math.min(cy, H - cy) / 110)) : 1);   // a tall frame has no CSS fades
+      g.globalAlpha = a; g.drawImage(skin(s, false), x - 3 - PADC, y - 3 - PADC, cw, ch);
+      if (hot > 0.02) { g.globalAlpha = a * Math.min(1, hot * 1.4); g.drawImage(skin(s, true), x - 3 - PADC, y - 3 - PADC, cw, ch); g.globalAlpha = a; }
       var y0 = y + NH + 2, im = IMGS[s.b.src];
-      if (im.complete && im.naturalWidth) g.drawImage(im, f * 128, 0, 128, 128, x, y0, T, T - 1);
+      if (im && im.complete && im.naturalWidth) g.drawImage(im, f * 128, 0, 128, 128, x, y0, T, T - 1);
       if (s.b.tp) { g.fillStyle = "#f3a35a"; g.beginPath(); g.arc(x + 9, y0 + T - 9, 2.8, 0, 6.3); g.fill(); }
       g.globalAlpha = 1;
     }
@@ -1943,7 +1988,8 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       var dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
       px += (tx - px) * Math.min(1, dt * 3); py += (ty - py) * Math.min(1, dt * 3);
       var fr = Math.max(0, Math.floor((performance.now() - t0) / (1000 / 24)));
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      var on = tall ? parts.filter(function (p) { return p.vis; }) : [{ g: g, y: 0, h: H }];
+      on.forEach(function (p) { p.g.setTransform(dpr, 0, 0, dpr, 0, 0); p.g.clearRect(0, 0, W, p.h); p.g.setTransform(dpr, 0, 0, dpr, 0, -p.y * dpr); });
       for (var i = 0; i < tiles.length; i++) {
         var s = tiles[i], z = s.z, hh = s.T * 1.2 + 6;
         s.x += s.vx * dt; s.y += s.vy * dt;
@@ -1958,23 +2004,22 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
         s.ox += (dx / dl * push - s.ox) * Math.min(1, dt * 6); s.oy += (dy / dl * push - s.oy) * Math.min(1, dt * 6);
         s.hot += (near - s.hot) * Math.min(1, dt * 5);
         var nf = Math.max(1, s.b.f || 24), f = reduce ? nf - 1 : Math.min(nf - 1, (fr + s.ph) % CYCLE);
-        drawTile(s, cx + s.ox, cy + s.oy, f);
+        for (var j = 0; j < on.length; j++) { var at = cy + s.oy - on[j].y; if (at > -hh - PADC && at < on[j].h + hh + PADC) drawTile(on[j].g, s, cx + s.ox, cy + s.oy, f); }
       }
       if (run) raf = requestAnimationFrame(frame);
     }
     function start() { if (run || reduce || !tiles.length) return; run = true; last = 0; raf = requestAnimationFrame(frame); }
     function stop() { run = false; cancelAnimationFrame(raf); }
-    host.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; tx = (mx / W - .5); ty = (my / H - .5); }, { passive: true });
+    host.addEventListener("pointermove", function (e) { var r = (tall ? box : cv).getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; tx = (mx / W - .5); ty = (my / H - .5); }, { passive: true });
     host.addEventListener("pointerleave", function () { mx = my = -1e4; tx = ty = 0; });
     size(); frame(16); cv.classList.add("on");
-    list.forEach(function (b) { var im = IMGS[b.src]; if (!im.complete) im.addEventListener("load", function () { if (!run) frame(16); }); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { caches(); if (!run) frame(16); });   // names drawn again in Inter
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { SKINS = {}; if (!run) frame(16); });   // names drawn again in Inter
     var vis = false;
-    onView(host, function (v) { vis = v; if (v && !document.hidden) start(); else stop(); }, { threshold: 0 });
+    onView(host, function (v) { vis = v; if (v && !asked) need(); if (v && !document.hidden) start(); else stop(); }, { threshold: 0 });
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (vis) start(); });
-    var rt = 0, resized = function () { clearTimeout(rt); rt = setTimeout(function () { var r = cv.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) { size(); if (!tiles.length) stop(); else if (vis && !document.hidden) start(); if (!run) frame(16); } }, 150); };
+    var rt = 0, resized = function () { clearTimeout(rt); rt = setTimeout(function () { var was = tall, r = rectOf(); if (was !== tall || Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) { size(); if (!tiles.length) stop(); else if (vis && !document.hidden) start(); if (!run) frame(16); } }, 150); };
     window.addEventListener("resize", resized); if (window.ResizeObserver) new ResizeObserver(resized).observe(box);
-    cv._bf = { running: function () { return run; }, tiles: function () { return tiles.length; },
+    cv._bf = { running: function () { return run; }, tiles: function () { return tiles.length; }, parts: function () { return parts.map(function (p) { return [p.cv.width, p.cv.height]; }); },
       probe: function () { var t = tiles[tiles.length - 1]; return t ? { x: t.x, y: t.y, hot: +t.hot.toFixed(2), ox: +t.ox.toFixed(1), n: t.b.n } : null; } };
   }
   /* YOUTUBE VIDEO: the click opens YouTube in a new tab (the link itself) and the store's ref link in the whole
@@ -2005,7 +2050,12 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       fr.src = HOST + "/embed/" + id + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + id + "&playsinline=1&rel=0&disablekb=1&fs=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
       $("#ytvFr").appendChild(fr);
     }
-    new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; if (on && !fr) load(); else cmd(on ? "playVideo" : "pauseVideo"); }, { threshold: .15 }).observe(box);
+    /* the player (1 MB of YouTube code) starts only after the page has loaded and the video has stayed on screen for a moment */
+    var wt = 0;
+    afterLoad(function () {
+      new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; clearTimeout(wt);
+        if (fr) cmd(on ? "playVideo" : "pauseVideo"); else if (on) wt = setTimeout(load, 900); }, { threshold: .15 }).observe(box);
+    });
   })();
 
   /* OFFER CARD: a wave of light travels through its dots, and the dots near the pointer light up. The dots
