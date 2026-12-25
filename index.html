@@ -614,7 +614,20 @@ body{background:var(--bg)}
 .keycap.wide{width:92px;font-size:15px}
 .stage{width:1050px;height:598px;background:#3f3f3f}
 .st-img{left:0;top:0;width:1050px;height:598px}
-/* the model you can sculpt sits on the picture; the toolbar of the picture is drawn over it again */
+/* the header fields of the picture, working: Blender's own look, over the same pixels */
+.hf{position:absolute;top:67px;height:22px;border-radius:4px;overflow:hidden;background:linear-gradient(90deg,#4772b3 var(--k,20%),#545454 var(--k,20%));font:500 13.2px/22px Inter,sans-serif;color:#e8e8e8}
+.hf:hover{background:linear-gradient(90deg,#4f7dc2 var(--k,20%),#606060 var(--k,20%))}
+.hf span{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 14px 0 18px;pointer-events:none}
+.hf i,.hf b{font-style:normal;font-weight:500}
+.hf input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.hf input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:22px}
+.hf input::-moz-range-thumb{width:1px;height:22px;border:0}
+.hd{position:absolute;top:67px;width:22px;height:22px;padding:0;border:0;border-radius:4px 0 0 4px;background:#545454;cursor:pointer}
+.hd.sub{border-radius:0 4px 4px 0}.hd:hover{background:#606060}.hd[aria-pressed="true"]{background:#4772b3}
+.hd::before,.hd:not(.sub)::after{content:"";position:absolute;left:6px;top:10px;width:10px;height:1.6px;background:#e6e6e6}
+.hd:not(.sub)::after{transform:rotate(90deg)}
+.hf:has(:focus-visible),.hd:focus-visible{outline:2px solid #7fb2ff;outline-offset:1px}
+/* the clay you can sculpt sits on the picture; the toolbar of the picture is drawn over it again */
 .st-model{position:absolute;left:4px;top:94px;width:1042px;height:502px;opacity:0;pointer-events:none;touch-action:pan-y;cursor:grab}
 .stage.live .st-model{opacity:1}
 .play:not(.locked) .stage.live .st-model{pointer-events:auto}
@@ -941,7 +954,7 @@ body{background:var(--bg)}
 <section class="demo" id="try" aria-labelledby="try-h">
   <div class="wrap">
     <div class="demo-box">
-      <div class="dh"><h2 id="try-h">Try Brushaboo <span class="grad">right here.</span></h2><p>Press Alt+B, or the key below, to open the popup. Pick a brush, type to search, browse a library, bookmark a favourite.</p></div>
+      <div class="dh"><h2 id="try-h">Try Brushaboo <span class="grad">right here.</span></h2><p>Press Alt+B, or the key below, to open the popup. Pick any brush and sculpt the clay with it. Size, Strength and Add or Subtract work right in the Blender header.</p></div>
     <div class="play locked" id="play">
       <div class="gate" id="gate">
         <a class="live" id="liveBtn" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=live_addon_demo" target="_top" rel="noopener">
@@ -957,10 +970,14 @@ body{background:var(--bg)}
       </div>
       <div class="frame" id="frame">
         <div class="stage" id="stage">
-          <img class="st-img" src="img/stage.webp?v=f4a56d29" alt="" width="1050" height="598">
-          <canvas class="st-model" id="model" aria-label="Model to try the brush on: drag on it to sculpt, drag beside it to turn it"></canvas>
-          <img class="st-img st-tools" src="img/stage.webp?v=f4a56d29" alt="" width="1050" height="598">
+          <img class="st-img" src="img/stage.webp?v=846d7c70" alt="" width="1050" height="598">
+          <canvas class="st-model" id="model" aria-label="Clay ball to try the brush on: drag on it to sculpt, drag beside it to turn it"></canvas>
+          <img class="st-img st-tools" src="img/stage.webp?v=846d7c70" alt="" width="1050" height="598">
           <div class="hdrname" id="hdrname" hidden></div>
+          <label class="hf" style="left:185px;width:136px"><input id="hSize" type="range" min="10" max="300" step="1" value="80" aria-label="Brush size"><span><i>Size</i><b>80 px</b></span></label>
+          <label class="hf" style="left:352px;width:163px"><input id="hStr" type="range" min="0" max="1" step="0.005" value="0.5" aria-label="Brush strength"><span><i>Strength</i><b>0.500</b></span></label>
+          <button type="button" class="hd" id="hAdd" style="left:546px" aria-pressed="true" aria-label="Add" title="Add"></button>
+          <button type="button" class="hd sub" id="hSub" style="left:569px" aria-pressed="false" aria-label="Subtract" title="Subtract (or hold Ctrl while you drag)"></button>
           <div class="pop" id="pop" hidden>
             <div class="pbar" id="pbar">
               <span class="pmenu" data-act="menu" title="Library and catalogs">☰</span>
@@ -1278,23 +1295,40 @@ body{background:var(--bg)}
   var frameVis = false;
   onView(frame, function (v) { frameVis = v; if (v) { frame.classList.add("in"); loadModel(); } }, { threshold: 0.12 });
 
-  /* the model in the viewport can be sculpted: img/sculpt.js draws the same view as the picture under it
-     (Blender's mesh, camera and shading). Loaded once the demo is open and on screen; the picture stays as the fallback. */
+  /* the clay ball in the viewport can be sculpted (img/sculpt.js). Loaded once the demo is open and on
+     screen; the picture under it shows the same ball and stays as the fallback. */
   var model = null, modelAsked = false, modelFail = false, sculptBusy = false;
   function sculptJs(ok, bad) {                                    // shared with the clay section
     if (window.BBSculpt) { ok(); return; }
-    var el = $("#sculptJs"); if (!el) { el = document.createElement("script"); el.id = "sculptJs"; el.src = "img/sculpt.js?v=24dc646f"; el.async = true; document.head.appendChild(el); }
+    var el = $("#sculptJs"); if (!el) { el = document.createElement("script"); el.id = "sculptJs"; el.src = "img/sculpt.js?v=a1ce93d1"; el.async = true; document.head.appendChild(el); }
     el.addEventListener("load", ok); el.addEventListener("error", bad);
   }
   function modelBrush() { if (!model) return; var b = BYS[st.active]; model.setBrush(b ? b.n : "Draw", b && b.lib !== "Essentials" ? b.s : ""); }
+  /* Blender's own header fields work: Size (a diameter, like in Blender 5.2), Strength, and Add / Subtract */
+  var hSize = $("#hSize"), hStr = $("#hStr"), hAdd = $("#hAdd"), hSub = $("#hSub"), subtract = false;
+  function field(el, text) { var k = (el.value - el.min) / (el.max - el.min); el.parentNode.style.setProperty("--k", (k * 100).toFixed(1) + "%"); el.nextElementSibling.lastChild.textContent = text; el.setAttribute("aria-valuetext", text); }
+  function header() {
+    field(hSize, hSize.value + " px"); field(hStr, (+hStr.value).toFixed(3));
+    hAdd.setAttribute("aria-pressed", String(!subtract)); hSub.setAttribute("aria-pressed", String(subtract));
+    if (model) { model.setPx(hSize.value / 2); model.setStrength(+hStr.value); }
+  }
+  [hSize, hStr].forEach(function (el) {
+    el.addEventListener("input", function () { header(); if (model) model.show(true); });
+    ["change", "blur"].forEach(function (n) { el.addEventListener(n, function () { if (model) model.show(false); }); });
+  });
+  hAdd.addEventListener("click", function () { subtract = false; header(); });
+  hSub.addEventListener("click", function () { subtract = true; header(); });
+  function headerOn(on) { [hSize, hStr, hAdd, hSub].forEach(function (el) { el.disabled = !on; }); }
+  headerOn(false); header();
   function loadModel() {
     if (modelAsked || locked || !frameVis) return; modelAsked = true;
     var fail = function () { modelFail = true; };
     sculptJs(function () {
-      window.BBSculpt.mountStage({ canvas: $("#model"), box: frame, watch: frame, x: 4, y: 94, w: 1042, h: 502, px: 40,
-        canStart: function () { return !locked && !st.open; }, onStroke: function (b) { sculptBusy = b; },
-        onMiss: function (d) { hint("Try the rim of an eye.", d.note); }, fail: fail,
-        then: function (m) { model = m; modelBrush(); stage.classList.add("live"); window._bbModel = m; } });
+      try {
+        model = window.BBSculpt.mountStage({ canvas: $("#model"), box: frame, watch: frame, w: 1042, h: 502, cx: 541, cy: 251, px: 40,
+          canStart: function () { return !locked && !st.open; }, invert: function () { return subtract; }, onStroke: function (b) { sculptBusy = b; } });
+      } catch (x) { fail(); return; }
+      modelBrush(); header(); stage.classList.add("live"); window._bbModel = model;
     }, fail);
   }
 
@@ -1435,7 +1469,7 @@ body{background:var(--bg)}
     st.picks++; hdrname.hidden = false; hdrname.textContent = b.n; modelBrush();
     closePop();
     var note = model ? model.note() : "", ed = b.lib !== "Essentials";
-    hint("Now sculpting with " + b.n + ".", modelFail ? "Sculpting on the model needs WebGL, which this browser has turned off." : note || (st.picks < 3 ? (ed ? "Press on the model, then drag to size the stamp." : "Drag on the model to use it. Drag beside it to turn it.") : st.picks < 5 ? "Open it again: Recent Brushes now has it, and try the Studio Alphas library." : "Bookmark a brush, or drag the popup by its top bar."));
+    hint("Now sculpting with " + b.n + ".", modelFail ? "Sculpting the clay needs WebGL, which this browser has turned off." : note || (st.picks < 3 ? (ed ? "Press on the clay, then drag to size the stamp." : "Drag on the clay to use it, beside it to turn it. Size and Strength are in the header.") : st.picks < 5 ? "Open it again: Recent Brushes now has it, and try the Studio Alphas library." : "Bookmark a brush, or drag the popup by its top bar."));
   }
 
   /* ---------- the pointer ---------- */
@@ -1534,12 +1568,12 @@ body{background:var(--bg)}
   });
   window.addEventListener("blur", function () { keyBtn.classList.remove("down"); });
 
-  $("#reset").addEventListener("click", function () { closePop(); fresh(); if (model) { model.reset(); modelBrush(); } cq.value = ""; hdrname.hidden = true; pop.style.transform = ""; hint("Hold Alt+B to open the popup.", "A quick tap keeps it open. Use the key, or Alt+B on your keyboard."); });
+  $("#reset").addEventListener("click", function () { closePop(); fresh(); hSize.value = 80; hStr.value = .5; subtract = false; header(); if (model) { model.reset(); modelBrush(); } cq.value = ""; hdrname.hidden = true; pop.style.transform = ""; hint("Hold Alt+B to open the popup.", "A quick tap keeps it open. Use the key, or Alt+B on your keyboard."); });
 
   /* ---------- the gate: blurred until the Live Addon Demo button is clicked ---------- */
-  function unlock() { if (!locked) return; locked = false; playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); loadModel(); }
+  function unlock() { if (!locked) return; locked = false; headerOn(true); playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); loadModel(); }
   var OPEN_MS = 5 * 60 * 1000, relockT;
-  function relock() { if (locked) return; locked = true; closePop(); if (model) model.end(); playEl.classList.add("locked"); $("#gate").removeAttribute("aria-hidden"); try { sessionStorage.removeItem("bb_demo_open"); } catch (err) {} }
+  function relock() { if (locked) return; locked = true; headerOn(false); closePop(); if (model) model.end(); playEl.classList.add("locked"); $("#gate").removeAttribute("aria-hidden"); try { sessionStorage.removeItem("bb_demo_open"); } catch (err) {} }
   function relockIn(ms) { clearTimeout(relockT); relockT = setTimeout(relock, Math.max(0, ms)); }
   try {
     var openedAt = +sessionStorage.getItem("bb_demo_open") || 0, left = openedAt + OPEN_MS - Date.now();
