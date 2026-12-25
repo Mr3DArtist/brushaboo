@@ -1989,8 +1989,8 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       try { window.top.location.href = a.getAttribute("data-ref"); } catch (err) { /* the video is open */ }
     });
     if (reduce || !hasIO) return;
-    var HOST = "https://www.youtube-nocookie.com", id = box.getAttribute("data-id"), fr = null, on = false;
-    function say(o) { if (fr && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o), HOST); }
+    var HOST = "https://www.youtube-nocookie.com", id = box.getAttribute("data-id"), fr = null, on = false, up = false;   // up: the player page has loaded
+    function say(o) { if (up && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o), HOST); }
     function cmd(f, args) { say({ event: "command", func: f, args: args || [] }); }
     window.addEventListener("message", function (e) {
       if (!fr || e.source !== fr.contentWindow || e.origin !== HOST) return;
@@ -2001,7 +2001,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     });
     function load() {
       fr = document.createElement("iframe"); fr.title = "Brushaboo video"; fr.tabIndex = -1; fr.allow = "autoplay; encrypted-media"; fr.referrerPolicy = "strict-origin-when-cross-origin";
-      fr.addEventListener("load", function () { say({ event: "listening", id: "ytv", channel: "widget" }); cmd("addEventListener", ["onStateChange"]); cmd("addEventListener", ["onError"]); });
+      fr.addEventListener("load", function () { up = true; say({ event: "listening", id: "ytv", channel: "widget" }); cmd("addEventListener", ["onStateChange"]); cmd("addEventListener", ["onError"]); if (!on) cmd("pauseVideo"); });
       fr.src = HOST + "/embed/" + id + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + id + "&playsinline=1&rel=0&disablekb=1&fs=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
       $("#ytvFr").appendChild(fr);
     }
