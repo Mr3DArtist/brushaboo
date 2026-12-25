@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brushaboo documentation</title>
+<meta name="description" content="Learn Brushaboo 1.0.0 by doing: install it, open the popup, find brushes, add your brush packs and fix problems. Every step can be tried on the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0d0e10;--card:#15171b;--card2:#1b1e23;--line:rgba(255,255,255,.09);--text:#eef0f3;--dim:#b3b8c0;--faint:#8a909a;--blue:#4a9eff;--cyan:#6fd6ff;--green:#5fd38a;--amber:#ffc15c;--bl:#4772b3;color-scheme:dark}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+.app{max-width:1180px;margin:0 auto;padding:14px 14px 22px}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.04em;color:#fff;text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;color:var(--blue)}
+.ver{font-size:12.5px;font-weight:600;color:var(--dim);background:var(--card2);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.find{position:relative;flex:1;max-width:430px;margin-left:auto}
+.find input{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px 0 40px;font-size:15px}
+.find input::placeholder{color:var(--faint)}
+.find svg{position:absolute;left:13px;top:12px;width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round}
+.res{position:absolute;left:0;right:0;top:48px;z-index:60;background:#1d2026;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.55);max-height:340px;overflow:auto}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 11px;line-height:1.35}
+.res button:hover,.res button.on{background:#2a2f38}
+.res b{display:block;font-weight:600;font-size:14.5px}
+.res span{font-size:13px;color:var(--dim)}
+.res p{padding:10px 11px;color:var(--dim);font-size:14px}
+
+/* ---------- frame ---------- */
+.main{display:grid;grid-template-columns:196px minmax(0,1fr);gap:16px;align-items:start}
+.nav{background:var(--card);border-radius:14px;padding:10px 8px}
+.nav h3{font-size:12.5px;font-weight:600;color:var(--faint);padding:9px 10px 4px}
+.nav button{display:flex;align-items:center;gap:9px;width:100%;min-height:36px;padding:5px 10px;border:0;border-radius:8px;background:none;text-align:left;font-size:14.5px;font-weight:500;color:var(--dim);line-height:1.25}
+.nav button:hover{background:var(--card2);color:#fff}
+.nav button.on{background:var(--bl);color:#fff}
+.nav .tk{flex:0 0 18px;height:18px;border-radius:50%;border:1.6px solid #4b515b;display:grid;place-items:center}
+.nav .on .tk{border-color:rgba(255,255,255,.65)}
+.nav .ok .tk{background:var(--green);border-color:var(--green)}
+.tk svg{width:11px;height:11px;fill:none;stroke:#0b1a10;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ok .tk svg{opacity:1}
+.prog{padding:11px 10px 6px;font-size:13px;color:var(--dim)}
+.prog i{display:block;height:5px;border-radius:3px;background:#2a2e35;margin-top:7px;overflow:hidden}
+.prog i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--green);border-radius:3px;transition:width .4s}
+.pickl{display:none;width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:600;margin-bottom:12px}
+.pane{background:var(--card);border-radius:14px;padding:22px 22px 16px;min-width:0}
+.pane h1{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.lead{color:var(--dim);margin-top:7px;max-width:64ch}
+.foot{display:flex;gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+.btn{height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:650;font-size:15px;background:var(--card2);color:var(--text)}
+.btn:hover{background:#262a31}
+.btn.go{background:var(--blue);color:#06182c;margin-left:auto}
+.btn.go:hover{background:#6bb1ff}
+
+/* ---------- tasks ---------- */
+.tasks{display:grid;gap:3px;margin:14px 0 12px}
+.task{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:11px;align-items:center;border-radius:10px;padding:5px 11px;color:var(--faint)}
+.task .n{width:26px;height:26px;border-radius:50%;border:1.6px solid #474d57;display:grid;place-items:center;font-size:13.5px;font-weight:700}
+.task .n em{font-style:normal}
+.task .n svg{display:none;width:14px;height:14px;fill:none;stroke:#0b1a10;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.task b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+.task .d{display:none;font-size:14px;line-height:1.45}
+.task.now{background:#1c2836;color:var(--dim);padding:9px 11px}
+.task.now b{color:#fff}
+.task.now .n{border-color:var(--blue);color:#fff}
+.task.now .d{display:block}
+.task.ok{color:var(--dim)}
+.task.ok .n{background:var(--green);border-color:var(--green)}
+.task.ok .n svg{display:block}
+.task.ok .n em{display:none}
+.task .do{display:none;height:34px;padding:0 13px;border-radius:8px;border:1px solid rgba(74,158,255,.5);background:none;color:#a9d1ff;font-size:13.5px;font-weight:600;white-space:nowrap}
+.task.now .do{display:block}
+.task .do:hover{background:rgba(74,158,255,.14)}
+.done{display:flex;align-items:center;gap:12px;background:#17281e;color:#c9f2d7;border-radius:10px;padding:11px 14px;margin:12px 0 0;font-weight:600}
+.done button{margin-left:auto;height:36px;border:0;border-radius:8px;background:var(--green);color:#08170d;font-weight:700;padding:0 14px;white-space:nowrap}
+.kbd{display:inline-block;min-width:25px;text-align:center;border-radius:6px;background:#343942;box-shadow:inset 0 -2px 0 rgba(0,0,0,.4);padding:1px 8px;font-size:13.5px;font-weight:650;color:#fff;line-height:1.55}
+
+/* ---------- notes ---------- */
+.notes{margin-top:16px;display:grid;gap:7px}
+details{background:var(--card2);border-radius:10px}
+summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:15px;list-style:none;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:0 0 8px;height:8px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);transition:transform .18s}
+details[open]>summary::before{transform:rotate(45deg)}
+details .in{padding:0 14px 13px 34px;color:var(--dim);font-size:15px}
+.in p+p,.in ul,.in ol,.in ol+p,.in ul+p{margin-top:7px}
+.in li{position:relative;padding-left:17px;margin-top:4px}
+.in ul li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.in ol{counter-reset:a}
+.in ol li{counter-increment:a;padding-left:24px}
+.in ol li::before{content:counter(a);position:absolute;left:0;color:var(--blue);font-weight:700}
+.in b,.lead b,.box p b{color:#fff;font-weight:600}
+details video{display:block;width:100%;border-radius:8px;margin-top:10px;background:#222}
+.lk{background:none;border:0;padding:0;color:#8cc4ff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- the practice viewport ---------- */
+.vp{position:relative;height:390px;border-radius:10px;background:#3d3d3d;overflow:hidden;box-shadow:inset 0 0 0 1px #000;font:500 13px/1 Inter,sans-serif;color:#e4e4e4;user-select:none;-webkit-user-select:none}
+.vh{position:absolute;left:0;right:0;top:0;height:36px;background:#303030;display:flex;align-items:center;gap:8px;padding:0 8px;z-index:1}
+.vh .f{height:24px;border-radius:4px;background:#282828;display:flex;align-items:center;gap:7px;padding:0 9px;white-space:nowrap;border:0;font:inherit;color:#e4e4e4}
+.vh .f.w{min-width:118px}
+.vh .f.new{animation:nw 1.1s 2}
+@keyframes nw{40%{background:#4772b3}}
+.vh .k{margin-left:auto;display:flex;gap:5px;align-items:center;border:0;background:none;padding:4px;color:#cfd3d9;font:inherit}
+.vh .k .kbd{font-size:14px;padding:3px 10px}
+.vh .k:active .kbd,.vh .k.dn .kbd{transform:translateY(2px);box-shadow:none;background:var(--bl)}
+.vmsg{position:absolute;inset:36px 0 0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;color:#d2d5da;font-size:15.5px;line-height:1.45;padding:20px}
+.vmsg .k2{display:flex;gap:9px;align-items:center;border:0;background:none;color:inherit;padding:6px}
+.vmsg .k2 .kbd{font-size:21px;padding:11px 20px;border-radius:11px;background:#24272d;box-shadow:inset 0 -3px 0 rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.35)}
+.vmsg .k2:hover .kbd{background:var(--bl)}
+.vmenu{position:absolute;z-index:20;background:#181818;border-radius:6px;padding:5px;box-shadow:0 10px 26px rgba(0,0,0,.5);min-width:158px}
+.vmenu button{display:flex;gap:8px;align-items:center;width:100%;height:27px;padding:0 9px;border:0;border-radius:4px;background:none;text-align:left;font:inherit}
+.vmenu button:hover{background:var(--bl)}
+.vmenu button[aria-current=true]{background:#333}
+.vmenu .h{padding:7px 9px 5px;color:#9b9b9b}
+.vmenu i{width:14px;height:14px;border-radius:3px;background:#545454;display:grid;place-items:center;font-style:normal;font-size:11px}
+.vmenu i.c{background:var(--bl)}
+.toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;background:#17191d;border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.5);width:max-content;max-width:92%;text-align:center}
+
+/* ---------- the popup, drawn to match the addon ---------- */
+.pop{position:absolute;z-index:5;background:rgba(48,48,48,var(--a,.9));border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.45);overflow:hidden;cursor:default}
+.pbar{position:absolute;left:0;right:0;top:0;height:30px;background:#1d1d1d;display:flex;align-items:center;gap:2px;padding:0 5px;cursor:grab;touch-action:none}
+.pbar.dg{cursor:grabbing}
+.pbar button{border:0;background:none;padding:0;font:inherit;color:#cfcfcf}
+.pbar svg,.pcol svg,.bmk svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pbar .ic{width:26px;height:26px;display:grid;place-items:center;border-radius:4px;flex:0 0 26px}
+.pbar .ic:hover{color:#fff;background:#2a2a2a}
+.pbar .ic svg{width:16px;height:16px}
+.pbar .ic.on{color:#fff;background:var(--bl)}
+.ptabs{display:flex;gap:1px;flex:0 0 auto;margin-right:18px}
+.ptr{position:absolute;left:0;right:0;height:25px;margin:0;padding:0 5px;background:#1d1d1d}
+.pop .pt{border:0;background:none;font:inherit;color:#cfcfcf;height:23px;padding:0 9px;border-radius:4px;white-space:nowrap}
+.pop .pt:hover{color:#fff}
+.pop .pt.on{background:#3a3a3a;color:#fff;font-weight:600}
+.pbar .psr{margin-left:auto;flex:0 1 120px;min-width:74px;height:22px;border-radius:4px;background:#141414;box-shadow:inset 0 0 0 1px #3d3d3d;display:flex;align-items:center;gap:6px;padding:0 7px;overflow:hidden;white-space:nowrap;color:#a3a3a3}
+.pbar .psr.ty{box-shadow:inset 0 0 0 1px var(--blue);color:#fff}
+.psr svg{flex:0 0 13px;width:13px;height:13px}
+.prec{position:absolute;left:6px;top:34px;display:flex;gap:7px}
+.prec button{height:23px;border:0;border-radius:4px;background:#1d1d1d;padding:0 9px;font:inherit;color:#e0e0e0;white-space:nowrap}
+.prec button:hover{background:#2b2b2b}
+.prec button.on{background:var(--bl);color:#fff}
+.pcol{position:absolute;left:6px}
+.csr{display:flex;gap:4px;height:23px;margin-bottom:4px}
+.csr input{flex:1;min-width:0;height:22px;border:0;border-radius:4px;background:#1a1a1a;padding:0 8px;font:inherit}
+.csr input::placeholder{color:#a3a3a3}
+.csr button{flex:0 0 22px;height:22px;border:0;border-radius:4px;background:none;color:#a5a5a5;padding:3px}
+.csr button.on{background:var(--bl);color:#fff}
+.crow{display:flex;align-items:center;gap:5px;width:100%;height:23px;border:0;border-radius:3px;background:none;padding:0 5px;font:inherit;color:#e0e0e0;white-space:nowrap;overflow:hidden;text-align:left}
+.crow.l{background:#232323}
+.crow.s{padding-left:22px}
+.crow:hover{background:#3b3b3b}
+.crow.on{background:var(--bl);color:#fff}
+.crow i{font-style:normal;font-size:9px;width:10px;color:#bbb}
+.pdv{position:absolute;width:9px;cursor:ew-resize;touch-action:none}
+.pdv::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:#1f1f1f}
+.pdv:hover::after{background:var(--blue);width:2px}
+.pgd{position:absolute;overflow:hidden}
+.pgd canvas{position:absolute;left:0;top:0;pointer-events:none}
+.tile{position:absolute;border:0;padding:0;background:none;font:inherit;color:#d6d6d6;cursor:default}
+.tile .nm{position:absolute;left:0;right:0;top:0;height:22px;border-radius:4px 4px 0 0;background:#292929;display:grid;place-items:center;font-size:11.5px;overflow:hidden;white-space:nowrap}
+.tile::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none}
+.tile.act::after{box-shadow:inset 0 0 0 2px #456eac}
+.tile:hover::after,.tile.hv::after{box-shadow:inset 0 0 0 2px #6b9be0}
+.tile.act .nm,.tile:hover .nm,.tile.hv .nm{background:#395a8d;color:#fff}
+.bmk{position:absolute;right:5px;width:23px;height:23px;border-radius:4px;background:rgba(25,25,25,.72);display:none;place-items:center;color:#e8e8e8}
+.bmk svg{width:13px;height:13px}
+.tile:hover .bmk,.tile.hv .bmk,.tile.mk .bmk,.bmk.hl{display:grid}
+.mk .bmk svg{fill:var(--blue);stroke:#fff}
+.tip{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);background:#151515;border-radius:4px;padding:5px 8px;font-size:11.5px;white-space:nowrap;color:#fff;z-index:2}
+.pemp{position:absolute;left:0;right:0;top:44px;text-align:center;color:#b5b5b5;padding:0 14px;line-height:1.5}
+.psb{position:absolute;right:2px;width:3px;border-radius:2px;background:#757575}
+.bset{position:absolute;z-index:12;width:236px;background:#1c1c1c;border-radius:7px;box-shadow:0 14px 34px rgba(0,0,0,.6);padding:9px}
+.bset .r{display:flex;align-items:center;gap:8px;height:27px;margin-bottom:6px;font-weight:600}
+.bset .r button{margin-left:auto;width:27px;height:25px;border:0;border-radius:4px;background:#545454;font-size:15px;line-height:1}
+.bset .r button:hover{background:#6a6a6a}
+.bset label{display:block;height:23px;border-radius:4px;background:linear-gradient(90deg,var(--bl) var(--k),#545454 var(--k));margin-top:4px;padding:5px 9px}
+.bset label em{float:right;font-style:normal}
+.bset .c{padding:7px 3px 0;color:#bbb;font-size:12.5px;line-height:1.7}
+/* where to click: a few pulses, then a steady ring */
+.app .hl.hl{outline:2.5px solid var(--amber);outline-offset:1px;animation:hl 1.1s ease-in-out 3}
+.app .pbar.hl,.app .tile.hl,.app .pdv.hl,.app .crow.hl{outline-offset:-2.5px}
+@keyframes hl{50%{outline-color:rgba(255,193,92,.2)}}
+
+/* ---------- simulated Blender windows ---------- */
+.sim{border-radius:10px;background:#1d1d1d;overflow:hidden;font:500 13.5px/1.3 Inter,sans-serif;color:#e4e4e4;box-shadow:inset 0 0 0 1px #000;position:relative;min-height:250px}
+.sbar{display:flex;gap:2px;background:#161616;padding:5px 7px;height:36px}
+.sbar button,.sbar span{border:0;background:none;height:26px;padding:0 10px;border-radius:4px;font:inherit;display:flex;align-items:center;color:#d8d8d8}
+.sbar button:hover,.sbar .on{background:var(--bl);color:#fff}
+.swin{margin:14px auto;width:calc(100% - 24px);max-width:600px;background:#303030;border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.swin .t{background:#232323;padding:9px 12px;font-weight:600;border-radius:8px 8px 0 0}
+.sgrid{display:grid;grid-template-columns:148px minmax(0,1fr);min-height:216px}
+.sgrid .side{background:#262626;padding:7px;border-radius:0 0 0 8px}
+.side button,.side span{display:block;width:100%;text-align:left;height:28px;border:0;border-radius:4px;background:none;font:inherit;padding:5px 9px;color:#cfcfcf}
+.side button:hover{background:#3b3b3b}
+.side .on{background:var(--bl);color:#fff}
+.cont{padding:11px;position:relative;min-width:0}
+.cont .row{display:flex;gap:8px;align-items:center}
+.cont .row .sf{flex:1;height:27px;border-radius:4px;background:#1d1d1d;padding:5px 9px;color:#9a9a9a}
+.cont .row button{width:32px;height:27px;border:0;border-radius:4px;background:#545454}
+.cont .row button:hover{background:#6a6a6a}
+.fld{display:flex;gap:1px;margin-top:6px}
+.fld span{flex:1;min-width:0;height:28px;border-radius:4px 0 0 4px;background:#1d1d1d;padding:5px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld button{width:34px;border:0;border-radius:0 4px 4px 0;background:#545454}
+.fld button:hover{background:#6a6a6a}
+.fld.bad span{background:#5e2525}
+.warn{color:#ffa3a3;margin-top:9px;line-height:1.45}
+.good{color:#9be5b4;margin-top:9px;line-height:1.45}
+.files button{display:flex;gap:9px;align-items:center;width:100%;border:0;border-radius:5px;background:none;font:inherit;padding:8px 9px;text-align:left}
+.files button:hover{background:var(--bl)}
+.fi{width:17px;height:13px;border-radius:2px;background:#e0b04c;flex:0 0 17px;display:inline-block}
+.fi.z{background:#8cb7ff}.fi.b{background:#ff9d4d}.fi.p{background:#a5a5a5}
+.menu2{position:absolute;z-index:9;background:#181818;border-radius:6px;padding:5px;box-shadow:0 10px 26px rgba(0,0,0,.55);min-width:190px}
+.menu2 button,.menu2 span{display:block;width:100%;border:0;background:none;text-align:left;font:inherit;padding:6px 10px;border-radius:4px}
+.menu2 span{color:#8b8b8b}
+.menu2 button:hover{background:var(--bl)}
+.tree{font-size:14.5px;line-height:1.35}
+.tree button{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:6px;background:none;color:var(--text);text-align:left;padding:6px 8px;font-weight:500}
+.tree button:hover,.tree button.on{background:#2a2f37}
+.tree .s1{padding-left:28px}.tree .s2{padding-left:50px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.box{background:var(--card2);border-radius:10px;padding:13px 14px}
+.box h3{font-size:15px;font-weight:650;margin-bottom:7px}
+.box p{color:var(--dim);font-size:14.5px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.seg button{min-height:38px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:none;font-size:14.5px;font-weight:600;color:var(--dim)}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:var(--bl);border-color:var(--bl);color:#fff}
+.stp{display:grid;grid-template-columns:20px minmax(0,1.1fr) minmax(0,1fr);gap:8px;padding:5px 0;align-items:center;color:#9a9a9a}
+.stp.r,.stp.k{color:#e4e4e4}
+.stp i{font-style:normal;color:var(--green)}
+.stp .pb{height:20px;border-radius:4px;background:linear-gradient(90deg,var(--bl) var(--k,0%),#545454 var(--k,0%));font-size:12px;padding:2px 8px;overflow:hidden;white-space:nowrap}
+
+/* ---------- settings ---------- */
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:4px 8px;border-radius:7px}
+.set:hover,.set.on{background:#24282f}
+.set>span{font-size:14px;color:var(--dim);line-height:1.35}
+.set.on>span{color:#fff}
+.ctl{display:flex;height:29px;border-radius:5px;overflow:hidden;background:#545454;font-size:13.5px}
+.ctl button{flex:1;border:0;background:none;padding:0 6px;min-width:0;white-space:nowrap}
+.ctl button:hover{background:rgba(255,255,255,.1)}
+.ctl button[aria-pressed=true]{background:var(--bl)}
+.ctl .st{flex:0 0 30px;font-size:17px;line-height:1}
+.ctl output{flex:1;display:grid;place-items:center;font-weight:600}
+.help{background:#1c2836;border-radius:10px;padding:11px 14px;margin:10px 0 12px;min-height:92px;font-size:14.5px;color:#cfe0f3}
+.help b{display:block;color:#fff;font-size:15px}
+.help em{font-style:normal;color:#9fc6f3}
+
+/* ---------- keys ---------- */
+.kb{display:grid;gap:6px;margin:15px 0 4px}
+.kb>div{display:flex;gap:6px}
+.kb button{height:46px;flex:1 1 0;min-width:0;border:0;border-radius:8px;background:#23272d;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);font-weight:650;font-size:14px;color:#7f8690;padding:0 4px;cursor:default}
+.kb button.u{color:#fff;background:#38404c;cursor:pointer}
+.kb button.u:hover{background:#465163}
+.kb button.on{background:var(--bl)!important;color:#fff}
+.kb .w2{flex-grow:2}.kb .w6{flex-grow:6}
+.ms{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.ms button{flex:1 1 90px;white-space:nowrap;padding:0 8px;height:42px;border:0;border-radius:8px;background:#38404c;font-weight:600;font-size:14px}
+.ms button:hover{background:#465163}
+.ms button.on{background:var(--bl)}
+.klist{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.klist td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top;color:var(--dim)}
+.klist td:first-child{width:34%;white-space:nowrap}
+.sup{margin-top:14px;color:var(--dim);font-size:15px}
+.sup a{color:#8cc4ff;font-weight:600}
+
+@media (max-width:719px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .nav{display:none}.pickl{display:block}
+  .pane{padding:17px 13px 13px}.pane h1{font-size:24px}
+  .top{flex-wrap:wrap;gap:9px 11px}.find{order:3;flex:1 0 100%;max-width:none}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .vp{height:400px}
+  .set{grid-template-columns:minmax(0,1fr);gap:4px;padding:7px 8px}
+  .sgrid{grid-template-columns:104px minmax(0,1fr)}.side button,.side span{padding:6px 5px;font-size:11.5px;white-space:nowrap}.cont .row .sf{white-space:nowrap;overflow:hidden}.vh .f.w{min-width:0;flex:0 1 auto;overflow:hidden}.vh .k{padding:4px 0;gap:3px}.vh .k .kbd{padding:3px 7px}
+  .kb,.kb>div{gap:4px}.kb button{height:40px;font-size:11px;padding:0}.klist td{display:block;width:auto!important}.klist td+td{border:0;padding-top:0}
+  .task{grid-template-columns:26px minmax(0,1fr)}.task .do{grid-column:2;justify-self:start}
+  .done{flex-wrap:wrap}
+  .stp{grid-template-columns:18px minmax(0,1fr)}.stp .pb,.stp .x{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a class="logo" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=docs_logo" target="_top" aria-label="Brushaboo on Superhive">Brush<i>aboo</i></a><span class="ver">Documentation, v1.0.0</span>
+    <div class="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="text" placeholder="What do you need help with?" autocomplete="off" spellcheck="false" aria-label="Search the documentation"><div class="res" id="res" hidden></div></div>
+  </header>
+  <select class="pickl" id="pick" aria-label="Choose a lesson"></select>
+  <div class="main"><nav class="nav" id="nav" aria-label="Lessons"></nav><main class="pane" id="pane"></main></div>
+</div>
+<script src="../img/demo.js"></script>
+<script src="../img/tp.js"></script>
+<script>
+window.ALPHAS = ["studio_alphas_crack_burst", "studio_alphas_hairline_cracks", "studio_alphas_split_crack", "studio_alphas_bricks", "studio_alphas_dot_grid", "studio_alphas_knurl", "studio_alphas_waves", "studio_alphas_hex_bolt", "studio_alphas_rivet_ring", "studio_alphas_rivet_row", "studio_alphas_round_rivet", "studio_alphas_dragon_scales", "studio_alphas_fine_scales", "studio_alphas_fish_scales", "studio_alphas_hex_plates", "studio_alphas_cross_stitch", "studio_alphas_dashed_seam", "studio_alphas_slanted_stitch", "studio_alphas_zigzag_stitch"];
+(function () {
+"use strict";
+/* The practice popup: Brushaboo 1.0.0's behaviour (operator.py modal, overlay.py layout) on the real baked previews.
+   new Popup(host, {libs, mode, set, on(name, detail)}) */
+var IMG = "../img/", KEYED = null;           // KEYED: the popup the keyboard talks to
+var BR = { S: window.BP.brushes.map(function (b) { return { n: b.n, s: b.s, lib: b.lib === "Essentials" ? "" : b.lib, sub: b.sub, tab: b.lib === "Essentials" ? b.tab : "", f: b.f, u: IMG + "spr/" + b.s + ".webp" }; }) };
+(function () {
+  var sub = {}; BR.S.forEach(function (b) { sub[b.s] = b.sub; });
+  var CAT = { Clone: "Utilities", Fill: "Utilities", Mask: "Utilities", "Erase Hard": "Erase", "Erase Hard Pressure": "Erase", "Erase Soft": "Erase", "Erase Pixel Art": "Pixel Art", "Paint Pixel Art": "Pixel Art" };
+  BR.T = window.BPT.map(function (b) { var e = b.lib === "Essentials"; return { n: b.n, s: b.s, lib: e ? "" : b.lib, sub: e ? "" : sub[b.s] || "", tab: e ? CAT[b.n] || "Basic" : "", f: b.f, u: IMG + "tp/" + b.s + ".webp" }; });
+  ["S", "T"].forEach(function (m) { BR[m].sort(function (a, b) { return a.n.toLowerCase() < b.n.toLowerCase() ? -1 : 1; }); });
+})();
+var TABS = { S: ["General", "Paint", "Simulation"], T: ["Basic", "Erase", "Pixel Art", "Utilities"] };
+var DEF = { tile: 96, cols: 8, rows: 5, alpha: .9, names: true, recent: true, animate: "ALL", fps: 24, hold: .8, kind: "ANIMATION" };
+var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var SVG = {
+  menu: '<svg viewBox="0 0 16 16"><path d="M2.500 4h11M2.500 8h11M2.500 12h11"/></svg>', find: '<svg viewBox="0 0 16 16"><circle cx="6.600" cy="6.600" r="4.400"/><path d="M10 10l4 4"/></svg>',
+  info: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.300"/><path d="M8 7.300v3.900M8 4.700v.1"/></svg>', gear: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.300"/><path d="M8 1.600v2.200M8 12.200v2.200M1.600 8h2.200M12.200 8h2.200M3.500 3.500 5 5M11 11l1.500 1.500M3.500 12.500 5 11M11 5l1.500-1.500"/></svg>',
+  mark: '<svg viewBox="0 0 16 16"><path d="M4.500 2.500h7v11L8 10.600l-3.500 2.900z"/></svg>', tick: '<svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></svg>'
+};
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (tag === "button") e.type = "button"; return e; }
+var SHEET = {}; function sheet(u) { if (!SHEET[u]) { SHEET[u] = new Image(); SHEET[u].src = u; } return SHEET[u]; }
+var MEAS = document.createElement("canvas").getContext("2d");
+function fit(n, w) { MEAS.font = "500 11.5px Inter, sans-serif"; if (MEAS.measureText(n).width <= w) return n; var a = Math.ceil(n.length / 2), b = n.length - a; while (a + b > 2) { if (a >= b) a--; else b--; var t = n.slice(0, a) + "..." + n.slice(n.length - b); if (MEAS.measureText(t).width <= w) return t; } return n.slice(0, 1) + "..."; }
+
+function Popup(host, o) {
+  var P = this, on = o.on || function () {}, set = P.set = Object.assign({}, DEF, o.set || {}), libs = !!o.libs;
+  var st = P.st = { open: false, mode: o.mode || "S", q: "", tab: "", lib: "", sub: "", view: "", rc: false, top: 0, hov: -1, colW: 0, dx: 0, dy: 0, fold: {}, hide: Object.assign({}, o.hide), act: { S: "essentials_draw", T: "essentials_paint_hard" }, rec: { S: ["essentials_draw"], T: ["essentials_paint_hard"] }, marks: {}, cq: "", typed: false };
+  host.classList.add("vp"); host.innerHTML = "";
+  var vh = el("div", "vh"), modeB = el("button", "f"), nameF = el("span", "f w"), keyB = el("button", "k", '<span class="kbd">Alt</span>+<span class="kbd">B</span>'), msg = el("div", "vmsg");
+  modeB.setAttribute("aria-label", "Mode"); keyB.setAttribute("aria-label", "Press Alt+B"); vh.append(modeB, nameF, keyB); host.append(vh, msg);
+  var pop = el("div", "pop"), menu = null, bset = null, toastE = null, toastT = 0, cv = null, tiles = [], L = {}, tipT = 0; pop.hidden = true; host.append(pop);
+  P.els = { mode: modeB, key: keyB, pop: pop };
+
+  function brushes() { return BR[st.mode]; }
+  function by(s) { return brushes().find(function (b) { return b.s === s; }); }
+  function mk(b) { return st.mode + b.s; }
+  function items() {
+    var a = brushes().filter(function (b) { return libs || !b.lib; });
+    if (st.view === "rec") a = st.rec[st.mode].map(by).filter(Boolean);
+    else if (st.view === "bm") a = a.filter(function (b) { return st.marks[mk(b)]; });
+    else if (st.lib) a = a.filter(function (b) { return b.lib === st.lib && (!st.sub || b.sub === st.sub); });
+    else if (st.tab) a = a.filter(function (b) { return b.tab === st.tab; });
+    if (st.q) { var q = st.q.toLowerCase(); a = a.filter(function (b) { return b.n.toLowerCase().indexOf(q) >= 0; }); }
+    return a;
+  }
+  P.items = items;
+  function shownTabs() {
+    var t = TABS[st.mode].filter(function (x) { return !st.hide[x]; });
+    if (st.rc && !libs) { var used = {}; st.rec[st.mode].forEach(function (s) { var b = by(s); if (b) used[b.tab] = 1; }); t = t.filter(function (x) { return used[x]; }); }
+    return [""].concat(t);
+  }
+  function hdr(flash) {
+    modeB.textContent = (st.mode === "S" ? "Sculpt Mode" : "Texture Paint") + " ▾"; var b = by(st.act[st.mode]); nameF.textContent = b ? b.n : "";
+    if (flash) { nameF.classList.remove("new"); void nameF.offsetWidth; nameF.classList.add("new"); }
+  }
+  function idle() {
+    msg.innerHTML = ""; var p = el("p", "", o.idle || "Press <b>Alt+B</b> on your keyboard, or click the keys."), k = el("button", "k2", '<span class="kbd">Alt</span>+<span class="kbd">B</span>'); k.setAttribute("aria-label", "Press Alt+B"); k.onclick = function () { P.toggle(); }; msg.append(k, p); P.els.key2 = k;
+  }
+  P.toast = function (t) { if (toastE) toastE.remove(); toastE = el("div", "toast"); toastE.textContent = t; toastE.setAttribute("role", "status"); host.append(toastE); clearTimeout(toastT); toastT = setTimeout(function () { if (toastE) toastE.remove(); toastE = null; }, 3600); };
+
+  /* ---------- layout, like overlay.layout(): columns shrink until they fit, then the rows ---------- */
+  function layout() {
+    var W = host.clientWidth, H = host.clientHeight - 36, bars = 30 + (set.recent ? 31 : 5), gap = 6, nm = set.names ? 23 : 0;
+    var cw = libs ? Math.max(86, st.colW || (W < 460 ? 98 : 134)) : 0, maxT = Math.min(W - 24 - cw, H - bars - nm - 48), t = Math.max(48, Math.min(W < 340 && set.tile === 96 ? 86 : set.tile, maxT)), room = W - 16 - 12 - cw - (libs ? 8 : 0);
+    var cols = Math.max(1, Math.min(set.cols, Math.floor((room + gap) / (t + gap)))), step = t + nm + gap, gx = 6 + cw + (libs ? 8 : 0), w = Math.max(gx + cols * (t + gap) - gap + 9, Math.min(W - 16, 300));
+    /* tabs that do not fit beside the search go on rows below, like flow_bar() */
+    var lim = w - 10 - 28 - (libs ? 2 : 3) * 28 - Math.min(120, w * .3) - 20, x = 0, tr = [[]]; MEAS.font = "600 13px Inter, sans-serif";
+    shownTabs().forEach(function (k) { var tw = MEAS.measureText(k || "All").width + 20; if (x + tw > lim && x > 0) { tr.push([]); x = 0; lim = w - 12; } tr[tr.length - 1].push(k); x += tw; });
+    bars += (tr.length - 1) * 25; var rows = Math.max(1, Math.min(set.rows, Math.floor((H - bars - 18) / step)));
+    var gw = cols * (t + gap) - gap; L = { t: t, cols: cols, rows: rows, step: step, nm: nm, gap: gap, bars: bars, cw: cw, gx: gx, gw: gw, gh: rows * step - gap, tr: tr, w: w };
+    L.h = bars + L.gh + 7;
+    st.dx = Math.max(0, Math.min(W - L.w - 16, st.dx)); st.dy = Math.max(0, Math.min(H - L.h - 14, st.dy));
+    pop.style.cssText = "left:" + (8 + st.dx) + "px;top:" + (36 + 8 + st.dy) + "px;width:" + L.w + "px;height:" + L.h + "px;--a:" + set.alpha;
+  }
+  function btn(cls, html, label, fn) { var b = el("button", cls, html); b.setAttribute("aria-label", label); b.title = label; b.onclick = function (e) { e.stopPropagation(); fn(e); }; return b; }
+
+  function render() {
+    if (!st.open) return; layout(); pop.innerHTML = ""; tiles = [];
+    var bar = el("div", "pbar"), tb = el("div", "ptabs"), E = P.els; E.bar = bar;
+    E.menu = btn("ic", SVG.menu, "Library and catalogs", catMenu); bar.append(E.menu); E.tabs = {};
+    L.tr.forEach(function (r, i) { var to = tb; if (i) { to = el("div", "ptabs ptr"); to.style.top = (30 + (i - 1) * 25) + "px"; pop.append(to); } r.forEach(function (t) { var b = el("button", "pt" + (!st.view && !st.lib && st.tab === t ? " on" : ""), t || "All"); b.onclick = function () { P.tab(t); }; E.tabs[t] = b; to.append(b); }); }); bar.append(tb);
+    var sr = el("button", "psr" + (st.q || st.typed ? " ty" : ""), SVG.find); sr.append(st.q || "Search"); sr.setAttribute("aria-label", "Search: " + (st.q || "type to search")); sr.onclick = function () { st.typed = true; host.focus({ preventScroll: true }); render(); }; E.search = sr; bar.append(sr);
+    if (!libs) { E.bmview = btn("ic" + (st.view === "bm" ? " on" : ""), SVG.mark, "Bookmarks", P.bmview); bar.append(E.bmview); }
+    E.info = btn("ic", SVG.info, "Open the documentation", function () { P.toast("In Blender this button opens the page you are reading."); on("info"); });
+    E.gear = btn("ic", SVG.gear, "Open Brushaboo's preferences", function () { P.close(); P.toast("In Blender this opens Brushaboo's preferences."); on("gear"); }); bar.append(E.info, E.gear); pop.append(bar); dragBar(bar);
+    if (set.recent) { var rc = el("div", "prec"); rc.style.top = (34 + (L.tr.length - 1) * 25) + "px"; E.reccat = el("button", st.rc ? "on" : "", host.clientWidth < 420 ? "Recent Cat." : "Recent Categories"); E.reccat.onclick = P.reccat; E.recent = el("button", st.view === "rec" ? "on" : "", "Recent Brushes"); E.recent.onclick = P.recent; rc.append(E.reccat, E.recent); pop.append(rc); }
+    if (libs) column(E);
+    var g = E.grid = el("div", "pgd"); g.style.cssText = "left:" + L.gx + "px;top:" + L.bars + "px;width:" + (L.w - L.gx - 7) + "px;height:" + L.gh + "px"; pop.append(g);
+    var a = items(), tot = Math.ceil(a.length / L.cols); st.top = Math.max(0, Math.min(st.top, tot - L.rows)); L.total = tot;
+    cv = el("canvas"); var d = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(L.gw * d); cv.height = Math.round(L.gh * d); cv.style.width = L.gw + "px"; cv.style.height = L.gh + "px"; cv.d = d; g.append(cv);
+    if (!a.length) g.append(el("div", "pemp", st.view === "bm" ? "No bookmarks yet. Rest on a preview and click its bookmark." : "No " + (st.mode === "S" ? "sculpt" : "texture paint") + " brushes match"));
+    for (var i = st.top * L.cols; i < Math.min(a.length, (st.top + L.rows) * L.cols); i++) tile(g, a[i], i - st.top * L.cols);
+    if (tot > L.rows) { var sb = el("div", "psb"); sb.style.height = Math.max(24, L.gh * L.rows / tot) + "px"; sb.style.top = (L.bars + (L.gh - Math.max(24, L.gh * L.rows / tot)) * st.top / (tot - L.rows)) + "px"; pop.append(sb); }
+    P.last = 0; paint(performance.now(), true); run(); if (P.after) P.after();
+  }
+  P.render = render;
+  function tile(g, b, k) {
+    var x = (k % L.cols) * (L.t + L.gap), y = Math.floor(k / L.cols) * L.step, t = el("button", "tile" + (b.s === st.act[st.mode] ? " act" : "") + (st.marks[mk(b)] ? " mk" : ""));
+    t.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + L.t + "px;height:" + (L.t + L.nm) + "px"; t.setAttribute("aria-label", b.n); t.b = b; t.x = x; t.y = y + L.nm;
+    if (L.nm) { var n = el("span", "nm"); n.textContent = fit(b.n, L.t - 10); t.append(n); }
+    var m = el("span", "bmk", SVG.mark); m.style.top = (L.nm + 5) + "px"; t.append(m); t.m = m;
+    t.onclick = function (e) { if (e.target.closest(".bmk")) { P.mark(b.s); return; } P.pick(b.s); };
+    t.onpointerenter = function (e) { if (e.pointerType === "touch") return; st.hov = tiles.indexOf(t); clearTimeout(tipT); tipT = setTimeout(function () { if (!t.isConnected || t.querySelector(".tip")) return; var p = el("span", "tip"); p.textContent = b.n; t.append(p); on("rest", b); }, 500); };
+    t.onpointerleave = function () { st.hov = -1; clearTimeout(tipT); var p = t.querySelector(".tip"); if (p) p.remove(); };
+    t.oncontextmenu = function (e) { e.preventDefault(); e.stopPropagation(); P.settings(b.s); };
+    tiles.push(t); g.append(t);
+  }
+  P.tile = function (s) { return tiles.find(function (t) { return t.b.s === s; }); }; P.tiles = function () { return tiles; };
+  P.reveal = function (s) { var i = items().findIndex(function (b) { return b.s === s; }); if (i < 0) return null; var r = Math.floor(i / L.cols); if (r < st.top || r >= st.top + L.rows) { st.top = r; render(); } return P.tile(s); };
+
+  function column(E) {
+    var c = el("div", "pcol"), q = el("div", "csr"), i = el("input"); c.style.cssText = "top:" + L.bars + "px;width:" + L.cw + "px;height:" + L.gh + "px;overflow:hidden"; i.placeholder = "Search"; i.value = st.cq; i.setAttribute("aria-label", "Search the libraries");
+    i.oninput = function () { st.cq = i.value; rows(); on("colsearch", st.cq); }; i.onkeydown = function (e) { e.stopPropagation(); if (e.key === "Escape") { if (i.value) { i.value = st.cq = ""; rows(); } else i.blur(); } };
+    E.colsearch = i; E.bmview = btn(st.view === "bm" ? "on" : "", SVG.mark, "Bookmarks", P.bmview); q.append(i, E.bmview); c.append(q); var list = el("div"); c.append(list); pop.append(c); E.rows = {};
+    var dv = E.divider = el("div", "pdv"); dv.style.cssText = "left:" + (L.gx - 9) + "px;top:" + L.bars + "px;height:" + L.gh + "px"; pop.append(dv);
+    dv.onpointerdown = function (e) { e.preventDefault(); e.stopPropagation(); var x0 = e.clientX, w0 = L.cw; dv.setPointerCapture(e.pointerId); dv.onpointermove = function (m) { st.colW = Math.max(86, Math.min(host.clientWidth * .5, w0 + m.clientX - x0)); c.style.width = st.colW + "px"; dv.style.left = (st.colW + 5) + "px"; }; dv.onpointerup = function () { dv.onpointermove = dv.onpointerup = null; render(); on("divider"); }; };
+    function rows() {
+      list.innerHTML = ""; var all = brushes(), names = []; all.forEach(function (b) { if (b.lib && names.indexOf(b.lib) < 0) names.push(b.lib); }); var used = {}; st.rec[st.mode].forEach(function (s) { var b = by(s); if (b && b.lib) used[b.sub] = used[b.lib] = 1; });
+      if (st.view === "bm" || st.view === "rec") { var h = el("button", "crow l on", st.view === "bm" ? "Bookmarks" : "Recent Brushes"); list.append(h); return; }
+      names.forEach(function (n) {
+        var subs = []; all.forEach(function (b) { if (b.lib === n && subs.indexOf(b.sub) < 0) subs.push(b.sub); }); subs.sort(); if (st.rc) { if (!used[n]) return; subs = subs.filter(function (s) { return used[s]; }); }
+        if (st.cq) subs = subs.filter(function (s) { return s.toLowerCase().indexOf(st.cq.toLowerCase()) >= 0; }); var open = st.fold[n] || !!st.cq;
+        var r = el("button", "crow l" + (st.lib === n && !st.sub ? " on" : ""), "<i>" + (open ? "▼" : "▶") + "</i>"); r.append(n); r.onclick = function (e) { if (e.target.tagName === "I") { st.fold[n] = !st.fold[n]; rows(); return; } P.lib(n, ""); }; E.rows[n] = r; list.append(r);
+        if (open) subs.forEach(function (s) { var k = el("button", "crow s" + (st.lib === n && st.sub === s ? " on" : "")); k.textContent = s; k.onclick = function () { P.lib(n, s); }; E.rows[s] = k; list.append(k); });
+      });
+      if (!list.children.length) list.append(el("div", "pemp", st.rc ? "No recent categories yet" : "No matches"));
+    }
+    rows();
+  }
+
+  /* ---------- drawing the previews: one canvas, only while the popup is open and on screen ---------- */
+  function frameOf(b, now, k) { var kind = set.kind, still = kind !== "ANIMATION" || set.animate === "NONE" || REDUCE || (set.animate === "HOVER" && k !== st.hov); if (still) return b.f - 1; return Math.min(b.f - 1, Math.floor(now / 1000 * set.fps) % Math.round(b.f + set.hold * set.fps)); }
+  function paint(now, force) {
+    if (!cv) return; var g = cv.getContext("2d"), d = cv.d; g.setTransform(d, 0, 0, d, 0, 0);
+    tiles.forEach(function (t, k) {
+      var b = t.b, al = set.kind === "ALPHA" && b.lib ? window.ALPHAS.indexOf(b.s) : -1, im = sheet(al >= 0 ? IMG + "alphas.webp" : b.u), ok = im.complete && im.naturalWidth, f = al >= 0 ? al : frameOf(b, now, k), key = ok ? f + "," + al : "w"; if (!force && t.k === key) return; t.k = key;
+      g.fillStyle = "#232323"; g.fillRect(t.x, t.y, L.t, L.t); if (!ok) return; if (al >= 0) { var q = im.naturalWidth; g.drawImage(im, 0, f * q, q, q, t.x, t.y, L.t, L.t); } else { var h = im.naturalHeight; g.drawImage(im, f * h, 0, h, h, t.x, t.y, L.t, L.t); }
+    });
+  }
+  var raf = 0, vis = false; P.last = 0;
+  function loop(now) { raf = 0; if (!st.open || !vis || document.hidden || !host.isConnected) return; if (now - P.last >= 1000 / Math.min(60, Math.max(4, set.fps)) - 4) { P.last = now; paint(now); } raf = requestAnimationFrame(loop); }
+  function run() { if (!raf && st.open && vis && !document.hidden) raf = requestAnimationFrame(loop); }
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; run(); }).observe(host); else vis = true; document.addEventListener("visibilitychange", run);
+  if (window.ResizeObserver) { var lw = 0; new ResizeObserver(function () { if (host.clientWidth && host.clientWidth !== lw) { lw = host.clientWidth; render(); } }).observe(host); }
+
+  /* ---------- what you can do ---------- */
+  P.open = function () { if (st.open) return; shut(); st.open = true; st.q = ""; st.typed = false; st.hov = -1; msg.hidden = true; pop.hidden = false; layout(); var i = items().findIndex(function (b) { return b.s === st.act[st.mode]; }); st.top = i < 0 ? 0 : Math.max(0, Math.floor(i / L.cols) - (L.rows > 1 ? 1 : 0)); render(); on("open"); };
+  P.close = function (why) { shut(); if (!st.open) return; st.open = false; pop.hidden = true; msg.hidden = false; clearTimeout(tipT); on("close", why); if (P.after) P.after(); };
+  P.toggle = function () { keyB.classList.add("dn"); setTimeout(function () { keyB.classList.remove("dn"); }, 160); if (st.open) P.close("key"); else P.open(); };
+  P.pick = function (s) { var b = by(s); if (!b) return; st.act[st.mode] = s; st.rec[st.mode] = [s].concat(st.rec[st.mode].filter(function (x) { return x !== s; })).slice(0, 24); P.close("pick"); hdr(true); on("pick", b); };
+  P.search = function (q) { st.q = q; st.top = 0; st.hov = -1; render(); on("search", q); };
+  P.tab = function (t, wheel) { st.view = ""; st.lib = st.sub = ""; st.tab = t; st.top = 0; render(); on("tab", t); if (wheel) on("ctrlwheel", t); };
+  P.stepTab = function (d) { var k = shownTabs(), i = k.indexOf(st.lib || st.view ? "" : st.tab) + d; if (i >= 0 && i < k.length) P.tab(k[i], true); };
+  P.lib = function (n, s) { st.view = ""; st.lib = n; st.sub = s; st.fold[n] = true; st.top = 0; render(); on("lib", { lib: n, sub: s }); };
+  P.recent = function () { st.view = st.view === "rec" ? "" : "rec"; st.rc = false; st.q = ""; st.top = 0; render(); on("recent", st.view === "rec"); };
+  P.reccat = function () { st.rc = !st.rc; if (st.view === "rec") st.view = ""; if (st.rc && !libs && st.tab && shownTabs().indexOf(st.tab) < 0) st.tab = ""; render(); on("reccat", st.rc); };
+  P.mark = function (s) { var b = by(s), k = mk(b); st.marks[k] = !st.marks[k]; render(); on("mark", { b: b, on: st.marks[k] }); };
+  P.bmview = function () { st.view = st.view === "bm" ? "" : "bm"; st.q = ""; st.top = 0; render(); on("bmview", st.view === "bm"); };
+  P.scroll = function (d) { var t = Math.max(0, Math.min(L.total - L.rows, st.top + d)); if (t === st.top) return false; st.top = t; st.hov = -1; render(); on("scroll"); return true; };
+  P.mode = function (m) { shut(); P.close(); st.mode = m; st.tab = st.lib = st.sub = st.view = ""; hdr(true); on("mode", m); };
+  P.setAll = function (v) { Object.assign(set, v); render(); };
+  P.settings = function (s) {
+    var b = by(s); if (!b) return; if (bset) bset.remove(); bset = el("div", "bset"); var r = el("div", "r"), x = P.tile(s); r.append(b.n); var rb = el("button", "", "↻"); rb.setAttribute("aria-label", "Render this preview again"); rb.title = "Render this preview again"; r.append(rb); bset.append(r);
+    [["Size", "100 px", 34], ["Strength", "0.500", 50]].forEach(function (f) { var l = el("label", "", f[0] + "<em>" + f[1] + "</em>"); l.style.setProperty("--k", f[2] + "%"); bset.append(l); }); bset.append(el("div", "c", "Stroke, Falloff, Texture, Cursor<br>and Blender's other brush panels"));
+    var hx = x ? x.x + L.gx + st.dx + 30 : 40, hy = x ? x.y + L.bars + st.dy + 60 : 60; bset.style.left = Math.max(8, Math.min(host.clientWidth - 244, hx)) + "px"; bset.style.top = Math.max(44, Math.min(host.clientHeight - 178, hy)) + "px"; host.append(bset); P.els.rebake = rb;
+    rb.onclick = function () { P.toast("Rendering " + b.n + " again in the background."); on("rebake", b); }; on("settings", b); if (P.after) P.after();
+  };
+  function shut() { var had = !!(menu || bset); if (menu) menu.remove(); if (bset) { bset.remove(); bset = null; on("settingsclosed"); } menu = null; return had; }
+  P.shut = shut;
+  function catMenu() {
+    if (menu) { shut(); return; } menu = el("div", "vmenu"); menu.style.cssText = "left:" + (12 + st.dx) + "px;top:" + (76 + st.dy) + "px"; menu.append(el("div", "h", "Catalogs shown as tabs"));
+    TABS[st.mode].forEach(function (t) { var b = el("button", "", '<i class="' + (st.hide[t] ? "" : "c") + '">' + (st.hide[t] ? "" : "✓") + "</i>" + t); b.onclick = function (e) { e.stopPropagation(); st.hide[t] = !st.hide[t]; if (st.tab === t) st.tab = ""; render(); shut(); catMenu(); on("catalogs"); }; menu.append(b); }); host.append(menu); on("menu");
+  }
+  modeB.onclick = function (e) { e.stopPropagation(); if (menu) { shut(); return; } P.close(); menu = el("div", "vmenu"); menu.style.cssText = "left:8px;top:36px"; [["S", "Sculpt Mode"], ["T", "Texture Paint"]].forEach(function (m) { var b = el("button", "", m[1]); if (st.mode === m[0]) b.setAttribute("aria-current", "true"); b.onclick = function (x) { x.stopPropagation(); P.mode(m[0]); }; menu.append(b); P.els["mode" + m[0]] = b; }); host.append(menu); on("modemenu"); if (P.after) P.after(); };
+  keyB.onclick = function () { P.toggle(); };
+
+  /* the top bar drags the popup */
+  function dragBar(bar) { bar.onpointerdown = function (e) { if (e.button || e.target.closest("button")) return; e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add("dg"); var x = e.clientX - st.dx, y = e.clientY - st.dy, mv = false; bar.onpointermove = function (m) { st.dx = m.clientX - x; st.dy = m.clientY - y; layout(); mv = true; }; bar.onpointerup = bar.onpointercancel = function () { bar.onpointermove = bar.onpointerup = bar.onpointercancel = null; bar.classList.remove("dg"); if (mv) on("move"); }; }; }
+  P.moveTo = function (dx, dy) { st.dx = dx; st.dy = dy; layout(); on("move"); };
+  /* wheel: only over the open popup, and only when it can scroll, so the page itself still scrolls */
+  pop.addEventListener("wheel", function (e) { var d = e.deltaY > 0 ? 1 : -1; if (e.ctrlKey) { e.preventDefault(); P.stepTab(d); return; } if (P.scroll(d)) e.preventDefault(); }, { passive: false });
+  /* middle mouse drag scrolls */
+  pop.addEventListener("pointerdown", function (e) { if (e.button !== 1) return; e.preventDefault(); var y = e.clientY, t0 = st.top, mv = function (m) { var t = Math.max(0, Math.min(L.total - L.rows, t0 - Math.round((m.clientY - y) / L.step))); if (t !== st.top) { st.top = t; render(); on("scroll"); } }, up = function () { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); }; window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); });
+  pop.addEventListener("mousedown", function (e) { if (e.button === 1) e.preventDefault(); });
+  host.addEventListener("pointerdown", function (e) { KEYED = P; if (bset && !e.target.closest(".bset")) { shut(); return; } if (menu && !e.target.closest(".vmenu") && !e.target.closest(".vh")) shut(); if (st.open && !e.button && !e.target.closest(".pop,.vmenu,.bset,.vh")) P.close("outside"); });
+  host.addEventListener("contextmenu", function (e) { e.preventDefault(); }); host.tabIndex = -1; host.style.outline = "none";
+
+  P.key = function (e) {
+    if (e.altKey && e.code === "KeyB") { e.preventDefault(); if (!e.repeat) P.toggle(); return; }
+    if (e.key === "Escape" && (menu || bset)) { e.preventDefault(); shut(); return; }
+    if (st.open && e.ctrlKey && e.key === "Backspace") { e.preventDefault(); if (st.q) P.search(""); return; }
+    if (!st.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { e.preventDefault(); if (st.q) { P.search(""); on("clear"); } else P.close("esc"); return; }
+    if (e.key === "Enter") { var f = document.activeElement; if (f && f.closest && f.closest(".pop") && f.tagName === "BUTTON" && !st.q) return; e.preventDefault(); var a = items(), h = st.hov >= 0 && tiles[st.hov] ? tiles[st.hov].b : a[0]; if (h) { on("enter", h); P.pick(h.s); } return; }
+    if (e.key === "Backspace") { if (st.q) { e.preventDefault(); P.search(st.q.slice(0, -1)); } return; }
+    if (e.key.length === 1 && (e.key !== " " || st.q)) { e.preventDefault(); st.typed = true; P.search(st.q + e.key); }
+  };
+  P.type = function (txt, then) { if (!st.open) P.open(); P.search(""); var i = 0; (function n() { if (!st.open) return; P.search(txt.slice(0, ++i)); if (i < txt.length) setTimeout(n, 130); else if (then) then(); })(); };
+  hdr(); idle();
+}
+document.addEventListener("keydown", function (e) { var t = e.target; if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if (KEYED) KEYED.key(e); });
+
+/* The lessons.  Every fact here was read from Brushaboo 1.0.0's code or tested in Blender 5.2 (see ../README.md).
+   Owner rule: no hyphens or dashes in any visible text. */
+var K = function (k) { return k.split("+").map(function (x) { return '<span class="kbd">' + x + "</span>"; }).join(" + "); };
+var GO = function (id, text, extra) { return '<button type="button" class="lk" data-go="' + id + '"' + (extra ? ' data-x="' + extra + '"' : "") + ">" + text + "</button>"; };
+function note(root, title, html, clip) {
+  var d = el("details", "", ""), s = el("summary"); s.textContent = title; var b = el("div", "in", html); d.append(s, b);
+  if (clip) d.addEventListener("toggle", function () {
+    var v = b.querySelector("video"); if (d.open && !v) { v = el("video"); v.muted = v.loop = v.playsInline = v.controls = true; v.preload = "none"; v.poster = "../clips/" + clip + ".jpg"; v.src = "../clips/" + clip + ".mp4"; v.setAttribute("aria-label", "Recording: " + title); b.append(v); }
+    if (v) { if (d.open) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }
+  });
+  root.append(d); return d;
+}
+function notes(root) { var n = el("div", "notes"); root.append(n); return n; }
+
+/* ---------- a small file dialog and window for the simulated Blender ---------- */
+function win(title) { var w = el("div", "swin"), t = el("div", "t"); t.textContent = title; w.append(t); return w; }
+function menubar(on, fn) { var b = el("div", "sbar"); ["File", "Edit", "Render", "Window", "Help"].forEach(function (m) { var x = el(m === "Edit" ? "button" : "span", m === "Edit" && on ? "on" : ""); x.textContent = m; if (m === "Edit") { x.onclick = fn; x.className += " edit"; } b.append(x); }); return b; }
+function files(list, fn) { var c = el("div", "files"); list.forEach(function (f) { var b = el("button", "", '<i class="fi ' + (f[1] || "") + '"></i>'); b.append(f[0]); b.dataset.f = f[0]; b.onclick = function () { fn(f[0], f[2]); }; c.append(b); }); return c; }
+
+var LESSONS = [
+/* ==================================================================== 1 */
+{ id: "install", g: "Start here", t: "Install the addon", kw: "zip download enable setup get extensions disk update",
+  lead: "Do it once here, then do the same in Blender. You need Blender 5.2 or newer.",
+  build: function (r, A) {
+    var sim = el("div", "sim"), stage = 0;
+    A.tasks([
+      { k: "edit", b: "Open Edit, then Preferences", d: "Click Edit in the bar at the top.", at: function () { return sim.querySelector(".pref") || sim.querySelector(".edit"); }, auto: function () { step(2); A.hit("edit"); } },
+      { k: "ext", b: "Click Get Extensions", d: "It is in the list on the left.", at: function () { return sim.querySelector(".gx"); }, auto: function () { step(3); A.hit("ext"); } },
+      { k: "disk", b: "Click the small arrow, then Install from Disk", d: "The arrow is in the top right corner of the window.", at: function () { return sim.querySelector(".ifd") || sim.querySelector(".arr"); }, auto: function () { step(5); A.hit("disk"); } },
+      { k: "zip", b: "Pick the Brushaboo .zip file", d: "Keep it zipped. Blender opens it for you.", at: function () { return sim.querySelector('[data-f="brushaboo 1.0.0.zip"]'); }, auto: function () { step(6); A.hit("zip"); } }
+    ]);
+    r.append(sim);
+    function step(n) {
+      stage = n; sim.innerHTML = ""; sim.append(menubar(n === 1, function () { step(stage === 1 ? 0 : 1); }));
+      if (n < 2) { var e = el("p", "vmsg"); e.style.position = "static"; e.style.minHeight = "200px"; e.textContent = n ? "" : "A practice Blender. Nothing here touches your real one."; sim.append(e); }
+      if (n === 1) { var m = el("div", "menu2"); m.style.cssText = "left:58px;top:36px"; m.append(el("span", "", "Undo"), el("span", "", "Redo"), el("span", "", "Menu Search")); var p = el("button", "pref"); p.textContent = "Preferences..."; p.onclick = function () { step(2); A.hit("edit"); }; m.append(p); sim.append(m); }
+      if (n >= 2) {
+        var w = win("Preferences"), g = el("div", "sgrid"), s = el("div", "side"), c = el("div", "cont"); ["Interface", "Viewport", "Lights", "Editing", "Animation"].forEach(function (x) { s.append(el("span", "", x)); }); var x = el("button", "gx" + (n > 2 ? " on" : "")); x.textContent = "Get Extensions"; x.onclick = function () { step(3); A.hit("ext"); }; s.append(x); g.append(s, c); w.append(g); sim.append(w);
+        if (n > 2) { var row = el("div", "row", '<span class="sf">Search Extensions</span>'), a = el("button", "arr"); a.textContent = "▾"; a.setAttribute("aria-label", "Extension settings"); a.onclick = function () { step(stage === 4 ? 3 : 4); }; row.append(a); c.append(row); }
+        if (n === 4) { var q = el("div", "menu2"); q.style.cssText = "right:11px;top:41px"; q.append(el("span", "", "Install Available Updates")); var i = el("button", "ifd"); i.textContent = "Install from Disk..."; i.onclick = function () { step(5); A.hit("disk"); }; q.append(i); c.append(q); }
+        if (n === 5) { c.innerHTML = '<b>Install from Disk</b>'; c.append(files([["old projects", ""], ["brushaboo 1.0.0.zip", "z", 1], ["render.png", "p"]], function (f, ok) { if (ok) { step(6); A.hit("zip"); } else A.say("That is not the addon. Pick the .zip you downloaded."); })); }
+        if (n === 6) c.append(el("p", "good", "✓ Brushaboo is installed and turned on."), el("p", "warn", "One thing is missing: a Preview Folder. That is the next lesson."));
+      }
+      A.mark();
+    }
+    step(0);
+    var N = notes(r);
+    note(N, "Updating to a newer version", "<p>Install the new .zip the same way. Your settings and previews stay in your Preview Folder.</p>");
+    note(N, "It does not show up", "<ul><li>Check that you run Blender 5.2 or newer.</li><li>Pick the .zip itself, not a file from inside it.</li><li>In Preferences, search the addon list for Brushaboo and make sure it is ticked.</li></ul>");
+  } },
+/* ==================================================================== 2 */
+{ id: "folder", g: "Start here", t: "Set the Preview Folder", kw: "cache required error settings json backup new computer move folder red",
+  lead: "Brushaboo needs one folder of your own. It keeps the previews and your settings there. Nothing shows until you pick it.",
+  build: function (r, A) {
+    var sim = el("div", "sim"), got = "";
+    A.tasks([
+      { k: "browse", b: "Click the folder button", d: "In Blender, press Alt+B once in Sculpt Mode. Without a folder it opens these preferences for you.", at: function () { return sim.querySelector(".br"); }, auto: function () { draw(1); A.hit("browse"); } },
+      { k: "pick", b: "Pick an empty folder you will keep", d: "Any drive is fine. Do not use a temporary folder.", at: function () { return sim.querySelector('[data-f="Brushaboo Previews"]'); }, auto: function () { got = "D:\\Brushaboo Previews"; draw(0); A.hit("pick"); } }
+    ]);
+    r.append(sim);
+    function draw(open) {
+      sim.innerHTML = ""; var w = win("Preferences, Brushaboo"), c = el("div", "cont"); w.append(c); sim.append(w); c.append(el("b", "", "Previews"));
+      if (open) { c.append(el("p", "", "Pick a folder")); c.append(files([["Downloads"], ["Temp"], ["Brushaboo Previews", "", 1]], function (f, ok) { if (!ok) { A.say(f === "Temp" ? "Temporary folders get emptied. Pick one you keep." : "It works, but a folder of its own is tidier. Try Brushaboo Previews."); return; } got = "D:\\Brushaboo Previews"; draw(0); A.hit("pick"); })); }
+      else {
+        c.append(el("p", "", "Folder the previews are saved in (required)")); var f = el("div", "fld" + (got ? "" : " bad"), "<span></span>"); f.firstChild.textContent = got; var b = el("button", "br"); b.innerHTML = '<i class="fi"></i>'; b.setAttribute("aria-label", "Pick a folder"); b.onclick = function () { draw(1); A.hit("browse"); }; f.append(b); c.append(f);
+        c.append(got ? el("p", "good", "✓ Ready. Previews, these settings and your asset libraries are kept here.") : el("p", "warn", "Set a Preview Folder: no previews are rendered or shown without one"));
+      }
+      A.mark();
+    }
+    draw(0);
+    var T = { root: ["Brushaboo Previews", "Your Preview Folder. Brushaboo makes everything inside it."], ess: ["Essentials", "Previews of the brushes that come with Blender, one folder per category."], lib: ["Your brush packs", "Each library you add gets a folder, with a folder per category."], tex: ["Texture Paint", "Previews of your Texture Paint brushes."], json: ["Brushaboo Settings.json", "All your settings, bookmarks, recents and your library list. Pick this folder in another Blender and everything comes back."] };
+    var sp = el("div", "split"), a = el("div", "box tree", "<h3>What goes inside</h3>"), b = el("div", "box"); [["root", ""], ["ess", "s1"], ["lib", "s1"], ["tex", "s1"], ["json", "s1"]].forEach(function (t) { var x = el("button", t[1], '<i class="fi ' + (t[0] === "json" ? "p" : "") + '"></i>'); x.append(T[t[0]][0]); x.onclick = function () { a.querySelectorAll("button").forEach(function (q) { q.classList.toggle("on", q === x); }); b.innerHTML = "<h3></h3><p></p>"; b.firstChild.textContent = T[t[0]][0]; b.lastChild.textContent = T[t[0]][1]; }; a.append(x); }); sp.append(a, b); r.append(sp); a.querySelectorAll("button")[4].click();
+    var N = notes(r);
+    note(N, "Moving to a new computer or a new Blender", "<ol><li>Copy your Preview Folder to the new computer.</li><li>Install Brushaboo there and pick that folder.</li><li>Your settings, bookmarks and previews load on their own.</li></ol><p>Your brush packs are separate folders. If one is in a different place now, set its folder again under Brush Libraries.</p>");
+    note(N, "Finding the preferences again", "<p>Click the gear in the popup. Or open <b>Edit</b>, <b>Preferences</b>, <b>Addons</b> and search for Brushaboo.</p>");
+  } },
+/* ==================================================================== 3 */
+{ id: "first", g: "Start here", t: "Open it and pick a brush", kw: "alt b shortcut popup open close click choose sidebar button bake first time percent",
+  lead: "A working copy of the popup, with real previews. Try it here exactly as you will in Blender.",
+  build: function (r, A) {
+    var P = A.popup(r, {}, [
+      { k: "open", b: "Press Alt+B", d: "On your keyboard, or click the keys.", at: function (P) { return P.st.open ? null : P.els.key2; }, auto: function (P) { P.open(); } },
+      { k: "rest", b: "Rest the pointer on a preview", d: "After half a second you see the full name.", at: function (P) { return P.tiles()[1]; }, auto: function (P) { P.st.hov = 1; var t = P.tiles()[1]; if (t) { t.classList.add("hv"); var p = el("span", "tip"); p.textContent = t.b.n; t.append(p); } A.hit("rest"); } },
+      { k: "pick", b: "Click a preview", d: "The popup closes and the brush is yours. Its name shows in the header.", at: function (P) { return P.tile("essentials_draw_sharp") || P.tiles()[0]; }, auto: function (P) { P.pick("essentials_draw_sharp"); } },
+      { k: "esc", b: "Open it again, then press Esc", d: "Esc, Alt+B again, or a click next to the popup closes it without changing your brush.", at: function (P) { return P.st.open ? null : P.els.key2; }, auto: function (P) { P.open(); setTimeout(function () { P.close("esc"); }, 700); } }
+    ], function (n, d) { if (n === "close" && (d === "esc" || d === "key" || d === "outside") && A.has("pick")) A.hit("esc"); });
+    var N = notes(r);
+    note(N, "The first time, previews need to render", "<p>Brushaboo really uses every brush on a test surface and saves the picture. The first time this takes a while, because it does every brush once.</p><ul><li>It runs in a hidden Blender. Keep working.</li><li>Each preview shows its progress in percent. The bar at the left end of Blender's status bar counts them.</li><li>After that, previews open right away.</li></ul>", "bake");
+    note(N, "Where Alt+B works", "<p>In <b>Sculpt Mode</b> and in <b>Texture Paint</b>, with the pointer over the 3D View.</p>");
+    note(N, "Open it with a button instead", "<p>Press " + K("N") + " in the 3D View, open the <b>Tool</b> tab and find <b>Brushaboo</b>. The button is there, with the bake buttons under it.</p>", "sidebar");
+  } },
+/* ==================================================================== 4 */
+{ id: "find", g: "Use it", t: "Find a brush fast", kw: "search type filter tabs catalog wheel scroll enter escape",
+  lead: "Start typing, or jump between the tabs. You never have to click the search field first.",
+  build: function (r, A) {
+    A.popup(r, { idle: "Press <b>Alt+B</b> to start." }, [
+      { k: "search", s: 1, b: "Open the popup and type clay", d: "The previews filter with every letter.", at: function (P) { return P.st.open ? P.els.search : P.els.key2; }, auto: function (P) { P.type("clay"); } },
+      { k: "clear", b: "Press Esc once", d: "The first Esc clears the search. The popup stays open.", at: function () { return null; }, auto: function (P) { if (!P.st.open) P.open(); P.search(""); A.hit("clear"); } },
+      { k: "tab", s: 1, b: "Click the Paint tab", d: "Tabs are your brush catalogs.", at: function (P) { return P.st.open ? P.els.tabs && P.els.tabs.Paint : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); P.tab("Paint"); } },
+      { k: "ctrlwheel", b: "Hold Ctrl and turn the wheel", d: "With the pointer over the popup. It steps to the next tab.", at: function () { return null; }, auto: function (P) { if (!P.st.open) P.open(); P.tab(""); P.stepTab(1); } },
+      { k: "enter", b: "Type draw and press Enter", d: "Enter takes the brush under the pointer, or the first match.", at: function (P) { return P.st.open ? null : P.els.key2; }, auto: function (P) { P.tab && P.st.open && P.tab(""); P.type("draw", function () { setTimeout(function () { A.hit("enter"); P.pick(P.items()[0].s); }, 500); }); } }
+    ], function (n, d) { if (n === "search" && /^clay/i.test(d || "")) A.hit("search"); if (n === "tab" && d === "Paint") A.hit("tab"); });
+    var N = notes(r);
+    note(N, "Choose which tabs you see", "<p>Click <b>☰</b> at the left end of the top bar. It is Blender's own menu: pick the asset library at the top and tick the catalogs that should get a tab.</p>");
+    note(N, "Scrolling", "<p>Turn the wheel, or drag with the middle mouse button. Over the library column the same wheel scrolls the column.</p>");
+  } },
+/* ==================================================================== 5 */
+{ id: "keep", g: "Use it", t: "Recents and bookmarks", kw: "favourite favorite recent categories bookmark star save last used history",
+  lead: "Get back to the brushes you use all the time in one click.",
+  build: function (r, A) {
+    A.popup(r, { idle: "Press <b>Alt+B</b> to start.", seed: ["essentials_clay_strips", "essentials_crease_sharp", "essentials_draw"] }, [
+      { k: "recent", s: 1, b: "Click Recent Brushes", d: "The brushes you used last, newest first.", at: function (P) { return P.st.open ? P.els.recent : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); if (P.st.view !== "rec") P.recent(); } },
+      { k: "back", b: "Click it again to go back", d: "One click on, one click off.", at: function (P) { return P.st.open ? P.els.recent : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); P.st.view = "rec"; P.recent(); } },
+      { k: "mark", s: 1, b: "Bookmark a preview", d: "Rest on it and click the small bookmark in its corner.", at: function (P) { var t = P.tiles()[2]; return P.st.open ? t && t.m : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); P.mark(P.tiles()[2].b.s); } },
+      { k: "bmview", s: 1, b: "Open your bookmarks", d: "Click the bookmark button in the top bar.", at: function (P) { return P.st.open ? P.els.bmview : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); if (P.st.view !== "bm") P.bmview(); } }
+    ], function (n, d) { if (n === "recent") A.hit(d ? "recent" : "back"); if (n === "mark" && d.on) A.hit("mark"); if (n === "bmview" && d) A.hit("bmview"); });
+    var N = notes(r);
+    note(N, "The bookmark button moved", "<p>When you have added a brush library, the bookmark button sits next to the search of the library column instead of in the top bar.</p>");
+    note(N, "Bookmark a whole category", "<p>In the library column, rest on a category and click its bookmark. It then shows in the Bookmarks view too.</p>", "bookmark_cat");
+    note(N, "What Recent Categories does", "<p>It shows only the categories you picked brushes from lately. Recents and bookmarks are kept in your Preview Folder.</p>");
+  } },
+/* ==================================================================== 6 */
+{ id: "settings", g: "Use it", t: "Change a brush's settings", kw: "right click size strength falloff texture rebake render again refresh outdated preview",
+  lead: "Right click a preview to change that brush without switching to it.",
+  build: function (r, A) {
+    A.popup(r, { idle: "Press <b>Alt+B</b> to start." }, [
+      { k: "settings", b: "Right click a preview", d: "Its settings open. The brush you were using stays active.", at: function (P) { return P.st.open ? P.tile("essentials_crease_sharp") || P.tiles()[1] : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); P.settings((P.tile("essentials_crease_sharp") || P.tiles()[1]).b.s); } },
+      { k: "rebake", b: "Click ↻", d: "Changed the brush? This renders its preview again.", at: function (P) { return P.els.rebake && P.els.rebake.isConnected ? P.els.rebake : P.st.open ? P.tiles()[1] : P.els.key2; }, auto: function (P) { if (!P.els.rebake || !P.els.rebake.isConnected) { if (!P.st.open) P.open(); P.settings(P.tiles()[1].b.s); } P.els.rebake.click(); } },
+      { k: "settingsclosed", b: "Close the panel", d: "Press Esc or click beside it. You are back in the popup.", at: function () { return null; }, auto: function (P) { P.shut(); A.hit("settingsclosed"); } }
+    ]);
+    var N = notes(r);
+    note(N, "See it in Blender", "<p>These are Blender's own brush panels, so everything you know is there: stroke, falloff, texture, cursor and more.</p>", "brush_menu");
+    note(N, "Render every preview again", "<p>In the preferences, at the end of <b>Brush Libraries</b>: <b>Bake Missing</b> renders only what is missing or outdated. <b>Rebake All</b> renders everything once more.</p>");
+  } },
+/* ==================================================================== 7 */
+{ id: "arrange", g: "Use it", t: "Move and resize the popup", kw: "drag top bar position column width divider bigger smaller",
+  lead: "Put it where it does not cover your work.",
+  build: function (r, A) {
+    A.popup(r, { libs: true, idle: "Press <b>Alt+B</b> to start.", set: { cols: 3, rows: 1 }, hide: { Paint: 1, Simulation: 1 } }, [
+      { k: "move", b: "Drag the top bar", d: "Grab an empty part of it. In Blender the popup can go over other editors too.", at: function (P) { return P.st.open ? P.els.bar : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); P.moveTo(P.st.dx > 20 ? 0 : 60, P.st.dy > 20 ? 0 : 60); } },
+      { k: "divider", b: "Drag the line beside the library column", d: "Make the column wider when names are cut.", at: function (P) { return P.st.open ? P.els.divider : P.els.key2; }, auto: function (P) { if (!P.st.open) P.open(); P.st.colW = P.st.colW > 150 ? 0 : 170; P.render(); A.hit("divider"); } }
+    ]);
+    var N = notes(r);
+    note(N, "Bigger or smaller previews", "<p>" + GO("prefs", "Open the settings lesson", "tile") + " and change Preview Size, Columns and Rows. You see the result right away.</p>");
+  } },
+/* ==================================================================== 8 */
+{ id: "paint", g: "Use it", t: "Texture Paint", kw: "texture paint mode image brushes mask colour color",
+  lead: "The same popup shows your painting brushes when you are in Texture Paint.",
+  build: function (r, A) {
+    A.popup(r, { libs: true, idle: "Change the mode in the top left corner first." }, [
+      { k: "mode", s: 1, b: "Switch to Texture Paint", d: "Use the mode menu in the header, like in Blender.", at: function (P) { return P.els.modeT && P.els.modeT.isConnected ? P.els.modeT : P.els.mode; }, auto: function (P) { P.mode("T"); } },
+      { k: "open", s: 1, b: "Press Alt+B", d: "Every preview is painted on a surface.", at: function (P) { return P.st.open ? null : P.els.key2; }, auto: function (P) { if (P.st.mode !== "T") P.mode("T"); P.open(); } },
+      { k: "lib", b: "Click Studio Alphas on the left", d: "It is an example library. Yours show up here after the next lesson.", at: function (P) { return P.st.open ? P.els.rows && P.els.rows["Studio Alphas"] : P.els.key2; }, auto: function (P) { if (P.st.mode !== "T") P.mode("T"); if (!P.st.open) P.open(); P.lib("Studio Alphas", ""); } },
+      { k: "pick", s: 1, b: "Pick one of its brushes", d: "It paints with your colour, in the shape of the image.", at: function (P) { return P.st.open ? P.tiles()[0] : P.els.key2; }, auto: function (P) { if (!P.st.open) { P.open(); P.lib("Studio Alphas", ""); } P.pick(P.tiles()[0].b.s); } }
+    ], function (n, d) { if (n === "mode" && d === "T") A.hit("mode"); if (n === "pick" && d.lib) A.hit("pick"); if (n === "open" && A.P.st.mode === "T") A.hit("open"); });
+    var N = notes(r);
+    note(N, "How image brushes work here", "<p>Your packs hold sculpt brushes. For painting, Brushaboo makes a Texture Paint copy that uses the image as a mask. Your sculpt brush is not changed.</p>", "texpaint");
+    note(N, "Nothing paints on my model", "<p>Texture Paint needs an image to paint on. If Blender says something is missing, add an image texture to your material first.</p>");
+  } },
+/* ==================================================================== 9 */
+{ id: "packs", g: "Make it yours", t: "Add your brush packs", kw: "library import textures alphas images blend folder categories plus add pack process studio normal roughness maps new images",
+  lead: "Point Brushaboo at a folder. A folder of textures is enough: it makes the brushes for you.",
+  build: function (r, A) {
+    var kind = "img", sim = el("div", "sim"), busy = 0, seg = el("div", "seg"), P;
+    var KD = { img: ["Images only", ["No .blend file, 19 images found", "19 brushes saved in Studio Alphas Brushes.blend", "19 custom brushes", "19 previews ready"], "Every image becomes a sculpt brush. A new .blend is saved in the folder."],
+      blend: ["Brush .blend files", ["1 .blend file", "Not needed, the folder has brush files", "19 custom brushes", "19 previews ready"], "Every sculpt brush in the files is used, also from old packs. Blender's own brushes are left out."],
+      both: ["Both", ["1 .blend file", "Not needed, the folder has brush files", "19 custom brushes", "19 previews ready"], "The .blend files win. Loose images next to them are not turned into brushes."] };
+    A.tasks([
+      { k: "plus", b: "Click + under Brush Libraries", d: "In Brushaboo's preferences.", at: function () { return sim.querySelector(".pl"); }, auto: function () { draw(1); A.hit("plus"); } },
+      { k: "folder", b: "Pick the folder with your brushes", d: "Pick the folder itself, not a file inside it.", at: function () { return sim.querySelector('[data-f="Studio Alphas"]'); }, auto: function () { pick(); } },
+      { k: "ready", b: "Watch the four steps finish", d: "In Blender the last one takes longest. You can keep working.", at: function () { return null; }, auto: function () { busy++; draw(2, 4); A.hit("ready"); } },
+      { k: "lib", b: "Find it in the popup", d: "Press Alt+B and click Studio Alphas on the left.", at: function () { return P.st.open ? P.els.rows && P.els.rows["Studio Alphas"] : P.els.key2; }, auto: function () { if (!A.has("ready")) { draw(2, 4); show(); } if (!P.st.open) P.open(); P.lib("Studio Alphas", "Rivets"); } }
+    ]);
+    var host = el("div"); host.hidden = true; r.append(host, el("p", "lead", "What is in your folder?"), seg, sim);
+    P = A.makePopup(host, { libs: true, idle: "Your new library is ready. Press <b>Alt+B</b>.", set: { rows: 2 } }, function (n) { if (n === "lib") A.hit("lib"); });
+    Object.keys(KD).forEach(function (k) { var b = el("button"); b.textContent = KD[k][0]; b.setAttribute("aria-pressed", k === kind); b.onclick = function () { kind = k; seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); busy++; draw(A.has("folder") ? 2 : 0, 4); }; seg.append(b); });
+    function show() { host.hidden = false; KEYED = P; P.render(); A.mark(); }
+    function pick() { A.hit("folder"); draw(2, 0); var me = ++busy, n = 0; (function go() { if (me !== busy || !sim.isConnected) return; n += REDUCE ? 1 : .125; draw(2, n); if (n < 4) setTimeout(go, 90); else { A.hit("ready"); } })(); }
+    function draw(s, n) {
+      sim.innerHTML = ""; var w = win("Preferences, Brushaboo"), c = el("div", "cont"), L = ["Look for brush files", "Create brushes from the images", "Read the custom brushes", "Render the animated previews"]; w.append(c); sim.append(w);
+      if (s === 1) { c.append(el("b", "", "Add Brush Library")); c.append(files([["Pictures"], ["Studio Alphas", "", 1], ["Projects"]], function (f, ok) { if (ok) pick(); else A.say("Pick Studio Alphas, the example pack."); })); A.mark(); return; }
+      var row = el("div", "row", "<b>Brush Libraries</b>"), b = el("button", "pl"); b.textContent = "+"; b.setAttribute("aria-label", "Add a brush library"); b.style.marginLeft = "auto"; b.onclick = function () { busy++; draw(1); A.hit("plus"); }; row.append(b); c.append(row);
+      if (!s) c.append(el("p", "", "Add a folder with brush .blend files, or with brush images only (a .blend is made for them).")); else {
+        c.append(el("p", "good", "Studio Alphas")); L.forEach(function (l, i) { var ok = n >= i + 1, run = n >= i && !ok, x = el("div", "stp" + (ok ? " k" : run ? " r" : ""), "<i>" + (ok ? "✓" : "") + "</i><span></span>"); x.children[1].textContent = (i + 1) + ". " + l; var t = el("span", run ? "pb" : "x"); t.textContent = ok ? KD[kind][1][i] : run ? Math.round((n - i) * 100) + "%" : ""; if (run) t.style.setProperty("--k", (n - i) * 100 + "%"); x.append(t); c.append(x); });
+        if (n >= 4) c.append(el("p", "", KD[kind][2])); if (n >= 4 && host.hidden) show();
+      }
+      A.mark();
+    }
+    draw(0);
+    var N = notes(r);
+    note(N, "Folders become categories", "<p>A pack with the folders Rivets, Scales and Cracks gets those three categories in the popup. Put your images in folders before you add the pack.</p><p>Studio Alphas is only the example on this page. It does not come with the addon.</p>", "add_library");
+    note(N, "Which images are used", "<ul><li>png, jpg, tif, exr, tga, bmp, webp, hdr and psd files.</li><li>Maps such as normal, roughness, color and AO are skipped by their name.</li><li>Folders called icons, previews, thumbnails or renders are skipped, and folders whose name starts with a dot or an underscore.</li></ul>");
+    N.lastChild.id = "n_images"; var x = note(N, "I added new images to a pack later", "<p>The pack already has the .blend that Brushaboo made, so new images are not picked up on their own. Do this:</p><ol><li>In the pack's folder, delete the .blend that Brushaboo made. It is called like the folder, with Brushes at the end.</li><li>In the preferences, select the library and click <b>Process Library</b>.</li></ol><p>Only delete it if you did not change brushes in that file. It is made again from the images.</p>"); x.id = "n_later";
+    note(N, "I added a new .blend to a pack", "<p>Select the library in the preferences and click <b>Process Library</b>.</p>");
+    note(N, "Remove a library", "<p>Select it and click the minus button under +. Your files and the previews stay on your drive. To hide it for a while, untick it instead.</p>");
+    note(N, "Brushes from Blender's asset libraries", "<p>Brushes from the asset libraries in Blender's File Paths show up on their own. You do not need to add those here.</p>");
+  } },
+/* ==================================================================== 10 */
+{ id: "prefs", g: "Make it yours", t: "Settings, live", kw: "preferences options",
+  lead: "Change a setting and watch the popup. These are the same settings as in Brushaboo's preferences.",
+  build: function (r, A, x) {
+    var P, seg = el("div", "seg"), list = el("div"), help = el("div", "help"), host = el("div"), cur = "Popup"; help.setAttribute("aria-live", "polite");
+    r.append(seg, host, help, list); P = A.makePopup(host, { libs: true, set: {} }, function () {}); P.open();
+    var reset = el("button", "btn"); reset.textContent = "Back to the defaults"; reset.style.marginTop = "12px"; reset.onclick = function () { P.setAll(DEF); draw(); }; r.append(reset);
+    ["Popup", "Preview Type", "Previews"].forEach(function (g) { var b = el("button"); b.textContent = g; b.onclick = function () { cur = g; draw(); }; seg.append(b); });
+    function ctl(s) {
+      var c = el("div", "ctl"), v = P.set[s.k]; function put(n) { var o = {}; o[s.k] = n; P.setAll(o); draw(s.k); }
+      if (s.t === "num") { var a = el("button", "st", "−"), b = el("button", "st", "+"), o = el("output"); a.setAttribute("aria-label", "Less: " + s.n); b.setAttribute("aria-label", "More: " + s.n); o.textContent = s.f ? s.f(v) : v; a.onclick = function () { put(Math.max(s.a, Math.round((v - s.s) * 100) / 100)); }; b.onclick = function () { put(Math.min(s.b, Math.round((v + s.s) * 100) / 100)); }; c.append(a, o, b); }
+      if (s.t === "bool") { var t = el("button"); t.textContent = s.n; t.setAttribute("aria-pressed", !!(s.live ? v : s.def)); t.onclick = function () { if (s.live) put(!v); else show(s); }; c.append(t); }
+      if (s.t === "enum") s.o.forEach(function (o) { var t = el("button"); t.textContent = o[1]; t.setAttribute("aria-pressed", v === o[0]); t.onclick = function () { put(o[0]); }; c.append(t); });
+      if (s.t === "text") { var q = el("button"); q.textContent = s.v; q.onclick = function () { show(s); }; c.append(q); }
+      return c;
+    }
+    function show(s) { help.innerHTML = "<b></b><span></span> <em></em>"; help.children[0].textContent = s.n; help.children[1].textContent = s.h; help.children[2].textContent = s.d; list.querySelectorAll(".set").forEach(function (e) { e.classList.toggle("on", e.dataset.k === s.k); }); }
+    function draw(k) {
+      seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.textContent === cur); }); list.innerHTML = ""; var S = SETTINGS.filter(function (s) { return s.g === cur; });
+      S.forEach(function (s) { var e = el("div", "set", "<span></span>"); e.dataset.k = s.k; e.firstChild.textContent = s.l; e.append(ctl(s)); e.onpointerenter = function () { show(s); }; e.addEventListener("focusin", function () { show(s); }); list.append(e); });
+      show(S.find(function (s) { return s.k === k; }) || S[0]); host.style.display = reset.style.display = cur === "Previews" ? "none" : ""; if (k) A.hit("changed");
+    }
+    A.open = function (k) { var s = SETTINGS.find(function (q) { return q.k === k; }); if (s) { cur = s.g; draw(); show(s); } };
+    draw(); if (x) A.open(x);
+    var N = notes(r); note(N, "Changing the shortcut", "<p>In the preferences, open the <b>Shortcuts</b> box. There is one row for Sculpt Mode and one for Texture Paint Mode. Click the key and press the new one.</p>");
+  } },
+/* ==================================================================== 11 */
+{ id: "keys", g: "Help", t: "All shortcuts", kw: "keyboard cheat sheet hotkey",
+  lead: "Click a bright key to see what it does.",
+  build: function (r) {
+    var help = el("div", "help"), kb = el("div", "kb"), ms = el("div", "ms"), all = []; help.setAttribute("aria-live", "polite");
+    var R = [[["Esc", "Esc"], ["1"], ["2"], ["3"], ["4"], ["5"], ["6"], ["7"], ["8"], ["9"], ["⌫", "Back", 2]], [["Q", "Type"], ["W", "Type"], ["E", "Type"], ["R", "Type"], ["T", "Type"], ["Y", "Type"], ["U", "Type"], ["I", "Type"], ["O", "Type"], ["P", "Type"], ["Enter", "Enter", 2]], [["Ctrl", "Ctrl"], ["Alt", "Alt"], ["Z", "Type"], ["X", "Type"], ["C", "Type"], ["V", "Type"], ["B", "Alt"], ["N", "N"], ["M", "Type"], ["", "", 2]]];
+    R.forEach(function (row) { var d = el("div"); row.forEach(function (k) { var b = el("button", (k[1] ? "u" : "") + (k[2] ? " w" + k[2] : "")); b.textContent = k[0]; if (k[1]) { b.dataset.k = k[1]; b.onclick = function () { pick(k[1]); }; all.push(b); } else { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); } d.append(b); }); kb.append(d); });
+    [["Click", "Click"], ["Right click", "Right"], ["Wheel", "Wheel"], ["Middle drag", "Mid"], ["Drag the top bar", "Drag"]].forEach(function (m) { var b = el("button"); b.textContent = m[0]; b.dataset.k = m[1]; b.onclick = function () { pick(m[1]); }; all.push(b); ms.append(b); });
+    function pick(k) { var s = KEYS.find(function (q) { return q[0] === k; }); help.innerHTML = "<b></b><span></span>"; help.firstChild.innerHTML = s[1]; help.lastChild.textContent = s[2]; all.forEach(function (b) { b.classList.toggle("on", b.dataset.k === k); }); }
+    r.append(kb, ms, help); pick("Alt"); var t = el("table", "klist"), tb = el("tbody"); KEYS.forEach(function (k) { var tr = el("tr", "", "<td>" + k[1] + "</td><td></td>"); tr.lastChild.textContent = k[2]; tb.append(tr); }); t.append(tb); r.append(t);
+  } },
+/* ==================================================================== 12 */
+{ id: "fix", g: "Help", t: "Fix a problem", kw: "help support error broken not working trouble question faq",
+  lead: "Type what you see, or open the line that fits.",
+  build: function (r, A, x) {
+    var f = el("div", "find", SVG.find.replace("<svg", "<svg")), i = el("input"), N; f.style.cssText = "max-width:none;margin:14px 0 0"; i.placeholder = "For example: not baked"; i.setAttribute("aria-label", "Search the problems"); f.append(i); r.append(f); N = notes(r); var none = el("p", "sup", "Nothing fits. Try another word."); none.hidden = true; r.append(none);
+    var D = FIXES.map(function (q) { var d = note(N, q[0], q[1]); d.dataset.w = (q[0] + " " + d.textContent + " " + (q[2] || "")).toLowerCase(); return d; });
+    i.oninput = function () { var w = i.value.toLowerCase().split(/\s+/).filter(Boolean), c = 0; D.forEach(function (d) { var ok = w.every(function (k) { return d.dataset.w.indexOf(k) >= 0; }); d.hidden = !ok; if (ok) c++; }); none.hidden = c > 0; };
+    A.open = function (n) { i.value = ""; i.oninput(); D.forEach(function (d, k) { d.open = k === +n; }); if (D[n]) D[n].scrollIntoView({ block: "nearest" }); };
+    var s = el("p", "sup", 'Still stuck? Write to Mr3D on the <a target="_top" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=docs_support">Brushaboo page on Superhive</a>. Say which Blender version you use and what you see.'); r.append(s); if (x != null) A.open(x);
+  } }
+];
+
+var SETTINGS = [
+  { g: "Popup", k: "tile", n: "Preview Size", l: "Size of each preview in the popup", t: "num", a: 48, b: 320, s: 16, f: function (v) { return v + " px"; }, h: "Bigger shows more detail. Smaller shows more brushes at once.", d: "Default 96 px, from 48 to 320." },
+  { g: "Popup", k: "cols", n: "Columns", l: "Most previews side by side", t: "num", a: 1, b: 24, s: 1, h: "The popup uses fewer when they do not fit in the view.", d: "Default 8." },
+  { g: "Popup", k: "rows", n: "Rows", l: "Most rows before the popup scrolls", t: "num", a: 1, b: 16, s: 1, h: "Also limited by the height of your view.", d: "Default 5." },
+  { g: "Popup", k: "alpha", n: "Background Opacity", l: "Opacity of the popup's background", t: "num", a: 0, b: 1, s: .1, f: function (v) { return v.toFixed(2); }, h: "Lower it to see your model behind the popup.", d: "Default 0.90." },
+  { g: "Popup", k: "names", n: "Brush Names", l: "The brush's name above each preview", t: "bool", live: 1, h: "Turn names off for a cleaner grid. Rest on a preview to see its name.", d: "Default on." },
+  { g: "Popup", k: "recent", n: "Recent Bar", l: "Recent Categories / Recent Brushes buttons under the top bar", t: "bool", live: 1, h: "Hides or shows the two recent buttons.", d: "Default on." },
+  { g: "Popup", k: "cursor", n: "Brush Cursor", l: "Brush ring following the stroke while it plays", t: "bool", def: 1, h: "Many previews have Blender's own ring in the picture and keep it, so this page shows no change.", d: "Default on." },
+  { g: "Popup", k: "animate", n: "Animate", l: "Which previews play their stroke", t: "enum", o: [["ALL", "All"], ["HOVER", "Hovered Only"], ["NONE", "None"]], h: "Hovered Only plays just the preview under your pointer. None shows every finished stroke.", d: "Default All Previews." },
+  { g: "Popup", k: "fps", n: "Playback Speed", l: "Animation speed in frames per second", t: "num", a: 4, b: 60, s: 4, h: "Higher plays the strokes faster.", d: "Default 24." },
+  { g: "Popup", k: "hold", n: "Pause at End", l: "Pause on the finished stroke before it plays again", t: "num", a: 0, b: 5, s: .2, f: function (v) { return v.toFixed(1) + " s"; }, h: "How long you see the finished stroke.", d: "Default 0.8 seconds." },
+  { g: "Preview Type", k: "kind", n: "Previews", l: "What each preview shows: animation, a static image or texture", t: "enum", o: [["ANIMATION", "Animation"], ["LAST_FRAME", "Static"], ["ALPHA", "Alpha Texture"]], h: "Animation plays the stroke. Static shows the finished stroke and renders much faster. Alpha Texture shows the brush's own black and white image. Click Studio Alphas in the popup to see it. Brushes without an image show their finished stroke.", d: "Default Animation." },
+  { g: "Preview Type", k: "frames", n: "Animation Frames", l: "Frames in each preview's drawing animation", t: "text", v: "24", h: "More frames look smoother and take longer to render. Changing it renders the previews again.", d: "Default 24, from 6 to 60." },
+  { g: "Previews", k: "folder", n: "Preview Folder", l: "Folder the previews are saved in (required)", t: "text", v: "Your folder", h: "Previews and all your settings live here. Nothing shows until it is set.", d: "Required, no default." },
+  { g: "Previews", k: "res", n: "Preview Resolution", l: "Size of one rendered preview frame", t: "text", v: "128 px", h: "Raise it when you use big previews. Changing it renders the previews again.", d: "Default 128 px, from 64 to 512." },
+  { g: "Previews", k: "dark", n: "Dark Surface, Light Strokes", l: "Untouched surface dark, sculpted parts light", t: "bool", def: 1, h: "Makes the stroke stand out, like Blender's own brush pictures. Changing it renders the previews again.", d: "Default on." },
+  { g: "Previews", k: "auto", n: "Bake New Brushes Automatically", l: "Render missing previews when the popup opens", t: "bool", def: 1, h: "Turn it off to render only when you click Bake Missing.", d: "Default on." },
+  { g: "Previews", k: "window", n: "Show Bake Window", l: "Show the hidden render window (for debugging)", t: "bool", def: 0, h: "Only useful when you report a problem.", d: "Default off." },
+  { g: "Previews", k: "assets", n: "Asset Library Brushes", l: "Brushes from the asset libraries in File Paths", t: "bool", def: 1, h: "Shows brushes from the asset libraries you set up in Blender.", d: "Default on." },
+  { g: "Previews", k: "local", n: "Brushes in This File", l: "Brushes marked as assets in the open file", t: "bool", def: 1, h: "Shows your own asset brushes from the file you have open.", d: "Default on." }
+];
+
+var KEYS = [
+  ["Alt", K("Alt+B"), "Opens the popup in Sculpt Mode or Texture Paint, with the pointer over the 3D View. Press it again to close."],
+  ["Click", K("Click"), "Uses that brush and closes the popup."],
+  ["Right", K("Right click"), "Opens that brush's settings without switching to it."],
+  ["Type", K("Any letter"), "Starts a search. The popup stays open."],
+  ["Enter", K("Enter"), "Uses the brush under the pointer, or the first match."],
+  ["Esc", K("Esc"), "Clears the search first. Press it again to close the popup."],
+  ["Back", K("Backspace"), "Deletes the last letter. With Ctrl it clears the whole search."],
+  ["Wheel", K("Wheel"), "Scrolls the previews, or the library column when you are over it."],
+  ["Mid", K("Middle drag"), "Scrolls by dragging."],
+  ["Ctrl", K("Ctrl+Wheel"), "Steps to the next or previous tab."],
+  ["Drag", K("Drag the top bar"), "Moves the popup, also over other editors."],
+  ["N", K("N"), "Blender's sidebar. Its Tool tab has a button that opens Brushaboo."]
+];
+
+var FIXES = [
+  ["Alt+B does nothing", "<ul><li>Be in <b>Sculpt Mode</b> or <b>Texture Paint</b>.</li><li>Keep the pointer over the 3D View.</li><li>Check that Brushaboo is ticked in Preferences.</li><li>Another addon may use the same key. Change it in Brushaboo's <b>Shortcuts</b> box.</li></ul><p>" + GO("first", "Practice opening it") + "</p>", "shortcut hotkey not working open popup"],
+  ["It says: Set a Preview Folder", "<p>Brushaboo needs a folder for its previews. Pick one in the preferences and press Alt+B again.</p><p>" + GO("folder", "Show me how") + "</p>", "error red missing required"],
+  ["A preview says: not baked", "<ul><li>If it goes away after a moment, the picture was still loading.</li><li>If a percent number shows, it is rendering now.</li><li>If it stays, open the preferences and click <b>Bake Missing</b>.</li><li>Turn on <b>Bake New Brushes Automatically</b> so it happens by itself.</li></ul>", "empty blank black no preview missing"],
+  ["Rendering takes long", "<p>Each brush is really used on a test surface, so the first time takes a while. It runs in the background and you can keep working.</p><ul><li>Set <b>Preview Type</b> to <b>Static</b>. It renders one picture per brush instead of a whole animation.</li><li>Lower <b>Animation Frames</b>.</li><li>You can stop it with <b>Cancel Bake</b>. What is done stays, and Bake Missing does the rest.</li></ul><p>" + GO("prefs", "Open these settings", "kind") + "</p>", "slow bake speed time wait percent"],
+  ["A preview looks old or wrong", "<p>Right click the preview and click <b>↻</b>. Only that brush renders again.</p><p>" + GO("settings", "Try it") + "</p>", "outdated rebake refresh update changed"],
+  ["A brush is missing", "<ul><li>Press Esc to clear the search, then click <b>All</b>.</li><li>Turn off Recent Brushes and the Bookmarks view.</li><li>Click <b>☰</b> and check the asset library at the top.</li><li>In the preferences click <b>Rescan Brushes</b>.</li></ul>", "cannot find lost disappeared"],
+  ["My pack says: No custom brushes found", "<p>The .blend files in that folder have no sculpt brushes of their own. Blender's own brushes are left out on purpose.</p>", "library error scan empty"],
+  ["My pack says: No .blend files or brush images found", "<ul><li>Pick the folder that holds the images or .blend files.</li><li>Unzip the pack first.</li><li>Images inside folders called icons, previews, thumbnails or renders are skipped.</li></ul><p>" + GO("packs", "Which images are used", "n_images") + "</p>", "library error zip folder"],
+  ["New images in my pack do not show up", "<p>A pack made from images needs one extra step after you add more.</p><p>" + GO("packs", "Show me the steps", "n_later") + "</p>", "added later process library update texture"],
+  ["The popup is too big, too small or in the way", "<p>Drag its top bar to move it. Change Preview Size, Columns and Rows in the preferences.</p><p>" + GO("prefs", "Try the sizes", "tile") + "</p>", "size scale cover screen"],
+  ["My settings are gone after a new install", "<p>Pick the same Preview Folder again. Your settings are saved inside it and load on their own.</p>", "reset lost bookmarks new computer blender version"],
+  ["A library is empty on another computer", "<p>The pack's folder is in a different place there. Select the library in the preferences and set its folder again.</p>", "moved path drive"],
+  ["Brushes from my pack are now in my .blend file", "<p>That is normal. When you pick a brush from your own library, Brushaboo copies it into the open file so it keeps working there.</p>", "imported copied file size"],
+  ["Does it work in Vertex Paint or Weight Paint?", "<p>No. Brushaboo works in Sculpt Mode and Texture Paint.</p>", "modes supported grease pencil"]
+];
+
+/* The page around the lessons: list, progress, search, next and back.
+   It lives in an iframe on Superhive: nothing here scrolls or focuses anything unless the visitor clicked. */
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, KEY = "bbdocs_done", done = {}, cur = null, A = null, pane = $("#pane"), nav = $("#nav"), sel = $("#pick");
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  var HANDS = ["install", "folder", "first", "find", "keep", "settings", "arrange", "paint", "packs"];
+
+  /* what a lesson can use */
+  function Api(L, root) {
+    var a = this, list = [], box = null, fin = null; a.P = null; a.open = null;
+    a.has = function (k) { return list.some(function (t) { return t.k === k && t.ok; }); };
+    a.tasks = function (t) { list = t; box = el("div", "tasks"); root.append(box); t.forEach(function (q, i) { q.e = el("div", "task", '<span class="n"><em>' + (i + 1) + "</em>" + SVG.tick + '</span><div><b></b><span class="d"></span></div>'); q.e.querySelector("b").textContent = q.b; q.e.querySelector(".d").textContent = q.d; var b = el("button", "do"); b.textContent = "Do it for me"; b.onclick = function () { q.auto(a.P); }; q.e.append(b); box.append(q.e); }); fin = el("div", "done"); fin.hidden = true; fin.setAttribute("role", "status"); a.mark(); };
+    /* ev: a plain popup event.  Tasks marked s: 1 need more than that, so their lesson calls hit() itself */
+    a.hit = function (k, ev) { var t = list.find(function (q) { return q.k === k; }); if (!t || t.ok || (ev && t.s)) return; t.ok = true; if (list.every(function (q) { return q.ok; })) { done[L.id] = 1; save(); drawNav(); end(); } a.mark(); };
+    function end() { if (fin.parentNode) return; var i = LESSONS.indexOf(L), nx = LESSONS[i + 1]; fin.innerHTML = "<span>You can do this now.</span>"; var b = el("button"); b.textContent = "Next: " + nx.t; b.onclick = function () { go(nx.id, null, true); }; fin.append(b); fin.hidden = false; box.after(fin); }
+    var hl = null;
+    a.mark = function () { var now = list.find(function (q) { return !q.ok; }); list.forEach(function (q) { if (q.e) q.e.className = "task" + (q.ok ? " ok" : q === now ? " now" : ""); }); var t = null; try { t = now && now.at ? now.at(a.P) : null; } catch (e) {} if (hl && hl !== t) hl.classList.remove("hl"); hl = t || null; if (hl) hl.classList.add("hl"); };
+    a.say = function (t) { var s = root.querySelector(".sim") || root; var o = s.querySelector(".toast"); if (o) o.remove(); o = el("div", "toast"); o.setAttribute("role", "status"); o.textContent = t; s.append(o); setTimeout(function () { o.remove(); }, 3600); };
+    a.makePopup = function (host, o, on) { var P = new Popup(host, Object.assign({}, o, { on: function (n, d) { on(n, d); } })); if (o.seed) { P.st.rec.S = o.seed.slice(); P.st.act.S = o.seed[0]; } P.after = function () { a.mark(); }; a.P = P; KEYED = P; return P; };
+    a.popup = function (r, o, tasks, extra) {
+      a.tasks(tasks); var host = el("div"); r.append(host);
+      var P = a.makePopup(host, o, function (n, d) { a.hit(n, true); if (extra) extra(n, d); a.mark(); }); a.mark(); return P;
+    };
+  }
+
+  /* user: "list" = from the list, the dropdown or the search (top of the page): scroll only inside this frame, never the store page around it.
+     true = Back / Next at the bottom: bring the lesson's top into view, wherever the scrolling happens. */
+  function go(id, x, user) {
+    var L = LESSONS.find(function (l) { return l.id === id; }) || LESSONS[0]; cur = L; KEYED = null; pane.innerHTML = "";
+    var h = el("h1"); h.textContent = L.t; h.tabIndex = -1; h.style.outline = "none"; var p = el("p", "lead"); p.textContent = L.lead; pane.append(h, p); A = new Api(L, pane); L.build(pane, A, x); if (x && /^n_/.test(x)) { var n = document.getElementById(x); if (n) { n.open = true; if (user) n.scrollIntoView({ block: "nearest" }); } }
+    var f = el("div", "foot"), i = LESSONS.indexOf(L); if (i > 0) { var b = el("button", "btn"); b.textContent = "Back"; b.onclick = function () { go(LESSONS[i - 1].id, null, true); }; f.append(b); } if (i < LESSONS.length - 1) { var c = el("button", "btn go"); c.textContent = "Next"; c.setAttribute("aria-label", "Next: " + LESSONS[i + 1].t); c.onclick = function () { go(LESSONS[i + 1].id, null, true); }; f.append(c); } pane.append(f);
+    drawNav(); if (user) { h.focus({ preventScroll: true }); if (x == null || !(/^n_/.test(x) || L.id === "fix")) { if (user === "list") window.scrollTo(0, 0); else $("#app").scrollIntoView({ block: "start" }); } }
+  }
+  window.DOCS = { go: go, lessons: LESSONS, api: function () { return A; } };
+
+  function drawNav() {
+    nav.innerHTML = ""; sel.innerHTML = ""; var g = "", og = null;
+    LESSONS.forEach(function (L) {
+      if (L.g !== g) { g = L.g; var h = el("h3"); h.textContent = g; nav.append(h); og = document.createElement("optgroup"); og.label = g; sel.append(og); }
+      var hands = HANDS.indexOf(L.id) >= 0, b = el("button", (L === cur ? "on" : "") + (done[L.id] ? " ok" : ""), hands ? '<span class="tk">' + SVG.tick + "</span>" : ""); b.append(L.t); if (L === cur) b.setAttribute("aria-current", "page"); b.onclick = function () { go(L.id, null, "list"); }; nav.append(b);
+      var o = el("option"); o.value = L.id; o.textContent = (done[L.id] ? "✓ " : "") + L.t; o.selected = L === cur; og.append(o);
+    });
+    var n = HANDS.filter(function (i) { return done[i]; }).length, p = el("div", "prog"); p.textContent = n === HANDS.length ? "All " + n + " lessons done" : n + " of " + HANDS.length + " lessons done"; var bar = el("i"); bar.style.setProperty("--p", n / HANDS.length * 100 + "%"); p.append(bar); nav.append(p);
+  }
+  sel.onchange = function () { go(sel.value, null, "list"); };
+  pane.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go, b.dataset.x || null, true); });
+
+  /* ---------- search over lessons, settings, shortcuts and problems ---------- */
+  var IDX = [], strip = function (h) { var d = el("div", "", h); return d.textContent; };
+  FIXES.forEach(function (f, i) { IDX.push([f[0], "Fix a problem", f[0] + " " + (f[2] || ""), strip(f[1]), "fix", i]); });
+  LESSONS.forEach(function (l) { IDX.push([l.t, l.g, l.t + " " + l.kw, l.lead, l.id, null]); });
+  SETTINGS.forEach(function (s) { IDX.push([s.n, "Setting", s.n + " " + s.l, s.h, "prefs", s.k]); });
+  KEYS.forEach(function (k) { IDX.push([strip(k[1]), "Shortcut", strip(k[1]) + " " + k[2], "", "keys", null]); });
+  var q = $("#q"), res = $("#res"), hits = [], at = 0;
+  function find() {
+    var w = q.value.toLowerCase().split(/\s+/).filter(Boolean); if (!w.length) { res.hidden = true; return; }
+    hits = IDX.map(function (x) { var t = x[0].toLowerCase(), k = x[2].toLowerCase(), b = x[3].toLowerCase(), s = 0; for (var i = 0; i < w.length; i++) { var v = t.indexOf(w[i]) >= 0 ? 5 : k.indexOf(w[i]) >= 0 ? 3 : b.indexOf(w[i]) >= 0 ? 1 : 0; if (!v) return null; s += v; } return [s, x]; }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 7).map(function (h) { return h[1]; });
+    at = 0; res.innerHTML = ""; res.hidden = false; if (!hits.length) { res.append(el("p", "", "Nothing found. Try one word, like folder or search.")); return; }
+    hits.forEach(function (h, i) { var b = el("button", i ? "" : "on", "<b></b><span></span>"); b.firstChild.textContent = h[0]; b.lastChild.textContent = h[1]; b.onclick = function () { take(i); }; res.append(b); });
+  }
+  function take(i) { var h = hits[i]; if (!h) return; q.value = ""; res.hidden = true; go(h[4], h[5], "list"); }
+  q.oninput = find; q.onfocus = find;
+  q.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); take(at); } else if (e.key === "Escape") { q.value = ""; res.hidden = true; } else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); var b = res.querySelectorAll("button"); if (!b.length) return; at = (at + (e.key === "ArrowDown" ? 1 : b.length - 1)) % b.length; b.forEach(function (x, i) { x.classList.toggle("on", i === at); }); } };
+  document.addEventListener("pointerdown", function (e) { if (!e.target.closest(".find")) res.hidden = true; });
+
+  /* first visit: the first lesson. Later: the first one that is not done yet.  ?lesson=fix opens one directly. */
+  var want = null; try { want = new URLSearchParams(location.search).get("lesson"); } catch (e) {}
+  go(want || HANDS.find(function (i) { return !done[i]; }) || "fix", null, false);
+})();
+
+})();
+</script>
+</body>
+</html>
