@@ -965,8 +965,8 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
         <p class="gate-s">Click to start the interactive demo</p>
       </div>
       <div class="hud" role="group" aria-label="Demo controls">
-        <button class="keycap wide" id="key" type="button" aria-pressed="false" title="Hold, or tap quickly to keep it open">Alt+B</button>
-        <div class="hint" id="hint" aria-live="polite"><div class="t" id="hintT">Hold Alt+B to open the popup.</div><div class="s" id="hintS">A quick tap keeps it open. Use the key, or Alt+B on your keyboard.</div></div>
+        <button class="keycap wide" id="key" type="button" aria-pressed="false" title="Tap to open or close the popup">Alt+B</button>
+        <div class="hint" id="hint" aria-live="polite"><div class="t" id="hintT">Tap Alt+B to open the popup.</div><div class="s" id="hintS">It stays open until you pick a brush or tap again. Use the key, or Alt+B on your keyboard.</div></div>
         <button class="reset" id="reset" type="button">Reset</button>
       </div>
       <div class="frame" id="frame">
@@ -1068,7 +1068,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Everything in 1.0</div><h2 id="f-h">One shortcut. <span class="grad">Every brush.</span></h2></div>
     <div class="feat">
-      <div class="ft rv"><span class="ft-n">01</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span>Hold or tap Alt+B</h3><p>Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap in the preferences, or change the key.</p></div>
+      <div class="ft rv"><span class="ft-n">01</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span>Just tap Alt+B</h3><p>One tap opens the popup and it stays open while you look. Pick a brush, tap again or press Esc to close it. You can change the key in the preferences.</p></div>
       <div class="ft rv"><span class="ft-n">02</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>Animated previews</h3><p>All previews play, only the hovered one, or none. Set the speed and the pause on the finished stroke.</p></div>
       <div class="ft rv"><span class="ft-n">03</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-render"/></svg></span>Rendered in the background</h3><p>A hidden Blender renders the previews while you work. Tiles show their progress, the status bar counts them.</p></div>
       <div class="ft rv"><span class="ft-n">04</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></span>Your brush libraries</h3><p>Brushes from the asset libraries in File Paths, the open file, and any folder you add. A folder of textures is enough: the brushes are made for you.</p></div>
@@ -1093,7 +1093,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Cheat sheet</div><h2 id="k-h">Every shortcut.</h2></div>
     <table class="keys rv"><tbody>
-      <tr><td><span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> <span class="kn">in Sculpt Mode or Texture Paint</span></td><td>Hold to show the popup, let go to close it. A quick tap keeps it open.</td></tr>
+      <tr><td><span class="kbd">Alt</span><span class="p">+</span><span class="kbd">B</span> <span class="kn">in Sculpt Mode or Texture Paint</span></td><td>Open the popup. It stays open until you pick a brush, press Alt+B again, press Esc or click off it.</td></tr>
       <tr><td><span class="kbd">Click</span></td><td>Use that brush</td></tr>
       <tr><td><span class="kbd">Right click</span></td><td>The brush's own settings, without switching to it</td></tr>
       <tr><td><span class="kbd">Type</span></td><td>Search; the popup stays open</td></tr>
@@ -1126,7 +1126,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
       <article class="rel now rv">
         <h3>v1.0.0 <span class="tag new">Latest</span></h3>
         <ul>
-          <li><b>One shortcut, every brush.</b> Alt+B in Sculpt Mode or Texture Paint opens a popup with every brush. Hold it to peek and pick, or tap it to keep the popup open. Choose Hold or Tap, or change the key, in the preferences.</li>
+          <li><b>One shortcut, every brush.</b> Alt+B in Sculpt Mode or Texture Paint opens a popup with every brush. It stays open until you pick a brush, press Alt+B again, press Esc or click off it. Change the key in the preferences.</li>
           <li><b>Animated previews.</b> Each preview plays the brush drawing its own stroke. All previews play, only the hovered one, or none, at the speed you set, with a pause on the finished stroke.</li>
           <li><b>Preview Type.</b> Animation, Static (a still of the finished stroke, faster to bake) or Alpha Texture (the brush's own black and white texture image). Brushes without an image texture show their last frame.</li>
           <li><b>Rendered in the background.</b> A hidden Blender renders the previews while you work. Each tile shows its progress and the status bar counts them. Bake Missing, Rebake All, Rescan Brushes and Open Preview Folder are in the preferences.</li>
@@ -1263,7 +1263,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     if (b.sub && L.subs.indexOf(b.sub) < 0) L.subs.push(b.sub);
   });
   LIBS.forEach(function (L) { L.subs.sort(); });
-  var COLS = 6, SX = 123, SY = 148, VIS_ROWS = 2, HOLD_TAP = 300;
+  var COLS = 6, SX = 123, SY = 148, VIS_ROWS = 2;
   var DRAW = null; BR.forEach(function (b) { if (b.lib === "Essentials" && b.n === "Draw") DRAW = b.s; });
 
   var frame = $("#frame"), stage = $("#stage"), pop = $("#pop"), grid = $("#pgrid"), ptabs = $("#ptabs"), crows = $("#crows");
@@ -1273,7 +1273,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
 
   var st;
   function fresh() {
-    st = { open: false, sticky: false, t0: 0, tab: "", lib: "", sub: "", view: "", q: "", top: 0,
+    st = { open: false, tab: "", lib: "", sub: "", view: "", q: "", top: 0,
       active: DRAW, recent: DRAW ? [DRAW] : [], marks: {}, expanded: {}, dx: 0, dy: 0, picks: 0, hover: -1 };
   }
   fresh();
@@ -1432,7 +1432,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   }
   function openPop() {
     if (st.open) return;
-    st.open = true; st.sticky = false; st.t0 = performance.now(); st.q = "";
+    st.open = true; st.q = "";
     scrollToActive(); pop.hidden = false; render();
     keyBtn.setAttribute("aria-pressed", "true");
     hint("Move over a preview and click it.", "Type to search. Wheel scrolls, Ctrl+Wheel changes the tab. Right click a preview.");
@@ -1441,17 +1441,14 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     if (!st.open) return;
     st.open = false; pop.hidden = true; clearTimeout(hoverT); cq.blur();
     keyBtn.setAttribute("aria-pressed", "false"); keyBtn.classList.remove("down");
-    if (!st.picks) hint("Hold Alt+B to open the popup.", "A quick tap keeps it open.");
+    if (!st.picks) hint("Tap Alt+B to open the popup.", "It stays open until you pick a brush or tap again.");
   }
   function release() {
-    keyBtn.classList.remove("down");
-    if (!st.open || st.sticky) return;
-    if (performance.now() - st.t0 < HOLD_TAP) { st.sticky = true; hint("A quick tap keeps it open.", "Click a preview, type to search, or press Alt+B again to close."); }
-    else closePop();
+    keyBtn.classList.remove("down");   // tap only, like the addon: letting go never closes the popup
   }
   function press() {
     keyBtn.classList.add("down");
-    if (!st.open) openPop(); else if (st.sticky) closePop();
+    if (!st.open) openPop(); else closePop();
   }
   function pick(s) {
     var b = BYS[s]; if (!b) return;
@@ -1541,7 +1538,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   keyBtn.addEventListener("pointerdown", function (e) { if (locked) return; e.preventDefault(); try { keyBtn.setPointerCapture(e.pointerId); } catch (x) {} press(); });
   keyBtn.addEventListener("pointerup", function () { if (!locked) release(); });
   keyBtn.addEventListener("pointercancel", function () { if (!locked) release(); });
-  keyBtn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) { if (st.open) closePop(); else { openPop(); st.sticky = true; } } } });
+  keyBtn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) { if (st.open) closePop(); else openPop(); } } });
   function demoKeys() { return !locked && frameVis; }
   document.addEventListener("keydown", function (e) {
     if (!demoKeys()) return;
@@ -1550,7 +1547,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
     if (e.key === "Escape") { e.preventDefault(); if (st.q) { st.q = ""; st.top = 0; render(); } else closePop(); return; }
     if (e.key === "Enter") { e.preventDefault(); var h = $(".tile.hov", grid), l = items(); if (h) pick(h.dataset.s); else if (l.length) pick(l[0].s); return; }
     if (e.key === "Backspace") { e.preventDefault(); st.q = st.q.slice(0, -1); st.top = 0; render(); return; }
-    if (e.key.length === 1 && /[\w ]/.test(e.key)) { e.preventDefault(); st.sticky = true; st.q += e.key; st.top = 0; render(); }
+    if (e.key.length === 1 && /[\w ]/.test(e.key)) { e.preventDefault(); st.q += e.key; st.top = 0; render(); }
   });
   document.addEventListener("keyup", function (e) {
     if (!demoKeys()) return;
@@ -1558,7 +1555,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   });
   window.addEventListener("blur", function () { keyBtn.classList.remove("down"); });
 
-  $("#reset").addEventListener("click", function () { closePop(); fresh(); hSize.value = 80; hStr.value = .5; subtract = false; header(); if (model) { model.reset(); modelBrush(); } cq.value = ""; hdrname.hidden = true; pop.style.transform = ""; hint("Hold Alt+B to open the popup.", "A quick tap keeps it open. Use the key, or Alt+B on your keyboard."); });
+  $("#reset").addEventListener("click", function () { closePop(); fresh(); hSize.value = 80; hStr.value = .5; subtract = false; header(); if (model) { model.reset(); modelBrush(); } cq.value = ""; hdrname.hidden = true; pop.style.transform = ""; hint("Tap Alt+B to open the popup.", "It stays open until you pick a brush or tap again. Use the key, or Alt+B on your keyboard."); });
 
   /* ---------- the gate: blurred until the Live Addon Demo button is clicked ---------- */
   function unlock() { if (!locked) return; locked = false; headerOn(true); playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); loadModel(); }
@@ -1597,7 +1594,7 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
   var CH = [
     { v: "preview_types", h: "Three preview types", p: "Pick what every preview shows. Animation plays each brush's stroke, Static shows the finished stroke as a still, and Alpha Texture shows each brush's own black and white image, handy for alpha brush libraries.", l: ["Switch any time in the Preview Type box", "The same brushes in all three types", "Brushes without an image texture show their last frame"] },
     { v: "open_pick", h: "Alt+B, look, pick", p: "Press Alt+B in Sculpt Mode and every brush shows up as a preview playing its own stroke. You see what a brush does before you use it, and one click picks it.", l: ["Your current brush is outlined in blue", "Opens over the 3D View you are working in", "Click a preview and the popup closes"] },
-    { v: "hold_pick", h: "Hold to peek, click to pick", p: "Hold Alt+B to show the popup, move over a preview and click it. Let go and you are sculpting with your new brush.", l: ["A quick tap keeps it open instead", "Prefer tapping? Choose Tap in the preferences", "Let go without clicking and nothing changes"] },
+    { v: "hold_pick", h: "Open until you pick", p: "Tap Alt+B once and the popup stays open while you look around. Click a preview, the popup closes and you are sculpting with your new brush.", l: ["No key to keep pressed", "Alt+B again, Esc or a click off the popup closes it", "Close it without picking and nothing changes"] },
     { v: "search", h: "Just start typing", p: "With the popup open, type a few letters and the previews filter as you type. No search field to click, no long list to scroll.", l: ["Search starts with the first key", "Enter uses the brush under the pointer, or the first match", "Esc clears the search"] },
     { v: "search_keys", h: "Esc clears, Enter picks", p: "Typing filters the previews and keeps the popup open. Esc clears the search, and Enter uses the brush under the pointer, or the first match, without a click.", l: ["The popup stays open while you type", "Esc clears the search, a second Esc closes", "Enter picks without a click"] },
     { v: "tabs", h: "Catalog tabs", p: "Your brush catalogs are tabs along the top. Click one, or step through them with Ctrl+Wheel, to see just that group of brushes.", l: ["All shows every brush", "The ☰ menu picks which catalogs get a tab", "Ctrl+Wheel stops at the first and last tab"] },
