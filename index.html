@@ -839,9 +839,52 @@ section.pvs{padding:0 0 12px}.pvs .ptypes{margin-top:0}
 
 /* ---------- the YouTube video under the offer card (2026-12-25) ---------- */
 .ytv{position:relative;z-index:2;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(1076px,100% - 24px);aspect-ratio:16/9;margin:-24px auto 48px;border-radius:20px;background:#0b0c0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 80px -50px #000}
-.ytv iframe,.ytv-cover{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ytv-cover{object-fit:cover}
-@media (max-width:560px){.ytv{margin:-28px auto 36px;border-radius:16px}}
+.ytv-fr,.ytv-fr iframe,.ytv-cover,.ytv-over,.ytv-veil,.ytv-tiles,.ytv-edge,.ytv-mid{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytv{contain:layout paint}
+.ytv-fr{pointer-events:none}
+.ytv-cover{object-fit:cover;transition:opacity .7s}
+.ytv.playing .ytv-cover{opacity:0}
+.ytv-over{display:block;border-radius:inherit;overflow:hidden;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ytv-over *{pointer-events:none}
+.ytv-over:focus-visible{outline:3px solid #6fd6ff;outline-offset:-4px;border-radius:20px}
+.ytv.hot .ytv-over{cursor:none}
+/* previews wait half outside the edges, slide in and play while the pointer is over the video */
+.ytv-t{position:absolute;width:13%;aspect-ratio:1;border-radius:9px;padding:3px;background:#1d1d1d;box-shadow:0 0 0 1px rgba(111,214,255,.35),0 18px 34px -12px #000;
+  transform:translate(calc(var(--ox) + var(--px,0px)*var(--z)),calc(var(--oy) + var(--py,0px)*var(--z))) rotate(var(--r));transition:transform .7s var(--ease),opacity .5s;opacity:.72}
+.ytv-t i{display:block;width:100%;height:100%;border-radius:6px;background:#232323 100% 0/2400% 100% no-repeat}
+.ytv-t.t1{left:0;top:7%;--ox:-62%;--oy:0%;--r:-12deg;--z:1}
+.ytv-t.t2{left:0;top:39%;--ox:-74%;--oy:0%;--r:8deg;--z:.6}
+.ytv-t.t3{left:0;top:70%;--ox:-60%;--oy:0%;--r:-7deg;--z:1.25}
+.ytv-t.t4{right:0;top:7%;--ox:62%;--oy:0%;--r:11deg;--z:1.1}
+.ytv-t.t5{right:0;top:39%;--ox:74%;--oy:0%;--r:-9deg;--z:.7}
+.ytv-t.t6{right:0;top:70%;--ox:60%;--oy:0%;--r:7deg;--z:1.3}
+.ytv.hot .ytv-t{opacity:1;transition:transform .55s var(--ease),opacity .3s}
+.ytv.hot .t1{--ox:20%;--r:-5deg}.ytv.hot .t2{--ox:8%;--r:4deg}.ytv.hot .t3{--ox:24%;--r:-4deg}
+.ytv.hot .t4{--ox:-20%;--r:5deg}.ytv.hot .t5{--ox:-8%;--r:-4deg}.ytv.hot .t6{--ox:-24%;--r:4deg}
+.ytv.hot .ytv-t i{animation:ytvpv 1.6s infinite}
+.ytv.hot .t2 i,.ytv.hot .t6 i{animation-delay:-.5s}.ytv.hot .t3 i,.ytv.hot .t4 i{animation-delay:-1s}
+@keyframes ytvpv{0%{background-position:0 0;animation-timing-function:steps(24,jump-none)}62.5%,100%{background-position:100% 0}}
+/* the light on the frame turns toward the pointer */
+.ytv-edge{border-radius:inherit;padding:2px;opacity:.55;transition:opacity .4s;background:conic-gradient(from var(--ea,210deg),#6fd6ff 0deg,rgba(74,158,255,.25) 50deg,rgba(255,255,255,.1) 120deg,rgba(255,255,255,.1) 240deg,rgba(180,140,255,.3) 310deg,#6fd6ff 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);box-sizing:border-box}
+.ytv.hot .ytv-edge{opacity:1}
+.ytv-mid{display:grid;place-items:end center;padding-bottom:5%;box-sizing:border-box}
+.ytv-btn{position:relative;display:inline-flex;align-items:center;gap:13px;height:64px;padding:0 16px 0 9px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,#5aa9ff,#2f7de8);box-shadow:0 18px 50px -12px rgba(47,125,232,.95),0 0 0 6px rgba(90,169,255,.16),inset 0 1px 0 rgba(255,255,255,.45);font:800 18px/1 Inter,sans-serif;
+  transform:translate(var(--bx,0px),var(--by,0px)) scale(var(--bs,1));transition:transform .28s var(--ease),box-shadow .3s}
+.ytv.near .ytv-btn{--bs:1.07;box-shadow:0 22px 60px -10px rgba(74,158,255,1),0 0 0 10px rgba(111,214,255,.22),inset 0 1px 0 rgba(255,255,255,.6)}
+.ytv.down .ytv-btn{--bs:.97}
+.ytv-play{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#2f7de8}
+.ytv-play::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;animation:ytvpulse 2.4s ease-out 4}
+.ytv.hot .ytv-play::after{animation:ytvpulse 1.5s ease-out infinite}
+@keyframes ytvpulse{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.75);opacity:0}}
+.ytv-play svg{width:25px;height:25px;margin-left:2px}
+.ytv-len{padding:6px 10px;border-radius:999px;background:rgba(6,20,44,.34);font:700 13px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+/* Blender's brush ring instead of the arrow */
+.ytv-ring{position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;box-sizing:border-box;border:2px solid #dff5ff;box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.35),0 0 26px rgba(111,214,255,.55);opacity:0;transition:opacity .25s;will-change:transform}
+.ytv-ring::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#dff5ff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.ytv.ringed .ytv-ring{opacity:1}
+@media (max-width:560px){.ytv.hot .t3{--ox:3%}.ytv.hot .t6{--ox:-3%}.ytv{margin:-28px auto 36px;border-radius:16px}.ytv-mid{padding-bottom:4%}.ytv-btn{height:42px;gap:8px;padding:0 9px 0 6px;font-size:13.5px}.ytv-play{width:30px;height:30px}.ytv-play svg{width:17px;height:17px}.ytv-len{padding:5px 7px;font-size:11px}.ytv-ring{width:56px;height:56px;margin:-28px 0 0 -28px}}
+@media (prefers-reduced-motion:reduce){.ytv *,.ytv *::after{transition:none!important;animation:none!important}.ytv-ring{display:none}.ytv.hot .ytv-over{cursor:pointer}}
 
 /* ---------- speed (2026-12-26): the page lives in an iframe, often one as tall as the page itself ---------- */
 /* a tall frame: the brush field is a stack of short canvases (showcase.js), its fades are drawn by the script */
@@ -935,10 +978,18 @@ html.tallframe{scrollbar-width:none}html.tallframe::-webkit-scrollbar{display:no
     </div>
     <a class="of-media" href="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=offer_clip" target="_top" aria-label="Brushaboo on Superhive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/offer_girl_still.webp"><img id="ofGirl" src="img/offer_girl_first.webp" data-anim="img/offer_girl_360.webp" alt="" width="453" height="391" decoding="async"></picture></a>
   </aside>
-  <!-- YOUTUBE VIDEO (owner, 2026-12-26: "proper youtube embed"): YouTube's own player, played right here. The script adds it
-       once the page has loaded and this block is on screen; until then the cover picture shows. -->
-  <div class="ytv" id="ytv" data-id="jVu-edlcC0g" data-title="Brushaboo Blender Addon is Here!">
+  <!-- YOUTUBE VIDEO (owner, 2026-12-26): the real embed plays without sound under an interactive overlay. One click opens the
+       video in a new tab and the store page (ref link) in this tab. The cover stays until YouTube really plays. -->
+  <div class="ytv" id="ytv" data-id="jVu-edlcC0g">
+    <div class="ytv-fr" id="ytvFr" aria-hidden="true"></div>
     <img class="ytv-cover" src="img/video_cover.webp" alt="" width="1280" height="720">
+    <a class="ytv-over" id="ytvLink" href="https://youtu.be/jVu-edlcC0g" target="_blank" rel="noopener" data-ref="https://superhivemarket.com/products/brushaboo?utm_source=bbyt&amp;ref=473&amp;utm_content=youtube_video" aria-label="Watch the Brushaboo video on YouTube, opens in a new tab">
+      <canvas class="ytv-veil" id="ytvVeil" aria-hidden="true"></canvas>
+      <span class="ytv-tiles" aria-hidden="true"><span class="ytv-t t1" data-spr="essentials_clay_strips"><i></i></span><span class="ytv-t t2" data-spr="studio_alphas_dragon_scales"><i></i></span><span class="ytv-t t3" data-spr="essentials_snake_hook"><i></i></span><span class="ytv-t t4" data-spr="studio_alphas_hex_bolt"><i></i></span><span class="ytv-t t5" data-spr="essentials_crease_sharp"><i></i></span><span class="ytv-t t6" data-spr="studio_alphas_fish_scales"><i></i></span></span>
+      <span class="ytv-edge" aria-hidden="true"></span>
+      <span class="ytv-mid" aria-hidden="true"><span class="ytv-btn"><span class="ytv-play"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg></span>Watch on YouTube<span class="ytv-len">2:11</span></span></span>
+      <span class="ytv-ring" id="ytvRing" aria-hidden="true"></span>
+    </a>
   </div>
   <div class="wrap center">
     <h1 id="h1"><span class="ln"><span>See every brush</span></span><span class="ln"><span class="grad">before you pick it.</span></span></h1>
@@ -2008,17 +2059,92 @@ window.BPT=[{"n":"Airbrush","s":"essentials_airbrush","lib":"Essentials","f":24}
     cv._bf = { running: function () { return run; }, tiles: function () { return tiles.length; }, parts: function () { return parts.map(function (p) { return [p.cv.width, p.cv.height]; }); },
       probe: function () { var t = tiles[tiles.length - 1]; return t ? { x: t.x, y: t.y, hot: +t.hot.toFixed(2), ox: +t.ox.toFixed(1), n: t.b.n } : null; } };
   }
-  /* YOUTUBE VIDEO: YouTube's own player with its controls. It is 1 MB, so it is added once the page has loaded and the
-     block is on screen. It never starts by itself. */
+  /* YOUTUBE VIDEO: the click opens YouTube in a new tab (the link itself) and the store's ref link in the whole browser tab.
+     Under the overlay the real embed plays without sound, only on screen; the cover goes away only when YouTube says it plays. */
   (function () {
-    var box = $("#ytv"), fr = null; if (!box) return;
-    function load() {
-      if (fr) return; fr = document.createElement("iframe"); fr.title = box.getAttribute("data-title");
-      fr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
-      fr.referrerPolicy = "strict-origin-when-cross-origin";   // YouTube refuses to play without a referrer
-      fr.src = "https://www.youtube.com/embed/" + box.getAttribute("data-id") + "?rel=0&playsinline=1"; box.appendChild(fr);
+    var box = $("#ytv"), a = $("#ytvLink"); if (!box || !a) return;
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      /* The browser opens the link's new tab by itself. Never window.open() here: a tab opened by a page that is about to leave
+         stayed blank about one time in five (_test/click_trials.mjs). */
+      try { window.top.location.href = a.getAttribute("data-ref"); } catch (err) { /* the video still opens */ }
+    });
+    function pictures() { $$(".ytv-t", box).forEach(function (t) { t.firstChild.style.backgroundImage = "url(img/spr/" + t.dataset.spr + ".webp)"; }); }
+
+    /* ---- the overlay: a veil over the video, wiped away by Blender's brush ring; the wiped part closes again.
+       Drawn only while something moves: at rest nothing runs. */
+    var cv = $("#ytvVeil"), g = cv.getContext("2d"), ring = $("#ytvRing"), btn = $(".ytv-btn", box), W = 0, H = 0, R = 60, LIFE = 1500, brush, glow, raf = 0, pts = [], last = null;
+    var mx = 0, my = 0, rx = 0, ry = 0, over = false, auto = 0, dark = .42, seenOnce = false;
+    function stamp(r, stops) { var c = document.createElement("canvas"); c.width = c.height = r * 2; var q = c.getContext("2d"), k = q.createRadialGradient(r, r, 0, r, r, r); stops.forEach(function (s) { k.addColorStop(s[0], s[1]); }); q.fillStyle = k; q.fillRect(0, 0, r * 2, r * 2); return c; }
+    function size() { W = box.clientWidth; H = box.clientHeight; if (!W) return; cv.width = W; cv.height = H; R = Math.max(34, Math.round(W * .085));
+      brush = stamp(R, [[0, "#000"], [.62, "rgba(0,0,0,.95)"], [1, "rgba(0,0,0,0)"]]);
+      glow = stamp(Math.round(R * 1.25), [[0, "rgba(111,214,255,0)"], [.6, "rgba(111,214,255,0)"], [.78, "rgba(111,214,255,.5)"], [1, "rgba(74,158,255,0)"]]); draw(performance.now()); }
+    function put(x, y, t) { if (last) { var dx = x - last.x, dy = y - last.y, n = Math.min(40, Math.floor(Math.sqrt(dx * dx + dy * dy) / (R * .22))); for (var i = 1; i <= n; i++) pts.push({ x: last.x + dx * i / n, y: last.y + dy * i / n, t: t }); if (!n) return; } else pts.push({ x: x, y: y, t: t }); last = { x: x, y: y }; }
+    function draw(t) {
+      if (!brush) return; while (pts.length && t - pts[0].t > LIFE) pts.shift();
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+      var k = g.createLinearGradient(0, 0, 0, H); k.addColorStop(0, "rgba(8,12,22," + dark * .75 + ")"); k.addColorStop(.55, "rgba(8,14,28," + dark + ")"); k.addColorStop(1, "rgba(6,12,28," + Math.min(.92, dark + .34) + ")"); g.fillStyle = k; g.fillRect(0, 0, W, H);
+      var i, p, z = glow.width / 2;
+      function life(p) { var q = 1 - (t - p.t) / LIFE; return q > .55 ? 1 : Math.max(0, q / .55); }
+      for (i = 0; i < pts.length; i++) { p = pts[i]; g.globalAlpha = life(p) * .3; g.drawImage(glow, p.x - z, p.y - z); }
+      g.globalCompositeOperation = "destination-out";
+      for (i = 0; i < pts.length; i++) { p = pts[i]; g.globalAlpha = life(p) * .8; g.drawImage(brush, p.x - R, p.y - R); }
+      g.globalAlpha = 1;
     }
-    afterLoad(function () { onView(box, function (v) { if (v) load(); }, { threshold: 0 }); });
+    function move(x, y) { rx = x; ry = y; ring.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; }
+    function step(t) {
+      raf = 0; if (document.hidden) { pts = []; return; }
+      if (auto) {                                                  // the first time it comes on screen the ring makes one stroke by itself
+        var u = Math.min(1, (t - auto) / 1700), s = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        var ax = W * (.14 + .72 * s), ay = H * (.42 - .2 * Math.sin(s * Math.PI * 2)); move(ax, ay); put(ax, ay, t);
+        if (u >= 1 || over) { auto = 0; last = null; if (!over) box.classList.remove("ringed"); }
+      } else if (over) { move(rx + (mx - rx) * .45, ry + (my - ry) * .45); put(rx, ry, t); }
+      var want = over ? .66 : .42; dark += (want - dark) * .12; if (Math.abs(want - dark) < .004) dark = want;
+      draw(t);
+      if (auto || pts.length || dark !== want || over && Math.abs(mx - rx) + Math.abs(my - ry) > .4) raf = requestAnimationFrame(step);
+    }
+    function go() { if (!raf && !reduce) raf = requestAnimationFrame(step); }
+    function at(e) {
+      var r = box.getBoundingClientRect(), b = btn.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      var nx = mx / W - .5, ny = my / H - .5, dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), near = Math.abs(dx) < b.width / 2 + 46 && Math.abs(dy) < b.height / 2 + 40;
+      box.style.setProperty("--px", (-nx * 34).toFixed(1) + "px"); box.style.setProperty("--py", (-ny * 26).toFixed(1) + "px");
+      box.style.setProperty("--ea", (Math.atan2(ny * H, nx * W) * 57.3 + 90).toFixed(0) + "deg");
+      box.style.setProperty("--bx", (near ? dx * .16 : nx * 10).toFixed(1) + "px"); box.style.setProperty("--by", (near ? dy * .2 : ny * 8).toFixed(1) + "px"); box.classList.toggle("near", near); go();
+    }
+    if (!reduce) {
+      a.addEventListener("pointerenter", function (e) { if (e.pointerType === "touch") return; var r = box.getBoundingClientRect(); over = true; last = null; auto = 0; move(e.clientX - r.left, e.clientY - r.top); box.classList.add("hot", "ringed"); at(e); });
+      a.addEventListener("pointermove", function (e) { if (over) at(e); }, { passive: true });
+      a.addEventListener("pointerleave", function () { over = false; last = null; box.classList.remove("hot", "ringed", "near", "down"); ["--px", "--py", "--bx", "--by", "--ea"].forEach(function (n) { box.style.removeProperty(n); }); go(); });
+      a.addEventListener("pointerdown", function () { box.classList.add("down"); });
+      ["pointerup", "pointercancel"].forEach(function (n) { a.addEventListener(n, function () { box.classList.remove("down"); }); });
+    }
+    size(); if (window.ResizeObserver) new ResizeObserver(function () { if (box.clientWidth !== W || box.clientHeight !== H) size(); }).observe(box);
+
+    /* ---- the embed, 1 MB: after the page has loaded and once the video has stayed on screen for a moment */
+    var HOST = "https://www.youtube.com", id = box.getAttribute("data-id"), fr = null, on = false, up = false, wt = 0, ct = 0;   // up: the player page has loaded
+    function say(o) { if (up && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o), HOST); }
+    function cmd(f, args) { say({ event: "command", func: f, args: args || [] }); }
+    window.addEventListener("message", function (e) {
+      if (!fr || e.source !== fr.contentWindow || e.origin !== HOST) return;
+      var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      var s = d && d.event === "onStateChange" ? d.info : d && d.info && d.info.playerState;
+      if (s === 1) { if (!on) cmd("pauseVideo"); if (!ct) ct = setTimeout(function () { box.classList.add("playing"); }, 3200); }   // YouTube's own title bar is gone by then
+      if (d && d.event === "onError") { clearTimeout(ct); ct = 1; box.classList.remove("playing"); }
+    });
+    function load() {
+      fr = document.createElement("iframe"); fr.title = "Brushaboo video"; fr.tabIndex = -1; fr.allow = "autoplay; encrypted-media"; fr.referrerPolicy = "strict-origin-when-cross-origin";
+      fr.addEventListener("load", function () { up = true; say({ event: "listening", id: "ytv", channel: "widget" }); cmd("addEventListener", ["onStateChange"]); cmd("addEventListener", ["onError"]); if (!on) cmd("pauseVideo"); });
+      fr.src = HOST + "/embed/" + id + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + id + "&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+      $("#ytvFr").appendChild(fr);
+    }
+    afterLoad(function () {
+      onView(box, function (v) { if (v) pictures(); }, { threshold: 0 });
+      onView(box, function (v) { if (!v || seenOnce || reduce || over) return; seenOnce = true; last = null; auto = performance.now(); box.classList.add("ringed"); go(); }, { threshold: .55 });
+      if (reduce || !hasIO) return;
+      new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; clearTimeout(wt);
+        if (fr) cmd(on ? "playVideo" : "pauseVideo"); else if (on) wt = setTimeout(load, 900); }, { threshold: .15 }).observe(box);
+    });
+    box._ov = { idle: function () { return !raf; }, clear: function (x, y) { return 255 - g.getImageData(x, y, 1, 1).data[3]; }, state: function () { return { up: up, on: on, pts: pts.length }; } };
   })();
 
   /* OFFER CARD: a wave of light travels through its dots, and the dots near the pointer light up. The dots
