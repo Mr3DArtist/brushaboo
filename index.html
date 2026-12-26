@@ -2121,21 +2121,22 @@ window.BPT=[{"n":"Airbrush","s":"essentials_airbrush","lib":"Essentials","f":24}
     size(); if (window.ResizeObserver) new ResizeObserver(function () { if (box.clientWidth !== W || box.clientHeight !== H) size(); }).observe(box);
 
     /* ---- the embed, 1 MB: after the page has loaded and once the video has stayed on screen for a moment */
-    var HOST = "https://www.youtube.com", id = box.getAttribute("data-id"), fr = null, on = false, up = false, wt = 0, ct = 0;   // up: the player page has loaded
-    function say(o) { if (up && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o), HOST); }
+    var HOST = "https://www.youtube.com", id = box.getAttribute("data-id"), fr = null, on = false, wt = 0, ct = 0, heard = false;
+    function say(o) { if (fr && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o), heard ? HOST : "*"); }   // "*" while it may still be a blank frame
     function cmd(f, args) { say({ event: "command", func: f, args: args || [] }); }
     window.addEventListener("message", function (e) {
       if (!fr || e.source !== fr.contentWindow || e.origin !== HOST) return;
       var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
-      var s = d && d.event === "onStateChange" ? d.info : d && d.info && d.info.playerState;
-      if (s === 1) { if (!on) cmd("pauseVideo"); if (!ct) ct = setTimeout(function () { box.classList.add("playing"); }, 3200); }   // YouTube's own title bar is gone by then
+      heard = true; var s = d && d.event === "onStateChange" ? d.info : d && d.info && d.info.playerState;
+      if (s === 1) { if (!on) cmd("pauseVideo"); if (!ct) ct = setTimeout(function () { box.classList.add("playing"); }, d.info && d.info.currentTime > 3 ? 0 : 3200); }   // YouTube's own title bar is gone by then
       if (d && d.event === "onError") { clearTimeout(ct); ct = 1; box.classList.remove("playing"); }
     });
+    /* the player can still be starting when its page has loaded: say hello until it answers, like YouTube's own script */
+    function hello(n) { if (heard || n > 80) return; say({ event: "listening", id: "ytv", channel: "widget" }); cmd("addEventListener", ["onStateChange"]); cmd("addEventListener", ["onError"]); if (!on) cmd("pauseVideo"); setTimeout(function () { hello(n + 1); }, 500); }
     function load() {
       fr = document.createElement("iframe"); fr.title = "Brushaboo video"; fr.tabIndex = -1; fr.allow = "autoplay; encrypted-media"; fr.referrerPolicy = "strict-origin-when-cross-origin";
-      fr.addEventListener("load", function () { up = true; say({ event: "listening", id: "ytv", channel: "widget" }); cmd("addEventListener", ["onStateChange"]); cmd("addEventListener", ["onError"]); if (!on) cmd("pauseVideo"); });
       fr.src = HOST + "/embed/" + id + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + id + "&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
-      $("#ytvFr").appendChild(fr);
+      $("#ytvFr").appendChild(fr); setTimeout(function () { hello(0); }, 500);   // not its load event: that can come long after the video plays
     }
     afterLoad(function () {
       onView(box, function (v) { if (v) pictures(); }, { threshold: 0 });
@@ -2144,7 +2145,7 @@ window.BPT=[{"n":"Airbrush","s":"essentials_airbrush","lib":"Essentials","f":24}
       new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; clearTimeout(wt);
         if (fr) cmd(on ? "playVideo" : "pauseVideo"); else if (on) wt = setTimeout(load, 900); }, { threshold: .15 }).observe(box);
     });
-    box._ov = { idle: function () { return !raf; }, clear: function (x, y) { return 255 - g.getImageData(x, y, 1, 1).data[3]; }, state: function () { return { up: up, on: on, pts: pts.length }; } };
+    box._ov = { idle: function () { return !raf; }, clear: function (x, y) { return 255 - g.getImageData(x, y, 1, 1).data[3]; }, state: function () { return { heard: heard, on: on, pts: pts.length }; } };
   })();
 
   /* OFFER CARD: a wave of light travels through its dots, and the dots near the pointer light up. The dots
